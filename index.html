@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>현관중문금문 | 30초 셀프 견적 & 톡톡 상담 시스템</title>
+<style>
+  :root {
+    --primary: #1B2A4A;
+    --primary-dark: #111C33;
+    --accent: #C59B27;
+    --accent-light: #FDF8E8;
+    --naver: #03C75A;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --danger: #DC2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 95px; }
+
+  .topbar {
+    background: linear-gradient(135deg, var(--primary) 0%, #263B66 100%);
+    color: #fff; padding: 18px 0; border-bottom: 3px solid var(--accent);
+  }
+  .container { max-width: 480px; margin: 0 auto; padding: 0 18px; }
+  .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .brand-sub { font-size: 12px; color: #FDE68A; font-weight: 700; display: block; margin-bottom: 3px; }
+  .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.4px; }
+  .top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .top-btn {
+    color: #fff; text-decoration: none; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,0.13); padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18);
+    cursor: pointer; transition: 0.15s;
+  }
+  .top-btn:hover { background: rgba(255,255,255,0.24); }
+  .top-btn.admin-on { background: var(--accent); color: #111C33; border-color: var(--accent); }
+
+  .admin-bar {
+    display: none; background: #1E293B; color: #F8FAFC; padding: 10px 0; border-bottom: 1px solid #334155;
+  }
+  .admin-bar.show { display: block; }
+  .admin-bar-inner { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+  .admin-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .admin-tab {
+    background: #334155; color: #E2E8F0; border: none; padding: 6px 12px; border-radius: 6px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .admin-tab.active { background: var(--accent); color: #111C33; }
+
+  .main-layout {
+    max-width: 480px; margin: 22px auto 0; padding: 0 18px;
+    display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start;
+  }
+
+  .panel {
+    background: var(--card); border-radius: 16px; padding: 18px 16px; border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(15,23,42,0.03); margin-bottom: 18px;
+  }
+  .panel-title {
+    font-size: 16px; font-weight: 800; color: var(--primary); margin-bottom: 14px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .step-badge {
+    background: var(--primary); color: #fff; font-size: 11px; padding: 2px 9px; border-radius: 99px; font-weight: 700;
+  }
+  .spec-hint {
+    font-size: 12px; font-weight: 600; color: #B45309; background: #FEF3C7; padding: 4px 9px; border-radius: 6px; margin-left: auto;
+  }
+
+  .door-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .door-card {
+    border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; cursor: pointer;
+    transition: all 0.15s ease; display: flex; flex-direction: column; justify-content: space-between; background: #fff;
+  }
+  .door-card:hover { border-color: #94A3B8; }
+  .door-card.active { border-color: var(--accent); background: var(--accent-light); box-shadow: 0 2px 8px rgba(197,155,39,0.16); }
+  .door-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .door-name { font-size: 15px; font-weight: 800; color: var(--text); }
+  .door-pill { font-size: 11px; background: #FEF3C7; color: #92400E; padding: 2px 7px; border-radius: 6px; font-weight: 700; white-space: nowrap; }
+  .door-desc { font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-bottom: 6px; }
+  .door-rule { font-size: 11.5px; color: #1E40AF; font-weight: 700; margin-bottom: 6px; }
+  .door-price { font-size: 14.5px; font-weight: 800; color: var(--primary); text-align: right; }
+
+  .opt-grid-3 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .opt-btn {
+    border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; cursor: pointer;
+    background: #fff; text-align: left; transition: 0.15s;
+  }
+  .opt-btn.active { border-color: var(--primary); background: #EEF2FF; }
+  .opt-btn.disabled {
+    opacity: 0.45; cursor: not-allowed; background: #F8FAFC; border-style: dashed;
+  }
+  .opt-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
+  .opt-add { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .opt-btn.disabled .opt-add { color: var(--danger); font-weight: 700; }
+
+  .glass-group-title {
+    font-size: 13px; font-weight: 800; padding: 6px 10px; border-radius: 8px; margin-bottom: 9px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .glass-group-clear { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+  .glass-group-opaque { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; margin-top: 14px; }
+
+  .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .color-card {
+    border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 6px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 5px; background: #fff; text-align: center;
+  }
+  .color-card.active { border-color: var(--accent); background: var(--accent-light); font-weight: 700; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; }
+  .color-add { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  input, select {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 12px; font-size: 14px; background: #fff;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+  .receipt-card {
+    position: static; top: 20px; background: var(--card); border-radius: 18px; padding: 22px;
+    border: 2px solid var(--primary); box-shadow: 0 10px 26px rgba(27,42,74,0.09);
+  }
+  .receipt-head { text-align: center; padding-bottom: 14px; border-bottom: 2px dashed var(--border); margin-bottom: 14px; }
+  .receipt-head h2 { font-size: 19px; font-weight: 900; color: var(--primary); }
+  .receipt-head p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .line-items { display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; margin-bottom: 14px; }
+  .line-row { display: flex; justify-content: space-between; gap: 10px; }
+  .line-row span:first-child { color: var(--muted); }
+  .line-row span:last-child { font-weight: 700; text-align: right; }
+
+  .total-box {
+    background: #F8FAFC; border-radius: 12px; padding: 14px; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: baseline; border: 1px solid var(--border);
+  }
+  .total-box .lbl { font-size: 13.5px; font-weight: 700; }
+  .total-box .amt { font-size: 24px; font-weight: 900; color: var(--primary); }
+
+  .admin-dispatch-box {
+    display: none; background: #FFFBEB; border: 1.5px solid #F59E0B; border-radius: 12px;
+    padding: 14px; margin-bottom: 14px;
+  }
+  .admin-dispatch-box.show { display: block; }
+  .admin-dispatch-title { font-size: 13px; font-weight: 800; color: #92400E; margin-bottom: 10px; display: flex; align-items: center; gap: 5px; }
+
+  .cta-stack { display: flex; flex-direction: column; gap: 9px; }
+  .btn {
+    width: 100%; padding: 13px 12px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer;
+    border: none; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: 0.15s;
+  }
+  .btn-naver-combo { background: var(--naver); color: #fff; box-shadow: 0 4px 12px rgba(3,199,90,0.25); }
+  .btn-naver-combo:hover { filter: brightness(0.95); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-sms { background: #2563EB; color: #fff; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+  .btn-print { background: #F1F5F9; color: #334155; }
+  .btn-danger-sm {
+    background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA; padding: 6px 9px;
+    border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .btn-danger-sm:hover { background: #FECACA; }
+  .btn-restore-sm {
+    background: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE; padding: 6px 9px;
+    border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .btn-del-perm {
+    background: #475569; color: #fff; border: none; padding: 6px 8px;
+    border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; margin-left: 4px;
+  }
+
+  .talk-guide-box {
+    background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 10px 12px;
+    font-size: 12px; color: #166534; line-height: 1.5; margin-top: 10px;
+  }
+  .notice { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 12px; }
+
+  /* Admin Price, Item Add/Remove & Password Editor Panel */
+  .price-editor-panel { display: none; }
+  .price-editor-panel.show { display: block; }
+  .admin-subbox {
+    background: #F8FAFC; border: 1.5px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 18px;
+  }
+  .admin-subbox h4 { font-size: 14.5px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+  .price-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 12px; background: #fff; border-radius: 10px; overflow: hidden; }
+  .price-table th, .price-table td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: left; vertical-align: middle; }
+  .price-table th { color: var(--muted); font-weight: 700; background: #F1F5F9; }
+  .price-table input[type="number"] { padding: 7px 8px; font-size: 13px; text-align: right; font-weight: 700; width: 115px; }
+  .row-hidden { opacity: 0.48; background: #F8FAFC; }
+  .status-pill-on { background: #DCFCE7; color: #166534; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
+  .status-pill-off { background: #FEE2E2; color: #991B1B; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
+
+  .add-item-grid {
+    display: grid; grid-template-columns: 1fr; gap: 8px; align-items: end; margin-top: 10px;
+    padding-top: 12px; border-top: 1px dashed #CBD5E1;
+  }
+  .add-item-grid input, .add-item-grid select { padding: 9px 10px; font-size: 13px; }
+  .btn-add-sm {
+    background: var(--primary); color: #fff; border: none; border-radius: 10px; padding: 10px 14px;
+    font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .btn-add-sm:hover { background: var(--primary-dark); }
+
+  .pin-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+
+  .sticky-bar {
+    display: block; position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+    border-top: 1px solid var(--border); padding: 10px 16px; box-shadow: 0 -4px 16px rgba(0,0,0,0.07); z-index: 40;
+  }
+  .sticky-inner { max-width: 480px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .sticky-cta { background: var(--naver); color: #fff; border: none; padding: 11px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 90;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 16px; padding: 22px; width: 100%; max-width: 360px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+  .modal-box h3 { font-size: 17px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+  .modal-box p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+
+  .toast {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #0F172A; color: #fff;
+    padding: 11px 18px; border-radius: 99px; font-size: 13px; font-weight: 700; display: none; z-index: 100;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25); white-space: nowrap;
+  }
+  footer {
+    text-align: center; padding: 24px 16px; font-size: 12px; color: var(--muted); line-height: 1.65; margin-top: 24px;
+  }
+
+  @media (max-width: 860px) {
+    .main-layout { grid-template-columns: 1fr !important; }
+    .receipt-card { position: static !important; }
+    .door-grid { grid-template-columns: 1fr !important; }
+    .opt-grid-3 { grid-template-columns: 1fr 1fr !important; }
+    .form-grid { grid-template-columns: 1fr !important; }
+    .add-item-grid { grid-template-columns: 1fr !important; }
+    .sticky-bar { display: block !important; }
+  }
+  @media print {
+    .topbar, .admin-bar, .left-col, .cta-stack, .admin-dispatch-box, .talk-guide-box, .sticky-bar, footer { display: none !important; }
+    .main-layout { display: block !important; }
+    .receipt-card { position: static !important; border: 1px solid #000 !important; box-shadow: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">안내 메시지</div>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div>
+      <span class="brand-sub">현관을 디자인하다 · 맞춤형 현관중문 디자인&시공</span>
+      <div class="brand-title">현관중문금문 30초 셀프 견적기</div>
+    </div>
+    <div class="top-actions">
+      <a class="top-btn" href="https://blog.naver.com/golddoor_8204" target="_blank">공식 블로그</a>
+      <a class="top-btn" href="tel:031-840-8204">📞 031-840-8204</a>
+    </div>
+  </div>
+</div>
+
+<div class="main-layout" id="calcView">
+  <div class="left-col">
+    <div class="panel">
+      <div class="panel-title">
+        <span class="step-badge">STEP 1</span> 원하시는 도어 모델을 선택하세요
+      </div>
+      <div class="door-grid" id="doorGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span class="step-badge">STEP 2</span> 현관 넓이 (가로 폭 선택)
+        <span class="spec-hint" id="widthRuleHint">선택 도어 규격 기준 적용</span>
+      </div>
+      <div class="opt-grid-3" id="widthGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span class="step-badge">STEP 3</span> 유리 종류 선택 (전 제품 안전 강화유리)
+      </div>
+      <div id="clearGlassSection">
+        <div class="glass-group-title glass-group-clear">
+          <span>✨ 투명계열 강화유리 (개방감 · 채광 우수)</span>
+          <span style="font-size:11px;">투명 · 브론즈 · 다크그레이</span>
+        </div>
+        <div class="opt-grid-3" id="clearGlassGrid"></div>
+      </div>
+
+      <div id="opaqueGlassSection">
+        <div class="glass-group-title glass-group-opaque">
+          <span>🛡️ 불투명계열 강화유리 (사생활 보호 · 디자인 패턴)</span>
+          <span style="font-size:11px;">아쿠아 · 고방 · 브론즈사틴 · 투명사틴 · 모루 · 플루트</span>
+        </div>
+        <div class="opt-grid-3" id="opaqueGlassGrid"></div>
+      </div>
+      <div class="opt-grid-3" id="gosiGrid" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span class="step-badge">STEP 4</span> 프레임 색상 선택</div>
+      <div class="color-grid" id="colorGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span class="step-badge">STEP 5</span> 시공 현장 및 연락처 입력 (톡톡 채팅 연동)</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>고객 성함 (선택)</label>
+          <input type="text" id="custName" placeholder="예: 홍길동" oninput="updateReceipt()">
+        </div>
+        <div class="field">
+          <label>연락처 (전화/톡톡 상담용)</label>
+          <input type="tel" id="custPhone" placeholder="예: 010-1234-5678" oninput="updateReceipt()">
+        </div>
+        <div class="field">
+          <label>시공 지역 및 아파트명</label>
+          <input type="text" id="aptInput" placeholder="예: 양주 옥정 / 의정부 신곡동" oninput="updateReceipt()">
+        </div>
+        <div class="field">
+          <label>희망 시공일 / 요청 메모</label>
+          <input type="text" id="memoInput" placeholder="예: 다음주 입주 전 시공 희망" oninput="updateReceipt()">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="receipt-card" id="receiptCard">
+    <div class="receipt-head">
+      <h2>현관중문금문 예상 견적서</h2>
+      <p>경기도 양주시 율정로 217 | 상담전화 031-840-8204</p>
+    </div>
+
+    <div class="line-items" id="receiptLines"></div>
+
+    <div class="total-box">
+      <span class="lbl">예상 견적 (부가세 별도)</span>
+      <span class="amt" id="totalAmt">680,000원</span>
+    </div>
+
+    <div class="cta-stack">
+      <button class="btn btn-naver-combo" onclick="submitToNaverTalkChat()">💬 견적 복사 후 네이버 톡톡 1:1 채팅 바로 보내기</button>
+      <button class="btn btn-outline" onclick="copyEstimate()">📋 견적 내역만 복사하기</button>
+      <a class="btn btn-print" href="https://blog.naver.com/golddoor_8204" target="_blank">🏠 시공사례 보러가기 (네이버 블로그)</a>
+    </div>
+
+    <p class="notice">※ 인스타그램 안에서 톡톡 창이 안 열리면, 오른쪽 위 ⋯ 메뉴에서 "외부 브라우저에서 열기"를 눌러 주세요. 전화 상담 031-840-8204</p>
+
+    <div class="talk-guide-box">
+      <strong>💡 네이버 톡톡 1:1 채팅 간편 접수 방법:</strong><br>
+      위 초록색 버튼을 누르면 <b>선택하신 견적 내역이 자동 복사</b>되면서 네이버 톡톡 1:1 대화창이 바로 열립니다. 하단 메시지 입력창에 <b>붙여넣기 → 전송</b>만 누르시면 무료 실측 상담이 즉시 접수됩니다.
+    </div>
+
+    <p class="notice">
+      ※ 전 제품 강화유리 적용 · 표준 규격 기준 예상 견적이며, 현장 무료 실측 후 정확한 최종 견적을 안내해 드립니다.
+    </p>
+  </div>
+</div>
+
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-inner">
+    <div>
+      <div style="font-size:11px; color:var(--muted);">예상 견적 (부가세 별도)</div>
+      <div style="font-size:19px; font-weight:900; color:var(--primary);" id="stickyTotal">680,000원</div>
+    </div>
+    <button class="sticky-cta" onclick="submitToNaverTalkChat()">💬 견적복사 · 톡톡채팅</button>
+  </div>
+</div>
+
+<footer>
+  <strong>현관중문금문</strong> | 슬로건: 현관을 디자인하다 | 주소: 경기도 양주시 율정로 217 | 대표전화: 031-840-8204<br>
+  공식 블로그: https://blog.naver.com/golddoor_8204 | 인스타그램: https://www.instagram.com/gold_door
+</footer>
+
+<script>
+const TALK_CHAT_URL = "https://talk.naver.com/ct/w4ze8v?frm=home";
+
+const DEFAULT_DOORS = [
+  {
+    id: 'slim3',
+    name: '슬림3연동도어',
+    tag: '3연동 · 개방감',
+    desc: '초슬림 알루미늄 프레임으로 넓고 세련된 현관 연출',
+    ruleText: '※ 넓이 1,400mm까지 기본가 (초과 시 100mm당 +5만원)',
+    baseWidth: 1400,
+    maxWidth: 1900,
+    base: 680000,
+    enabled: true,
+    custom: false
+  },
+  {
+    id: 'oneslide',
+    name: '원슬라이딩도어',
+    tag: '모던 · 최대 1350',
+    desc: '분할 없는 통유리 디자인으로 인테리어 효과 극대화',
+    ruleText: '※ 문 1짝(프레임) 폭 최대 1,350mm',
+    baseWidth: 1350,
+    maxWidth: 1350,
+    base: 680000,
+    enabled: true,
+    custom: false
+  },
+  {
+    id: 'asym',
+    name: '비대칭양개도어(유압)',
+    tag: '유압경첩 · 여닫이',
+    desc: '부드러운 유압 자동복귀 경첩 적용, 큰 짐 이동이 편리한 양개 도어',
+    ruleText: '※ 넓이 1,400mm까지 기본가 (초과 시 추가금 적용)',
+    baseWidth: 1400,
+    maxWidth: 1900,
+    base: 1150000,
+    enabled: true,
+    custom: false
+  },
+  {
+    id: 'swing',
+    name: '스윙도어',
+    tag: '양방향 · 최대 1350',
+    desc: '앞뒤 양방향 개폐 및 90도 고정 기능으로 좁은 현관 동선 확보',
+    ruleText: '※ 문 1짝(프레임) 폭 최대 1,350mm',
+    baseWidth: 1350,
+    maxWidth: 1350,
+    base: 1150000,
+    enabled: true,
+    custom: false
+  },
+  {
+    id: 'auto3',
+    name: '3연동자동문',
+    tag: '스마트 · 초슬림',
+    desc: '터치·센서 자동 개폐로 양손에 짐이 있어도 편리한 출입',
+    ruleText: '※ 넓이 1,400mm까지 기본가 (초과 시 추가금 적용)',
+    baseWidth: 1400,
+    maxWidth: 1900,
+    base: 1700000,
+    enabled: true,
+    custom: false
+  },
+  {
+    id: 'auto1',
+    name: '원슬라이딩자동문',
+    tag: '프리미엄 · 자동',
+    desc: '부드러운 저소음 구동과 탁 트인 시야의 하이엔드 자동문',
+    ruleText: '※ 넓이 1,400mm까지 기본가 (초과 시 추가금 적용)',
+    baseWidth: 1400,
+    maxWidth: 1900,
+    base: 1500000,
+    enabled: true,
+    custom: false
+  },
+  {
+    id: 'folding',
+    name: '폴딩도어',
+    tag: '완전개방 · 다용도',
+    desc: '도어를 한쪽으로 접어 현관 공간을 100% 개방 가능',
+    ruleText: '※ 1짝(door)당 가격 · 짝수를 선택하세요',
+    baseWidth: 1400,
+    maxWidth: 1900,
+    base: 350000,
+    enabled: true,
+    custom: false
+  }
+];
+
+const DEFAULT_WIDTHS = [
+  { id: 'w1350', name: '1,350mm 이하', sub: '원슬라이딩·스윙 최대 규격', maxMm: 1350, add: 0, enabled: true, custom: false },
+  { id: 'w1400', name: '1,351 ~ 1,400mm', sub: '슬림3연동·비대칭양개(유압) 기본', maxMm: 1400, add: 0, enabled: true, custom: false },
+  { id: 'w1500', name: '1,401 ~ 1,500mm', sub: '1,400mm 초과 (+100mm)', maxMm: 1500, add: 50000, enabled: true, custom: false },
+  { id: 'w1600', name: '1,501 ~ 1,600mm', sub: '1,400mm 초과 (+200mm)', maxMm: 1600, add: 100000, enabled: true, custom: false },
+  { id: 'w1700', name: '1,601 ~ 1,700mm', sub: '1,400mm 초과 (+300mm)', maxMm: 1700, add: 150000, enabled: true, custom: false },
+  { id: 'w1800', name: '1,701 ~ 1,800mm', sub: '1,400mm 초과 (+400mm)', maxMm: 1800, add: 200000, enabled: true, custom: false }
+];
+
+const DEFAULT_GLASSES = [
+  { id: 'clear', category: '투명계열', name: '투명 강화유리', add: 0, enabled: true, custom: false },
+  { id: 'bronze', category: '투명계열', name: '브론즈 강화유리', add: 30000, enabled: true, custom: false },
+  { id: 'dark', category: '투명계열', name: '다크그레이 강화유리', add: 50000, enabled: true, custom: false },
+  { id: 'aqua', category: '불투명계열', name: '아쿠아 강화유리', add: 30000, enabled: true, custom: false },
+  { id: 'gobang', category: '불투명계열', name: '고방 강화유리', add: 30000, enabled: true, custom: false },
+  { id: 'bronze_satin', category: '불투명계열', name: '브론즈사틴 강화유리', add: 50000, enabled: true, custom: false },
+  { id: 'clear_satin', category: '불투명계열', name: '투명사틴 강화유리', add: 50000, enabled: true, custom: false },
+  { id: 'moru', category: '불투명계열', name: '모루 강화유리', add: 50000, enabled: true, custom: false },
+  { id: 'fluted', category: '불투명계열', name: '플루트 강화유리', add: 80000, enabled: true, custom: false }
+];
+
+const DEFAULT_COLORS = [
+  { id: 'white', name: '화이트 (무광)', hex: '#F8FAFC', border: '#CBD5E1', add: 0, enabled: true, custom: false },
+  { id: 'black', name: '블랙 (무광)', hex: '#1E293B', border: '#1E293B', add: 0, enabled: true, custom: false },
+  { id: 'champagne', name: '샴페인골드', hex: '#D4AF37', border: '#B4941F', add: 0, enabled: true, custom: false },
+  { id: 'gray', name: '다크그레이', hex: '#475569', border: '#334155', add: 0, enabled: true, custom: false }
+];
+
+function loadConfig() {
+  return {
+    doors: JSON.parse(JSON.stringify(DEFAULT_DOORS)),
+    widths: JSON.parse(JSON.stringify(DEFAULT_WIDTHS)),
+    colors: JSON.parse(JSON.stringify(DEFAULT_COLORS)),
+    glasses: JSON.parse(JSON.stringify(DEFAULT_GLASSES))
+  };
+}
+
+let config = loadConfig();
+const isAdmin = false;
+
+function getActiveDoors() {
+  const list = config.doors.filter(d => d.enabled !== false);
+  return list.length > 0 ? list : [config.doors[0]];
+}
+function getActiveWidths() {
+  const list = config.widths.filter(w => w.enabled !== false);
+  return list.length > 0 ? list : [config.widths[0]];
+}
+function getActiveGlasses() {
+  const list = config.glasses.filter(g => g.enabled !== false);
+  return list.length > 0 ? list : [config.glasses[0]];
+}
+function getActiveColors() {
+  const list = config.colors.filter(c => c.enabled !== false);
+  return list.length > 0 ? list : [config.colors[0]];
+}
+
+let state = {
+  doorId: getActiveDoors()[0].id,
+  widthId: getActiveWidths()[0].id,
+  glassId: getActiveGlasses()[0].id,
+  colorId: getActiveColors()[0].id
+};
+
+function ensureValidSelections() {
+  const activeDoors = getActiveDoors();
+  if (!activeDoors.some(d => d.id === state.doorId)) state.doorId = activeDoors[0].id;
+
+  const activeWidths = getActiveWidths();
+  if (!activeWidths.some(w => w.id === state.widthId)) state.widthId = activeWidths[0].id;
+
+  const activeGlasses = getActiveGlasses();
+  if (!activeGlasses.some(g => g.id === state.glassId)) state.glassId = activeGlasses[0].id;
+
+  const activeColors = getActiveColors();
+  if (!activeColors.some(c => c.id === state.colorId)) state.colorId = activeColors[0].id;
+
+  const door = activeDoors.find(d => d.id === state.doorId) || activeDoors[0];
+  const width = activeWidths.find(w => w.id === state.widthId) || activeWidths[0];
+  if (width.maxMm > door.maxWidth) {
+    const valid = activeWidths.find(w => w.maxMm <= door.maxWidth) || activeWidths[0];
+    state.widthId = valid.id;
+  }
+}
+
+function fmt(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2800);
+}
+
+const GOLD_ADD = { slim3: 100000, oneslide: 50000 };
+
+function getWidthAdd(door, widthOpt) {
+  if (door.id === 'folding') return 0;
+  if (widthOpt.maxMm > door.maxWidth) return null;
+  return widthOpt.add || 0;
+}
+
+function selectDoor(doorId) {
+  state.doorId = doorId;
+  const door = getActiveDoors().find(x => x.id === doorId) || getActiveDoors()[0];
+  const activeWidths = getActiveWidths();
+  const curWidth = activeWidths.find(w => w.id === state.widthId) || activeWidths[0];
+  if (curWidth.maxMm > door.maxWidth) {
+    const valid = activeWidths.find(w => w.maxMm <= door.maxWidth) || activeWidths[0];
+    state.widthId = valid.id;
+    showToast(`${door.name}는 최대 ${door.maxWidth.toLocaleString()}mm까지 가능하여 넓이가 자동 조정되었습니다.`);
+  }
+  renderAll();
+}
+
+function selectWidth(widthId) {
+  const door = getActiveDoors().find(x => x.id === state.doorId) || getActiveDoors()[0];
+  const targetWidth = getActiveWidths().find(w => w.id === widthId);
+  if (!targetWidth) return;
+  if (targetWidth.maxMm > door.maxWidth) {
+    showToast(`${door.name}는 최대 ${door.maxWidth.toLocaleString()}mm까지만 제작 가능합니다.`);
+    return;
+  }
+  state.widthId = widthId;
+  renderAll();
+}
+
+function getSelected() {
+  ensureValidSelections();
+  const door = getActiveDoors().find(x => x.id === state.doorId) || getActiveDoors()[0];
+  const width = getActiveWidths().find(w => w.id === state.widthId) || getActiveWidths()[0];
+  const glass = getActiveGlasses().find(x => x.id === state.glassId) || getActiveGlasses()[0];
+  let color = getActiveColors().find(x => x.id === state.colorId) || getActiveColors()[0];
+  if (color.id === 'champagne' && !(door.id in GOLD_ADD)) color = { ...color, ask: true };
+  const widthAdd = getWidthAdd(door, width) || 0;
+  const colorAdd = color.id === 'champagne' ? (GOLD_ADD[door.id] || 0) : (color.add || 0);
+  const adj = 0;
+  const total = Math.max(0, door.base + widthAdd + glass.add + colorAdd + (state.gosi ? 50000 : 0) + adj);
+  if (door.id === 'folding') {
+    const n = state.panels || 2;
+    return { door: { ...door, name: `${door.name} ${n}짝`, base: door.base * n },
+      width: { name: `${n}짝 (폭은 실측 후 확인)` }, widthAdd: 0, glass, color, colorAdd, adj,
+      total: total + door.base * (n - 1) };
+  }
+  return { door, width, widthAdd, glass, color, colorAdd, adj, total };
+}
+
+function renderAll() {
+  ensureValidSelections();
+  const activeDoors = getActiveDoors();
+  const currentDoor = activeDoors.find(x => x.id === state.doorId) || activeDoors[0];
+
+  document.getElementById('doorGrid').innerHTML = activeDoors.map(d => `
+    <div class="door-card ${state.doorId === d.id ? 'active' : ''}" onclick="selectDoor('${d.id}')">
+      <div>
+        <div class="door-head">
+          <span class="door-name">${d.name}</span>
+          <span class="door-pill">${d.tag}</span>
+        </div>
+        <div class="door-desc">${d.desc}</div>
+        <div class="door-rule">${d.ruleText}</div>
+      </div>
+      <div class="door-price">${d.id === 'folding' ? '1짝 ' + fmt(d.base) : '기본 ' + fmt(d.base) + '~'}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('widthRuleHint').textContent =
+    currentDoor.maxWidth === 1350
+      ? `${currentDoor.name}: 문 1짝(프레임) 폭 최대 1,350mm`
+      : `${currentDoor.name}: 넓이 1,400mm까지 기본 (초과 시 구간별 추가금 적용)`;
+
+  const activeWidths = getActiveWidths();
+  document.getElementById('widthGrid').innerHTML = activeWidths.map(w => {
+    const isOverMax = w.maxMm > currentDoor.maxWidth;
+    const addAmt = getWidthAdd(currentDoor, w);
+    let badgeText = '';
+    if (isOverMax) {
+      badgeText = `제작 불가 (최대 ${currentDoor.maxWidth}mm)`;
+    } else if (addAmt === 0) {
+      badgeText = `기본 포함 (${w.sub || '기본 넓이'})`;
+    } else {
+      badgeText = `+${fmt(addAmt)} (${w.sub || '넓이 추가'})`;
+    }
+    return `
+      <div class="opt-btn ${state.widthId === w.id ? 'active' : ''} ${isOverMax ? 'disabled' : ''}" onclick="selectWidth('${w.id}')">
+        <div class="opt-name">${w.name}</div>
+        <div class="opt-add">${badgeText}</div>
+      </div>
+    `;
+  }).join('');
+
+  if (currentDoor.id === 'folding') {
+    document.getElementById('widthRuleHint').textContent = `${currentDoor.name}: 1짝당 ${fmt(currentDoor.base)} · 짝수를 골라 주세요`;
+    document.getElementById('widthGrid').innerHTML = [2, 3, 4, 5, 6].map(n => `
+      <div class="opt-btn ${(state.panels || 2) === n ? 'active' : ''}" onclick="state.panels=${n}; renderAll();">
+        <div class="opt-name">${n}짝</div><div class="opt-add">${fmt(currentDoor.base * n)}</div>
+      </div>`).join('');
+  }
+
+  const activeGlasses = getActiveGlasses();
+  const clearGlasses = activeGlasses.filter(g => g.category === '투명계열');
+  const opaqueGlasses = activeGlasses.filter(g => g.category === '불투명계열');
+
+  document.getElementById('clearGlassSection').style.display = clearGlasses.length > 0 ? 'block' : 'none';
+  document.getElementById('clearGlassGrid').innerHTML = clearGlasses.map(g => `
+    <div class="opt-btn ${state.glassId === g.id ? 'active' : ''}" onclick="state.glassId='${g.id}'; renderAll();">
+      <div class="opt-name">${g.name}</div>
+      <div class="opt-add">${g.add === 0 ? '기본 포함' : '+' + fmt(g.add)}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('opaqueGlassSection').style.display = opaqueGlasses.length > 0 ? 'block' : 'none';
+  document.getElementById('opaqueGlassGrid').innerHTML = opaqueGlasses.map(g => `
+    <div class="opt-btn ${state.glassId === g.id ? 'active' : ''}" onclick="state.glassId='${g.id}'; renderAll();">
+      <div class="opt-name">${g.name}</div>
+      <div class="opt-add">${g.add === 0 ? '기본 포함' : '+' + fmt(g.add)}</div>
+    </div>
+  `).join('');
+
+  const activeColors = getActiveColors();
+  document.getElementById('gosiGrid').innerHTML = `
+    <div class="opt-btn ${state.gosi ? 'active' : ''}" onclick="state.gosi=!state.gosi; renderAll();">
+      <div class="opt-name">고시 추가</div><div class="opt-add">+${fmt(50000)}</div>
+    </div>`;
+
+  document.getElementById('colorGrid').innerHTML = activeColors.map(c => `
+    <div class="color-card ${state.colorId === c.id ? 'active' : ''}" onclick="state.colorId='${c.id}'; renderAll();">
+      <div class="dot" style="background:${c.hex}; border:1px solid ${c.border || '#CBD5E1'};"></div>
+      <span style="font-size:12.5px;">${c.name}</span>
+      <span class="color-add">${c.id === 'champagne' ? (currentDoor.id in GOLD_ADD ? '+' + fmt(GOLD_ADD[currentDoor.id]) : '추가금 상담') : (c.add || 0) === 0 ? '기본 포함' : '+' + fmt(c.add)}</span>
+    </div>
+  `).join('');
+
+  updateReceipt();
+}
+
+function updateReceipt() {
+  const s = getSelected();
+  const name = document.getElementById('custName').value.trim() || '미입력';
+  const phone = document.getElementById('custPhone').value.trim() || '미입력';
+  const apt = document.getElementById('aptInput').value.trim() || '미입력';
+  const memo = document.getElementById('memoInput').value.trim() || '없음';
+  const vatText = '별도';
+
+  document.getElementById('totalAmt').textContent = fmt(s.total);
+  document.getElementById('stickyTotal').textContent = fmt(s.total);
+
+  let adjRow = '';
+  if (isAdmin && s.adj !== 0) {
+    adjRow = `<div class="line-row"><span>현장 할인/조정</span><span style="color:#DC2626;">${s.adj > 0 ? '+' : ''}${fmt(s.adj)}</span></div>`;
+  }
+
+  document.getElementById('receiptLines').innerHTML = `
+    <div class="line-row"><span>선택 도어</span><span>${s.door.name} (${fmt(s.door.base)})</span></div>
+    <div class="line-row"><span>현관 넓이</span><span>${s.width.name} (${s.widthAdd === 0 ? '기본' : '+' + fmt(s.widthAdd)})</span></div>
+    <div class="line-row"><span>유리 (${s.glass.category})</span><span>${s.glass.name}${state.gosi ? ' + 고시' : ''} (${s.glass.add === 0 ? '기본' : '+' + fmt(s.glass.add)})</span></div>
+    <div class="line-row"><span>프레임 색상</span><span>${s.color.name} (${s.color.ask ? '추가금 상담' : s.colorAdd === 0 ? '기본' : '+' + fmt(s.colorAdd)})</span></div>
+    ${adjRow}
+    <div class="line-row"><span>고객 / 연락처</span><span>${name} / ${phone}</span></div>
+    <div class="line-row"><span>시공 현장</span><span>${apt}</span></div>
+    <div class="line-row"><span>요청 메모</span><span>${memo}</span></div>
+    ${vatText ? `<div class="line-row"><span>부가세 기준</span><span>${vatText}</span></div>` : ''}
+  `;
+}
+
+function buildCustomerText() {
+  const s = getSelected();
+  const name = document.getElementById('custName').value.trim() || '미입력';
+  const phone = document.getElementById('custPhone').value.trim() || '미입력';
+  const apt = document.getElementById('aptInput').value.trim() || '미입력';
+  const memo = document.getElementById('memoInput').value.trim() || '없음';
+  return `[현관중문금문 30초 간편 견적 문의]
+- 고객명/연락처: ${name} / ${phone}
+- 선택 도어: ${s.door.name}
+- 현관 넓이: ${s.width.name}
+- 유리 옵션: [${s.glass.category}] ${s.glass.name}${state.gosi ? ' + 고시' : ''}
+- 프레임 색상: ${s.color.name}${s.color.ask ? ' (추가금 상담)' : ''}
+- 시공 현장: ${apt}
+- 요청 메모: ${memo}
+- 예상 견적가: ${fmt(s.total)} (부가세 별도)
+
+무료 방문 실측 및 상세 상담 요청드립니다.`;
+}
+
+function copyEstimate() {
+  navigator.clipboard.writeText(buildCustomerText()).then(() => {
+    showToast("견적 내역이 복사되었습니다!");
+  });
+}
+
+function submitToNaverTalkChat() {
+  navigator.clipboard.writeText(buildCustomerText())
+    .then(() => showToast("견적 복사 완료! 톡톡 채팅창에 붙여넣기 후 전송해 주세요."))
+    .catch(() => showToast("복사가 안 되면 이 화면을 캡처해 톡톡으로 보내 주세요."));
+  // 누른 즉시 열어야 인앱 브라우저가 팝업으로 막지 않는다
+  if (!window.open(TALK_CHAT_URL, "_blank")) window.location.href = TALK_CHAT_URL;
+}
+
+const preset = new URLSearchParams(location.search);
+if (getActiveDoors().some(d => d.id === preset.get('door'))) selectDoor(preset.get('door'));
+if (getActiveGlasses().some(g => g.id === preset.get('glass'))) state.glassId = preset.get('glass');
+if (getActiveColors().some(c => c.id === preset.get('color'))) state.colorId = preset.get('color');
+renderAll();
+</script>
+</body>
+</html>
