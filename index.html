@@ -403,7 +403,7 @@ const DEFAULT_DOORS = [
     name: '원슬라이딩도어',
     tag: '모던 · 최대 1350',
     desc: '분할 없는 통유리 디자인으로 인테리어 효과 극대화',
-    ruleText: '※ 문 1짝(프레임) 폭 최대 1,350mm',
+    ruleText: '※ 전체 프레임 폭 최대 1,350mm',
     baseWidth: 1350,
     maxWidth: 1350,
     base: 680000,
@@ -427,7 +427,7 @@ const DEFAULT_DOORS = [
     name: '스윙도어',
     tag: '양방향 · 최대 1350',
     desc: '앞뒤 양방향 개폐 및 90도 고정 기능으로 좁은 현관 동선 확보',
-    ruleText: '※ 문 1짝(프레임) 폭 최대 1,350mm',
+    ruleText: '※ 전체 프레임 폭 최대 1,350mm',
     baseWidth: 1350,
     maxWidth: 1350,
     base: 1150000,
@@ -640,7 +640,7 @@ function renderAll() {
 
   document.getElementById('widthRuleHint').textContent =
     currentDoor.maxWidth === 1350
-      ? `${currentDoor.name}: 문 1짝(프레임) 폭 최대 1,350mm`
+      ? `${currentDoor.name}: 전체 프레임 폭 최대 1,350mm`
       : `${currentDoor.name}: 넓이 1,400mm까지 기본 (초과 시 구간별 추가금 적용)`;
 
   const activeWidths = getActiveWidths();
