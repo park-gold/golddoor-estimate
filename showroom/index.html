@@ -284,6 +284,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     <div class="opt-h"><span>유리</span><em id="p-glass-name"></em></div>
     <div class="chips" id="p-glasses"></div>
   </div>
+  <div class="opt" id="p-type-opt" hidden>
+    <div class="opt-h"><span>자동문 종류</span><em id="p-type-name"></em></div>
+    <div class="chips wchips" id="p-types"></div>
+  </div>
   <div class="opt" id="p-width-opt">
     <div class="opt-h"><span id="p-width-h">현관 폭</span><em id="p-width-name"></em></div>
     <div class="chips wchips" id="p-widths"></div>
@@ -1169,7 +1173,7 @@ const SR_GLASS = {"clear":"clear","bronze":"bronze","satin":"clear_satin","flute
 const SR_COLOR = {"white":"white","black":"black","gray":"gray","gold":"champagne"};
 const won = n => Number(n).toLocaleString('ko-KR') + '원';
 function quoteOf(b){
-  const door = GP.doors.find(d => d.id === SR_DOOR[b.prod.id]) || GP.doors[0];
+  const door = GP.doors.find(d => d.id === (b.prod.id === 'auto' ? (b.autoType || 'auto3') : SR_DOOR[b.prod.id])) || GP.doors[0];
   const glass = GP.glasses.find(g => g.id === SR_GLASS[b.glassKey]) || GP.glasses[0];
   const color = GP.colors.find(c => c.id === SR_COLOR[b.frameKey]) || GP.colors[0];
   const goldAsk = color.id === 'champagne' && !(door.id in GP.goldAdd);
@@ -1182,6 +1186,24 @@ function quoteOf(b){
   const width = ws.find(w => w.id === b.widthId) || ws[0];
   b.widthId = width.id;
   return { door, glass, color, goldAsk, width, widthName: width.name, total: door.base + (width.add||0) + glass.add + colorAdd };
+}
+function fillTypes(b){
+  const isAuto = b.prod.id === 'auto';
+  $('p-type-opt').hidden = !isAuto;
+  if (!isAuto) return;
+  const box = $('p-types'); box.innerHTML = '';
+  const cur = b.autoType || 'auto3';
+  for (const id of ['auto3', 'auto1']) {
+    const d = GP.doors.find(x => x.id === id); if (!d || d.enabled === false) continue;
+    const c = document.createElement('button'); c.className = 'chip'; c.setAttribute('aria-pressed', String(id === cur));
+    c.innerHTML = `<span></span><small></small>`;
+    c.querySelector('span').textContent = id === 'auto3' ? '3연동 자동문' : '원슬라이딩 자동문';
+    c.querySelector('small').textContent = '기본 ' + won(d.base);
+    c.addEventListener('click', () => { b.autoType = id; fillTypes(b); fillWidths(b); });
+    box.appendChild(c);
+  }
+  const d = GP.doors.find(x => x.id === cur);
+  $('p-type-name').textContent = d ? d.name : '';
 }
 function fillWidths(b){
   const q = quoteOf(b), box = $('p-widths'); box.innerHTML = '';
@@ -1316,7 +1338,7 @@ function fillPanel(b){
     gl.appendChild(c);
   }
   $('p-glass-name').textContent = glassOf(b.glassKey).name;
-  fillWidths(b);
+  fillTypes(b); fillWidths(b);
   const ph = p.photos || [];
   $('p-photos').hidden = !ph.length;
   $('p-count').textContent = `${ph.length}곳`;
