@@ -127,6 +127,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #fatal a{color:var(--brass-hi)}
 #cases-sheet{position:fixed;inset:0;z-index:66;background:rgba(0,0,0,.6);display:grid;place-items:end center}
 #cases-sheet[hidden]{display:none}
+#rec-sheet{position:fixed;inset:0;z-index:66;background:rgba(0,0,0,.6);display:grid;place-items:end center}
+#rec-sheet[hidden]{display:none}
+@media (max-width:560px){.hud-actions{flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 24px)}.hud-actions .ghost{padding:7px 9px;letter-spacing:.02em;font-size:12px}}
+.rec-q p{margin:0 0 8px;font-size:14px;line-height:1.5}
+.rec-q p small{color:var(--muted)}
+.rec-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rec-opts button{background:none;border:1px solid var(--line);color:var(--text);padding:10px 4px;font-size:13px;line-height:1.3}
+.rec-opts button small{display:block;font-size:10.5px;color:var(--muted)}
+.rec-opts button[aria-pressed="true"]{border-color:var(--brass-hi);background:rgba(201,169,107,.12)}
+#rec-result{border:1px solid var(--brass);padding:14px;display:grid;gap:10px}
+#rec-result h4{margin:0;font-family:var(--f-serif);font-size:20px;color:var(--brass-hi)}
+#rec-result p{margin:0;font-size:13.5px;line-height:1.6}
+#rec-result .rec-note{font-size:12px;color:var(--muted)}
+#rec-result .rec-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#rec-result .rec-acts a,#rec-result .rec-acts button{display:block;text-align:center;border:1px solid var(--brass);background:none;color:var(--text);padding:10px 6px;font-size:13px;text-decoration:none}
+#rec-result .rec-acts .primary{background:var(--brass);color:#15110b;grid-column:1/-1}
 .cs-box{width:min(560px,100%);max-height:86vh;overflow-y:auto;background:#15110b;border:1px solid var(--brass);border-bottom:0;box-sizing:border-box;padding:20px 18px 24px;display:grid;gap:12px;align-content:start}
 .cs-head{display:flex;justify-content:space-between;align-items:center}
 .cs-head h3{margin:0;font-family:var(--f-serif);font-size:19px;color:var(--brass-hi)}
@@ -270,6 +286,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <header class="hud">
   <div class="brand"><b>GOLDDOOR</b><span>현관중문금문 가상 쇼룸</span></div>
   <div class="hud-actions">
+    <button class="ghost" id="to-rec" type="button">중문 추천받기</button>
     <button class="ghost" id="to-cases" type="button">우리 아파트 사례</button>
     <a class="ghost" id="to-quote" href="../">예상 견적</a>
     <button class="ghost" id="overview">전체 보기</button>
@@ -332,6 +349,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <div id="fatal" hidden></div>
 <div id="toast-sr" role="status"></div>
+<div id="rec-sheet" hidden role="dialog" aria-modal="true" aria-label="3문항 중문 추천">
+  <div class="cs-box">
+    <div class="cs-head"><h3>우리 집에 맞는 중문 찾기</h3><button class="close" id="rec-close" type="button">닫기</button></div>
+    <div class="rec-q"><p>1. 현관 출입구 옆 벽에 문 한 장이 밀려 들어갈 자리가 있나요?</p><div class="rec-opts" data-q="side"><button type="button" data-v="short">짧음<small>신발장·모서리가 바로 옆</small></button><button type="button" data-v="wide">넉넉함</button><button type="button" data-v="unk">잘 모르겠음</button></div></div>
+    <div class="rec-q"><p>2. 바닥 레일 턱이 신경 쓰이나요? <small>(어르신·아이·유모차)</small></p><div class="rec-opts" data-q="rail"><button type="button" data-v="yes">예</button><button type="button" data-v="no">아니오</button></div></div>
+    <div class="rec-q"><p>3. 현관이 깊어서 문이 앞뒤로 열릴 여유가 있나요?</p><div class="rec-opts" data-q="depth"><button type="button" data-v="yes">있음</button><button type="button" data-v="no">없음</button><button type="button" data-v="unk">잘 모르겠음</button></div></div>
+    <div id="rec-result" hidden></div>
+  </div>
+</div>
 <div id="cases-sheet" hidden role="dialog" aria-modal="true" aria-label="우리 아파트 시공사례">
   <div class="cs-box">
     <div class="cs-head"><h3>우리 아파트 시공사례</h3><button class="close" id="cs-close" type="button">닫기</button></div>
@@ -1116,6 +1142,7 @@ function endIntro(){
   camera.position.copy(OVERVIEW.pos); controls.target.copy(OVERVIEW.target);
   limitsOverview(); controls.enabled = true; controls.update();
   document.body.classList.add('ui-on'); $('skip').hidden = true;
+  if (new URLSearchParams(location.search).get('rec') === '1') { $('rec-sheet').hidden = false; renderRec(); }
   const SHARED = applyShared(); if (SHARED != null) { focusBooth(SHARED); srToast('가족이 보낸 조합입니다. 폭·유리·색을 바꿔 볼 수 있어요.'); }
 }
 
@@ -1509,6 +1536,45 @@ function renderCases(){
 $('to-cases').addEventListener('click', () => { $('cases-sheet').hidden = false; renderCases(); setTimeout(() => $('cs-q').focus(), 50); });
 $('cs-close').addEventListener('click', () => { $('cases-sheet').hidden = true; });
 $('cs-q').addEventListener('input', renderCases);
+// 3문항 중문 추천 (기준: 금문 블로그 '양주 아파트 중문 고르는 법' 선택표)
+const REC_ANS = {};
+const REC = {
+  auto3:  { name:'3연동 자동문 (하부레일 없는 타입)', booth:'auto', t:'auto3', door:'auto3', why:'문짝 세 장이 한쪽으로 겹쳐 모여 옆 벽이 짧아도 통로가 넓고, 위에서 지지해 바닥 턱이 없어요.' },
+  slim3:  { name:'슬림 3연동', booth:'triple', door:'slim3', why:'문짝 세 장이 겹쳐 모여서 옆 벽이 짧은 현관도 통로를 넓게 쓸 수 있어요.' },
+  asym:   { name:'비대칭양개도어 (유압)', booth:'double', door:'asym', why:'바닥 레일 없이 문이 앞뒤로 열려 개방감이 커요. 문이 회전할 앞뒤 여유가 필요해요.' },
+  auto1:  { name:'원슬라이딩 자동문', booth:'auto', t:'auto1', door:'auto1', why:'통유리 한 장이 옆 벽으로 밀려 들어가고, 위에서 지지해 바닥 턱이 없어요.' },
+  one:    { name:'원슬라이딩', booth:'one', door:'oneslide', why:'문 한 장이 옆 벽으로 밀려 들어가 분할선이 적고 시원해 보여요.' },
+  unk:    { name:'슬림 3연동 (기본 추천)', booth:'triple', door:'slim3', why:'가장 많은 현관 구조에 맞는 기본형이에요. 현관 사진 2장만 보내 주시면 맞는 방식을 바로 알려 드려요.' },
+};
+function recPick(a){
+  if (a.side === 'short') return a.rail === 'yes' ? REC.auto3 : REC.slim3;
+  if (a.side === 'wide') { if (a.rail === 'yes') return a.depth === 'yes' ? REC.asym : REC.auto1; return REC.one; }
+  return REC.unk;
+}
+function renderRec(){
+  document.querySelectorAll('#rec-sheet .rec-opts').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(REC_ANS[g.dataset.q] === b.dataset.v))));
+  const need = REC_ANS.side === 'wide' && REC_ANS.rail === 'yes' ? ['side','rail','depth'] : ['side','rail'];
+  const box = $('rec-result');
+  if (!need.every(k => REC_ANS[k])) { box.hidden = true; return; }
+  const r = recPick(REC_ANS); box.hidden = false; box.innerHTML = '';
+  const h = document.createElement('h4'); h.textContent = '추천: ' + r.name; box.appendChild(h);
+  const p = document.createElement('p'); p.textContent = r.why; box.appendChild(p);
+  const n = document.createElement('p'); n.className = 'rec-note'; n.textContent = '같은 아파트여도 세대마다 현관 폭·신발장 위치가 달라요. 정확한 방식과 금액은 사진 상담과 무료 실측 후 확정됩니다.'; box.appendChild(n);
+  const acts = document.createElement('div'); acts.className = 'rec-acts';
+  const i = booths.findIndex(b => b.prod.id === r.booth);
+  if (i >= 0 && S.phase === 'tour') {
+    const go = document.createElement('button'); go.type = 'button'; go.className = 'primary'; go.textContent = '이 중문 3D로 보고 예상가 확인';
+    go.addEventListener('click', () => { if (r.t) booths[i].autoType = r.t; $('rec-sheet').hidden = true; focusBooth(i); });
+    acts.appendChild(go);
+  }
+  const est = document.createElement('a'); est.href = '../?' + new URLSearchParams({ door:r.door, source:'showroom' }); est.textContent = '견적기에서 보기'; acts.appendChild(est);
+  const talk = document.createElement('a'); talk.href = TALK_URL; talk.target = '_blank'; talk.rel = 'noopener'; talk.textContent = '현관 사진으로 상담'; acts.appendChild(talk);
+  box.appendChild(acts);
+  box.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+document.querySelectorAll('#rec-sheet .rec-opts button').forEach(b => b.addEventListener('click', () => { REC_ANS[b.parentElement.dataset.q] = b.dataset.v; renderRec(); }));
+$('to-rec').addEventListener('click', () => { $('rec-sheet').hidden = false; renderRec(); });
+$('rec-close').addEventListener('click', () => { $('rec-sheet').hidden = true; });
 $('ts-cancel').addEventListener('click', () => { $('talk-sheet').hidden = true; });
 function copySync(text){
   // 인앱 브라우저에서도 되도록 동기 복사 먼저, 그다음 clipboard API
