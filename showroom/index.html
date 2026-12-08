@@ -124,6 +124,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .wchips .chip[disabled]{opacity:.35}
 #toast-sr{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);z-index:70;background:#15110b;color:var(--text);border:1px solid var(--brass);padding:10px 16px;font-size:13px;display:none;max-width:90vw;text-align:center}
 #fatal a{color:var(--brass-hi)}
+#talk-sheet{position:fixed;inset:0;z-index:65;background:rgba(0,0,0,.6);display:grid;place-items:end center}
+#talk-sheet[hidden]{display:none}
+.ts-box{width:min(520px,100%);background:#15110b;border:1px solid var(--brass);border-bottom:0;padding:20px max(18px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 18px);display:grid;gap:12px}
+.ts-box h3{margin:0;font-family:var(--f-serif);font-size:19px;color:var(--brass-hi)}
+.ts-hint{margin:0;font-size:13px;line-height:1.6;color:#cfc6b8}
+#ts-text{width:100%;background:#0c0b0a;color:var(--text);border:1px solid var(--line);padding:10px;font:13px/1.6 inherit;resize:none}
+.ts-acts{display:grid;grid-template-columns:1fr 2fr;gap:8px}
 
 /* ---------- quote ---------- */
 #quote{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(5,5,4,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
@@ -306,6 +313,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <div id="fatal" hidden></div>
 <div id="toast-sr" role="status"></div>
+<div id="talk-sheet" hidden role="dialog" aria-modal="true" aria-label="톡톡으로 보낼 견적">
+  <div class="ts-box">
+    <h3>톡톡으로 보낼 견적</h3>
+    <p class="ts-hint">아래 내용이 복사됩니다. 톡톡 창이 열리면 입력칸을 <b>길게 눌러 '붙여넣기'</b> 후 보내 주세요.</p>
+    <textarea id="ts-text" readonly rows="9"></textarea>
+    <div class="ts-acts"><button class="btn" id="ts-cancel" type="button">닫기</button><button class="btn primary" id="ts-go" type="button">복사하고 톡톡 열기</button></div>
+  </div>
+</div>
 
 <script type="application/json" id="gd-data">{"photos": {"triple": [{"src": "img/t04.jpg", "cap": "블랙 · 하부 바 · 투명유리"}, {"src": "img/t11.jpg", "cap": "실버 · 플루티드 유리"}, {"src": "img/t09.jpg", "cap": "블랙 · 격자 바"}, {"src": "img/t02.jpg", "cap": "화이트 · 아치 패턴"}, {"src": "img/t03.jpg", "cap": "블랙 격자 · 패턴유리"}, {"src": "img/t10.jpg", "cap": "화이트 · 트리플 아치"}, {"src": "img/t06.jpg", "cap": "골드 · 그레이 유리"}, {"src": "img/t05.jpg", "cap": "블랙 · 투명유리"}, {"src": "img/t12.jpg", "cap": "화이트 · 격자 바"}, {"src": "img/t08.jpg", "cap": "네이비 · 상하 분할"}, {"src": "img/t07.jpg", "cap": "그레이 · 격자 바"}, {"src": "img/t01.jpg", "cap": "화이트 · 투명유리"}], "one": [{"src": "img/o05.jpg", "cap": "화이트 · 아치 유리"}, {"src": "img/o12.jpg", "cap": "블랙 · 격자 투명"}, {"src": "img/o06.jpg", "cap": "화이트 · 반원 유리"}, {"src": "img/o02.jpg", "cap": "블랙 · 격자 바"}, {"src": "img/o08.jpg", "cap": "네이비 · 아치"}, {"src": "img/o11.jpg", "cap": "블랙 · 샤틴 격자"}, {"src": "img/o07.jpg", "cap": "화이트 · 아치"}, {"src": "img/o03.jpg", "cap": "블랙 · 격자 바"}, {"src": "img/o04.jpg", "cap": "화이트 · 루버 포인트"}, {"src": "img/o10.jpg", "cap": "화이트 · 샤틴"}, {"src": "img/o01.jpg", "cap": "블랙 · 투명유리"}], "swing": [{"src": "img/s05.jpg", "cap": "블랙 · 하부 바"}, {"src": "img/s11.jpg", "cap": "화이트 · 반아치"}, {"src": "img/s04.jpg", "cap": "화이트 · 골드 몰딩 패널"}, {"src": "img/s12.jpg", "cap": "블랙 · 아치"}, {"src": "img/s02.jpg", "cap": "우드 · 플루티드"}, {"src": "img/s01.jpg", "cap": "화이트 · 골드 몰딩"}, {"src": "img/s10.jpg", "cap": "블랙 · 하부 바"}, {"src": "img/s07.jpg", "cap": "화이트 · 아치"}, {"src": "img/s03.jpg", "cap": "화이트 · 골드 몰딩"}, {"src": "img/s08.jpg", "cap": "그린그레이 · 패턴유리"}, {"src": "img/s09.jpg", "cap": "골드 · 샤틴"}, {"src": "img/s06.jpg", "cap": "화이트 · 하부 패널"}], "folding": [], "auto": [], "double": [{"src": "img/a03.jpg", "cap": "블랙 · 아치 · 골드 손잡이"}, {"src": "img/a11.jpg", "cap": "화이트 클래식 패널 · 골드 몰딩"}, {"src": "img/a10.jpg", "cap": "그레이 · 골드 몰딩"}, {"src": "img/a09.jpg", "cap": "우드 · 플루티드"}, {"src": "img/a04.jpg", "cap": "화이트 · 오벌 유리"}, {"src": "img/a05.jpg", "cap": "우드 · 샤틴"}, {"src": "img/a02.jpg", "cap": "블랙 · 격자"}, {"src": "img/a07.jpg", "cap": "화이트 · 투명유리"}, {"src": "img/a12.jpg", "cap": "화이트 · 하부 패널"}, {"src": "img/a06.jpg", "cap": "블랙 · 격자"}, {"src": "img/a08.jpg", "cap": "화이트 · 투명유리"}, {"src": "img/a01.jpg", "cap": "화이트 · 격자"}]}, "glasses": [{"key": "clear", "name": "투명"}, {"key": "bronze", "name": "브론즈"}, {"key": "satin", "name": "투명사틴"}, {"key": "fluted", "name": "플루티드"}], "frames": [{"key": "white", "name": "백색", "hex": "#ebe8e2", "metal": 0.1, "rough": 0.42}, {"key": "black", "name": "검정", "hex": "#1d1d1f", "metal": 0.55, "rough": 0.36}, {"key": "gray", "name": "그레이", "hex": "#7b7d81", "metal": 0.9, "rough": 0.3}, {"key": "gold", "name": "샴페인골드", "hex": "#c9a66a", "metal": 1, "rough": 0.25}]}</script>
 <script src="../price.js"></script>
@@ -1377,10 +1392,22 @@ $('p-quote').addEventListener('click', () => {
 const TALK_URL = 'https://talk.naver.com/ct/w4ze8v?frm=home';
 $('p-talk').addEventListener('click', () => {
   const b = booths[S.focus]; if (!b) return;
-  const text = quoteText(b);
-  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
-    .then(() => srToast('견적을 복사했습니다. 톡톡 창에 붙여넣고 보내 주세요.'))
-    .catch(() => srToast('복사가 안 되면 이 화면을 캡처해 톡톡으로 보내 주세요.'));
+  $('ts-text').value = quoteText(b);
+  $('talk-sheet').hidden = false;
+});
+$('ts-cancel').addEventListener('click', () => { $('talk-sheet').hidden = true; });
+function copySync(text){
+  // 인앱 브라우저에서도 되도록 동기 복사 먼저, 그다음 clipboard API
+  let ok = false;
+  try { const t = $('ts-text'); t.value = text; t.removeAttribute('readonly'); t.focus(); t.select(); t.setSelectionRange(0, text.length); ok = document.execCommand('copy'); t.setAttribute('readonly', ''); } catch (e) {}
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  return ok;
+}
+$('ts-go').addEventListener('click', () => {
+  const text = $('ts-text').value;
+  const ok = copySync(text);
+  srToast(ok ? '복사 완료. 톡톡 입력칸을 길게 눌러 붙여넣기 해 주세요.' : '복사가 안 되면 위 내용을 캡처해 톡톡으로 보내 주세요.');
+  $('talk-sheet').hidden = true;
   if (!window.open(TALK_URL, '_blank')) location.href = TALK_URL;
 });
 
