@@ -128,6 +128,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #cases-sheet[hidden]{display:none}
 #rec-sheet{position:fixed;inset:0;z-index:66;background:rgba(0,0,0,.6);display:grid;place-items:end center}
 #rec-sheet[hidden]{display:none}
+.p-tools{display:flex;gap:14px;align-items:center}
+.p-fold{color:var(--brass-hi)!important;border:1px solid var(--line)!important;padding:5px 10px!important}
+#panel.mini{gap:10px}
+#panel.mini .desc,#panel.mini .spec,#panel.mini .opt,#panel.mini .note,#panel.mini #p-share,#panel.mini #p-quote,#panel.mini .price small{display:none!important}
+#panel.mini .price{padding:8px 12px;display:flex;justify-content:space-between;align-items:baseline}
+.p-tools .close{white-space:nowrap}
+#panel.mini .eyebrow{display:none}
+#panel.mini .price b{font-size:19px}
+#panel.mini .actions{position:static;margin-top:0;padding:0;background:none;grid-template-columns:1fr 1fr}
+#panel.mini .btn.talk{grid-column:auto}
+#panel.mini .btn{padding:11px 6px}
 @media (max-width:560px){.hud-actions{flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 24px)}.hud-actions .ghost{padding:7px 9px;letter-spacing:.02em;font-size:12px}}
 .rec-q p{margin:0 0 8px;font-size:14px;line-height:1.5}
 .rec-q p small{color:var(--muted)}
@@ -303,7 +314,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <aside id="panel" aria-live="polite">
   <div class="p-head">
-    <div class="p-top"><span class="eyebrow" id="p-en"></span><button class="close" id="p-close">← 전시장</button></div>
+    <div class="p-top"><span class="eyebrow" id="p-en"></span><span class="p-tools"><button class="close p-fold" id="p-mini" type="button" aria-expanded="true">접기 ▼</button><button class="close" id="p-close">← 전시장</button></span></div>
     <h2 id="p-name"></h2>
   </div>
   <p class="desc" id="p-desc"></p>
@@ -1093,9 +1104,15 @@ function flyTo(pos, target, dur, done){
   controls.enabled = false;
   fly = { p0:camera.position.clone(), t0:controls.target.clone(), p1:pos.clone(), t1:target.clone(), k:0, dur:reduceMotion ? .01 : dur, done };
 }
+function setMini(on){
+  $('panel').classList.toggle('mini', on);
+  $('p-mini').textContent = on ? '펼치기 ▲' : '접기 ▼';
+  $('p-mini').setAttribute('aria-expanded', String(!on));
+}
 function focusBooth(i){
   const b = booths[i]; S.focus = i;
   document.body.classList.add('focused');
+  setMini(isMobile);
   fillPanel(b); markDock(i);
   const dist = isMobile ? 6.8 : 6.0;
   const target = b.doorWorld.clone().setY(1.35);
@@ -1577,6 +1594,7 @@ function renderRec(){
 document.querySelectorAll('#rec-sheet .rec-opts button').forEach(b => b.addEventListener('click', () => { REC_ANS[b.parentElement.dataset.q] = b.dataset.v; renderRec(); }));
 $('to-rec').addEventListener('click', () => { $('rec-sheet').hidden = false; renderRec(); });
 $('rec-close').addEventListener('click', () => { $('rec-sheet').hidden = true; });
+$('p-mini').addEventListener('click', () => setMini(!$('panel').classList.contains('mini')));
 $('ts-cancel').addEventListener('click', () => { $('talk-sheet').hidden = true; });
 function copySync(text){
   // 인앱 브라우저에서도 되도록 동기 복사 먼저, 그다음 clipboard API
