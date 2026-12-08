@@ -5,7 +5,7 @@
 <meta name="description" content="현관중문금문 3D 가상 쇼룸. 중문 종류·유리·색상을 바꿔 보고 예상 견적까지 확인하세요.">
 <meta property="og:title" content="현관중문 3D 가상 쇼룸 | 현관중문금문">
 <meta property="og:description" content="중문을 직접 바꿔 보고 실제 시공 사진과 예상가를 확인하세요.">
-<meta property="og:image" content="https://park-gold.github.io/golddoor-estimate/showroom/img/t02.jpg">
+<meta property="og:image" content="https://park-gold.github.io/golddoor-estimate/showroom/img/golddoor-main.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=IBM+Plex+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@400;600&display=swap">
@@ -35,6 +35,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   background:radial-gradient(120% 80% at 50% 45%,rgba(10,9,8,.55),rgba(10,9,8,.96) 70%);
   transition:opacity 1.4s ease, visibility 1.4s;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 #intro.loading{background:var(--ink)}
+.intro-hero{display:block;width:min(760px,94vw);height:auto;margin:0 auto 22px;border:1px solid rgba(201,169,107,.35);box-shadow:0 20px 60px rgba(0,0,0,.6)}
 #intro.gone{opacity:0;visibility:hidden;pointer-events:none}
 .intro-inner{display:grid;gap:22px;justify-items:center;max-width:640px}
 .mark{font-family:var(--f-display);font-weight:300;font-size:clamp(44px,9vw,104px);letter-spacing:.32em;margin-right:-.32em;line-height:1;
@@ -259,10 +260,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <div id="intro" class="loading" role="dialog" aria-label="입장">
   <div class="intro-inner">
-    <div class="mark">GOLDDOOR</div>
-    <div class="mark-ko">현관중문금문</div>
-    <div class="rule"></div>
-    <p class="tagline">문 하나로, 집의 첫인상이 달라집니다.</p>
+    <img class="intro-hero" src="img/golddoor-main.jpg" alt="금문 GOLDDOOR 현관을 디자인하다 · 슬림3연동 · 원슬라이딩 · 유압도어 · 상담 010-3477-8204" width="966" height="500">
     <div class="progress" id="progress"><span id="progress-label">전시장을 준비하고 있습니다</span><div class="bar"><i id="progress-bar"></i></div></div>
     <button class="enter" id="enter" hidden>입장하기</button>
   </div>
