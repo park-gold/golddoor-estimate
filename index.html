@@ -267,6 +267,20 @@
   }
   .gd-trust-strip { background:#1E242B; color:#FFFFFF; font-size:12px; padding:9px 16px; text-align:center; letter-spacing:-0.01em; word-break:keep-all; }
   .gd-trust-strip span { color:#E2C799; font-weight:600; }
+  .rc-meta { display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:11.5px; color:var(--muted); }
+  .rc-badge { font-size:11px; font-weight:700; color:#8A6938; background:#F6F0E6; border:1px solid #E2CFAF; padding:2px 8px; border-radius:4px; }
+  .rc-sec { font-size:11.5px; font-weight:800; color:var(--primary); margin:4px 0 -2px; }
+  .rc-sep { border-top:1px dashed var(--border); margin:4px 0; }
+  .line-row.rc-sub span:last-child { color:#8A6938; }
+  .btn-img { background:#1E242B; color:#fff; }
+  .img-sheet { display:none; position:fixed; inset:0; background:rgba(15,23,42,.75); z-index:95; align-items:center; justify-content:center; padding:16px; flex-direction:column; gap:10px; }
+  .img-sheet.show { display:flex; }
+  .img-sheet img { max-width:100%; max-height:72vh; border-radius:12px; background:#fff; }
+  .img-sheet p { color:#fff; font-size:13px; font-weight:700; text-align:center; }
+  .img-sheet button { background:#fff; color:#0F172A; border:none; border-radius:10px; padding:10px 22px; font-weight:800; font-size:14px; }
+  .sticky-btns { display:flex; gap:6px; }
+  .sticky-talk { background:#fff; color:#03A94D; border:1.5px solid #03C75A; padding:10px 12px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer; white-space:nowrap; }
+  .capturing .cta-stack, .capturing .notice, .capturing .talk-guide-box, .capturing .rc-empty { display:none !important; }
 </style>
 </head>
 <body>
@@ -369,6 +383,7 @@
     <div class="receipt-head">
       <h2>현관중문금문 예상 견적서</h2>
       <p>경기도 양주시 율정로 217 | 상담전화 010-3477-8204</p>
+      <div class="rc-meta"><span id="rcDate"></span><span class="rc-badge">실측 후 확정</span></div>
     </div>
 
     <div class="line-items" id="receiptLines"></div>
@@ -383,6 +398,7 @@
       <a class="btn btn-outline" href="https://pf.kakao.com/_GmyxaM" target="_blank" rel="noopener">💛 카카오톡 채널 상담</a>
       <button class="btn btn-outline" onclick="submitToNaverTalkChat()">💬 네이버 톡톡으로 보내기</button>
       <button class="btn btn-outline" onclick="shareToFamily()">👨‍👩‍👧 가족에게 보내기 (카톡·문자)</button>
+      <button class="btn btn-img" onclick="saveQuoteImage()">🖼️ 견적서 이미지로 저장</button>
       <button class="btn btn-outline" onclick="copyEstimate()">📋 견적 내역만 복사하기</button>
       <a class="btn btn-print" href="https://blog.naver.com/golddoor_8204" target="_blank">🏠 시공사례 보러가기 (네이버 블로그)</a>
     </div>
@@ -400,13 +416,22 @@
   </div>
 </div>
 
+<div class="img-sheet" id="imgSheet" onclick="if(event.target===this)this.classList.remove('show')">
+  <p>이미지를 길게 눌러 저장하거나 공유하세요</p>
+  <img id="imgSheetImg" alt="금문 예상 견적서">
+  <button onclick="document.getElementById('imgSheet').classList.remove('show')">닫기</button>
+</div>
+
 <div class="sticky-bar" id="stickyBar">
   <div class="sticky-inner">
     <div>
       <div style="font-size:11px; color:var(--muted);">예상 견적 (부가세 별도)</div>
       <div style="font-size:19px; font-weight:900; color:var(--primary);" id="stickyTotal">680,000원</div>
     </div>
-    <button class="sticky-cta" onclick="sendSms()">✉️ 문자로 견적 보내기</button>
+    <div class="sticky-btns">
+      <button class="sticky-talk" onclick="submitToNaverTalkChat()">💬 톡톡</button>
+      <button class="sticky-cta" onclick="sendSms()">✉️ 문자로 견적 보내기</button>
+    </div>
   </div>
 </div>
 
@@ -649,17 +674,68 @@ function updateReceipt() {
     adjRow = `<div class="line-row"><span>현장 할인/조정</span><span style="color:#DC2626;">${s.adj > 0 ? '+' : ''}${fmt(s.adj)}</span></div>`;
   }
 
+  const optAdd = s.glass.add + s.colorAdd + (state.gosi ? window.GD_PRICE.gosiAdd : 0);
+  const emp = v => (v === '미입력' || v === '없음') ? ' rc-empty' : '';
+  document.getElementById('rcDate').textContent = '산출일 ' + new Date().toLocaleDateString('ko-KR');
   document.getElementById('receiptLines').innerHTML = `
-    <div class="line-row"><span>선택 도어</span><span>${s.door.name} (${fmt(s.door.base)})</span></div>
-    <div class="line-row"><span>현관 넓이</span><span>${s.width.name} (${s.widthAdd === 0 ? '기본' : '+' + fmt(s.widthAdd)})</span></div>
-    <div class="line-row"><span>유리 (${s.glass.category})</span><span>${s.glass.name}${state.gosi ? ' + 고시' : ''} (${s.glass.add === 0 ? '기본' : '+' + fmt(s.glass.add)})</span></div>
-    <div class="line-row"><span>프레임 색상</span><span>${s.color.name} (${s.color.ask ? '추가금 상담' : s.colorAdd === 0 ? '기본' : '+' + fmt(s.colorAdd)})</span></div>
+    <div class="rc-sec">선택 사양</div>
+    <div class="line-row"><span>선택 모델</span><span>${s.door.name}</span></div>
+    <div class="line-row"><span>가로 규격</span><span>${s.width.name}</span></div>
+    <div class="line-row"><span>유리 (${s.glass.category})</span><span>${s.glass.name}${state.gosi ? ' + 고시' : ''}</span></div>
+    <div class="line-row"><span>프레임 색상</span><span>${s.color.name}${s.color.ask ? ' (추가금 상담)' : ''}</span></div>
+    <div class="rc-sep"></div>
+    <div class="rc-sec">금액</div>
+    <div class="line-row"><span>기본 시공가</span><span>${fmt(s.door.base)}</span></div>
+    <div class="line-row${s.widthAdd ? ' rc-sub' : ''}"><span>규격 추가금</span><span>${s.widthAdd ? '+' + fmt(s.widthAdd) : '없음'}</span></div>
+    <div class="line-row${optAdd ? ' rc-sub' : ''}"><span>프레임·유리 옵션</span><span>${optAdd ? '+' + fmt(optAdd) : '없음'}</span></div>
     ${adjRow}
-    <div class="line-row"><span>고객 / 연락처</span><span>${name} / ${phone}</span></div>
-    <div class="line-row"><span>시공 현장</span><span>${apt}</span></div>
-    <div class="line-row"><span>요청 메모</span><span>${memo}</span></div>
+    <div class="rc-sep${emp(name)&&emp(phone)&&emp(apt)&&emp(memo) ? ' rc-empty' : ''}"></div>
+    <div class="line-row${emp(name)&&emp(phone)}"><span>고객 / 연락처</span><span>${name} / ${phone}</span></div>
+    <div class="line-row${emp(apt)}"><span>시공 현장</span><span>${apt}</span></div>
+    <div class="line-row${emp(memo)}"><span>요청 메모</span><span>${memo}</span></div>
     ${vatText ? `<div class="line-row"><span>부가세 기준</span><span>${vatText}</span></div>` : ''}
   `;
+}
+
+let __h2c;
+function loadH2C() {
+  if (window.html2canvas) return Promise.resolve();
+  return __h2c || (__h2c = new Promise((ok, no) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+    sc.onload = ok; sc.onerror = () => { __h2c = null; no(); };
+    document.head.appendChild(sc);
+  }));
+}
+
+async function saveQuoteImage() {
+  showToast('견적서 이미지를 만드는 중입니다...');
+  const card = document.getElementById('receiptCard');
+  try {
+    await loadH2C();
+    card.classList.add('capturing');
+    const canvas = await html2canvas(card, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+    card.classList.remove('capturing');
+    const s = getSelected();
+    const fname = `금문_예상견적서_${s.door.name.replace(/[\\/:*?"<>|\s]+/g, '_')}.png`;
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    const file = new File([blob], fname, { type: 'image/png' });
+    const inApp = /KAKAOTALK|Instagram|FBAN|FBAV|NAVER|Line\//i.test(navigator.userAgent);
+    if (!inApp && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: '금문 예상 견적서' }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const url = canvas.toDataURL('image/png');
+    if (inApp || /Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      document.getElementById('imgSheetImg').src = url;
+      document.getElementById('imgSheet').classList.add('show');
+      return;
+    }
+    const a = document.createElement('a'); a.download = fname; a.href = url; a.click();
+    showToast('견적서 이미지를 저장했습니다. 카톡으로 가족에게 보내 보세요!');
+  } catch (e) {
+    card.classList.remove('capturing');
+    showToast('이미지 저장이 안 되면 화면을 캡처해 주세요.');
+  }
 }
 
 function buildCustomerText() {
