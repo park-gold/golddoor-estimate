@@ -124,9 +124,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .wchips .chip[disabled]{opacity:.35}
 #toast-sr{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);z-index:70;background:#15110b;color:var(--text);border:1px solid var(--brass);padding:10px 16px;font-size:13px;display:none;max-width:90vw;text-align:center}
 #fatal a{color:var(--brass-hi)}
+#cases-sheet{position:fixed;inset:0;z-index:66;background:rgba(0,0,0,.6);display:grid;place-items:end center}
+#cases-sheet[hidden]{display:none}
+.cs-box{width:min(560px,100%);max-height:86vh;overflow-y:auto;background:#15110b;border:1px solid var(--brass);border-bottom:0;box-sizing:border-box;padding:20px 18px 24px;display:grid;gap:12px;align-content:start}
+.cs-head{display:flex;justify-content:space-between;align-items:center}
+.cs-head h3{margin:0;font-family:var(--f-serif);font-size:19px;color:var(--brass-hi)}
+#cs-q{width:100%;background:#0c0b0a;color:var(--text);border:1px solid var(--brass);padding:12px;font-size:16px}
+.cs-note{margin:0;font-size:12px;color:var(--muted);line-height:1.6}
+.cs-item{border:1px solid var(--line);padding:12px 14px;display:grid;gap:8px}
+.cs-item h4{margin:0;font-size:16px;font-family:var(--f-serif)}
+.cs-item h4 small{font-size:12px;color:var(--muted);margin-left:6px;font-family:inherit}
+.cs-posts{display:grid;gap:4px;font-size:13px}
+.cs-posts a{color:#e8dcc6;text-decoration:none;border-bottom:1px dotted var(--line);padding:4px 0}
+.cs-posts a b{color:var(--brass-hi);font-weight:500;margin-right:6px}
+.cs-3d{display:flex;flex-wrap:wrap;gap:6px}
+.cs-3d button{background:none;border:1px solid var(--brass);color:var(--text);font-size:12px;padding:6px 10px}
 #talk-sheet{position:fixed;inset:0;z-index:65;background:rgba(0,0,0,.6);display:grid;place-items:end center}
 #talk-sheet[hidden]{display:none}
-.ts-box{width:min(520px,100%);background:#15110b;border:1px solid var(--brass);border-bottom:0;padding:20px max(18px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 18px);display:grid;gap:12px}
+.ts-box{width:min(520px,100%);background:#15110b;border:1px solid var(--brass);border-bottom:0;box-sizing:border-box;padding:20px 18px 24px;display:grid;gap:12px}
 .ts-box h3{margin:0;font-family:var(--f-serif);font-size:19px;color:var(--brass-hi)}
 .ts-hint{margin:0;font-size:13px;line-height:1.6;color:#cfc6b8}
 #ts-text{width:100%;background:#0c0b0a;color:var(--text);border:1px solid var(--line);padding:10px;font:13px/1.6 inherit;resize:none}
@@ -257,6 +272,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <header class="hud">
   <div class="brand"><b>GOLDDOOR</b><span>현관중문금문 가상 쇼룸</span></div>
   <div class="hud-actions">
+    <button class="ghost" id="to-cases" type="button">우리 아파트 사례</button>
     <a class="ghost" id="to-quote" href="../">예상 견적</a>
     <button class="ghost" id="overview">전체 보기</button>
     <button class="ghost" id="sound" aria-pressed="true">소리 끄기</button>
@@ -318,6 +334,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <div id="fatal" hidden></div>
 <div id="toast-sr" role="status"></div>
+<div id="cases-sheet" hidden role="dialog" aria-modal="true" aria-label="우리 아파트 시공사례">
+  <div class="cs-box">
+    <div class="cs-head"><h3>우리 아파트 시공사례</h3><button class="close" id="cs-close" type="button">닫기</button></div>
+    <input id="cs-q" type="search" placeholder="아파트 이름 (예: 옥정 푸르지오, 탑석자이)" autocomplete="off" enterkeyhint="search">
+    <p class="cs-note" id="cs-note">양주·의정부·남양주 등 금문이 실제 시공한 단지 136곳의 블로그 시공글입니다.</p>
+    <div id="cs-list"></div>
+  </div>
+</div>
 <div id="talk-sheet" hidden role="dialog" aria-modal="true" aria-label="톡톡으로 보낼 견적">
   <div class="ts-box">
     <h3>톡톡으로 보낼 견적</h3>
@@ -329,6 +353,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <script type="application/json" id="gd-data">{"photos": {"triple": [{"src": "img/t04.jpg", "cap": "블랙 · 하부 바 · 투명유리"}, {"src": "img/t11.jpg", "cap": "실버 · 플루티드 유리"}, {"src": "img/t09.jpg", "cap": "블랙 · 격자 바"}, {"src": "img/t02.jpg", "cap": "화이트 · 아치 패턴"}, {"src": "img/t03.jpg", "cap": "블랙 격자 · 패턴유리"}, {"src": "img/t10.jpg", "cap": "화이트 · 트리플 아치"}, {"src": "img/t06.jpg", "cap": "골드 · 그레이 유리"}, {"src": "img/t05.jpg", "cap": "블랙 · 투명유리"}, {"src": "img/t12.jpg", "cap": "화이트 · 격자 바"}, {"src": "img/t08.jpg", "cap": "네이비 · 상하 분할"}, {"src": "img/t07.jpg", "cap": "그레이 · 격자 바"}, {"src": "img/t01.jpg", "cap": "화이트 · 투명유리"}], "one": [{"src": "img/o05.jpg", "cap": "화이트 · 아치 유리"}, {"src": "img/o12.jpg", "cap": "블랙 · 격자 투명"}, {"src": "img/o06.jpg", "cap": "화이트 · 반원 유리"}, {"src": "img/o02.jpg", "cap": "블랙 · 격자 바"}, {"src": "img/o08.jpg", "cap": "네이비 · 아치"}, {"src": "img/o11.jpg", "cap": "블랙 · 샤틴 격자"}, {"src": "img/o07.jpg", "cap": "화이트 · 아치"}, {"src": "img/o03.jpg", "cap": "블랙 · 격자 바"}, {"src": "img/o04.jpg", "cap": "화이트 · 루버 포인트"}, {"src": "img/o10.jpg", "cap": "화이트 · 샤틴"}, {"src": "img/o01.jpg", "cap": "블랙 · 투명유리"}], "swing": [{"src": "img/s05.jpg", "cap": "블랙 · 하부 바"}, {"src": "img/s11.jpg", "cap": "화이트 · 반아치"}, {"src": "img/s04.jpg", "cap": "화이트 · 골드 몰딩 패널"}, {"src": "img/s12.jpg", "cap": "블랙 · 아치"}, {"src": "img/s02.jpg", "cap": "우드 · 플루티드"}, {"src": "img/s01.jpg", "cap": "화이트 · 골드 몰딩"}, {"src": "img/s10.jpg", "cap": "블랙 · 하부 바"}, {"src": "img/s07.jpg", "cap": "화이트 · 아치"}, {"src": "img/s03.jpg", "cap": "화이트 · 골드 몰딩"}, {"src": "img/s08.jpg", "cap": "그린그레이 · 패턴유리"}, {"src": "img/s09.jpg", "cap": "골드 · 샤틴"}, {"src": "img/s06.jpg", "cap": "화이트 · 하부 패널"}], "folding": [], "auto": [], "double": [{"src": "img/a03.jpg", "cap": "블랙 · 아치 · 골드 손잡이"}, {"src": "img/a11.jpg", "cap": "화이트 클래식 패널 · 골드 몰딩"}, {"src": "img/a10.jpg", "cap": "그레이 · 골드 몰딩"}, {"src": "img/a09.jpg", "cap": "우드 · 플루티드"}, {"src": "img/a04.jpg", "cap": "화이트 · 오벌 유리"}, {"src": "img/a05.jpg", "cap": "우드 · 샤틴"}, {"src": "img/a02.jpg", "cap": "블랙 · 격자"}, {"src": "img/a07.jpg", "cap": "화이트 · 투명유리"}, {"src": "img/a12.jpg", "cap": "화이트 · 하부 패널"}, {"src": "img/a06.jpg", "cap": "블랙 · 격자"}, {"src": "img/a08.jpg", "cap": "화이트 · 투명유리"}, {"src": "img/a01.jpg", "cap": "화이트 · 격자"}]}, "glasses": [{"key": "clear", "name": "투명"}, {"key": "bronze", "name": "브론즈"}, {"key": "satin", "name": "투명사틴"}, {"key": "fluted", "name": "플루티드"}], "frames": [{"key": "white", "name": "백색", "hex": "#ebe8e2", "metal": 0.1, "rough": 0.42}, {"key": "black", "name": "검정", "hex": "#1d1d1f", "metal": 0.55, "rough": 0.36}, {"key": "gray", "name": "그레이", "hex": "#7b7d81", "metal": 0.9, "rough": 0.3}, {"key": "gold", "name": "샴페인골드", "hex": "#c9a66a", "metal": 1, "rough": 0.25}]}</script>
 <script src="../price.js"></script>
+<script src="../cases.js"></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -1451,6 +1476,41 @@ function applyShared(){
   if (['auto3', 'auto1'].includes(q.get('t'))) b.autoType = q.get('t');
   return i;
 }
+// 우리 아파트 시공사례: 블로그 시공글 목록(../cases.js)에서 단지명으로 찾기
+const CASE_BOOTH = d => /자동/.test(d) ? 'auto' : /원슬라이딩/.test(d) ? 'one' : /스윙/.test(d) ? 'swing' : /양개/.test(d) ? 'double' : /3연동/.test(d) ? 'triple' : null;
+function renderCases(){
+  const q = $('cs-q').value.trim(), list = $('cs-list'); list.innerHTML = '';
+  if (!window.GD_findCases) return;
+  const res = q.length >= 2 ? window.GD_findCases(q) : [];
+  $('cs-note').textContent = q.length < 2 ? '양주·의정부·남양주 등 금문이 실제 시공한 단지 136곳의 블로그 시공글입니다.'
+    : res.length ? `${res.length}개 단지를 찾았습니다. 글을 누르면 실제 시공 사진(블로그)이 열립니다.`
+    : '아직 이 단지 시공글은 없습니다. 같은 동네 단지 이름으로 찾거나 톡톡으로 물어봐 주세요.';
+  for (const c of res) {
+    const el = document.createElement('div'); el.className = 'cs-item';
+    const h = document.createElement('h4'); h.textContent = c.a; const sm = document.createElement('small'); sm.textContent = `${c.r} · 시공글 ${c.p.length}편`; h.appendChild(sm); el.appendChild(h);
+    const ps = document.createElement('div'); ps.className = 'cs-posts';
+    for (const [no, door, d] of c.p.slice(0, 5)) {
+      const a = document.createElement('a'); a.href = 'https://blog.naver.com/golddoor_8204/' + no; a.target = '_blank'; a.rel = 'noopener';
+      const b = document.createElement('b'); b.textContent = door; a.appendChild(b); a.appendChild(document.createTextNode(`${d} 시공 사진 보기`)); ps.appendChild(a);
+    }
+    el.appendChild(ps);
+    const ids = [...new Set(c.p.map(p => CASE_BOOTH(p[1])).filter(Boolean))];
+    if (ids.length && S.phase === 'tour') {
+      const box = document.createElement('div'); box.className = 'cs-3d';
+      for (const id of ids) {
+        const i = booths.findIndex(b => b.prod.id === id); if (i < 0) continue;
+        const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = `${booths[i].prod.name} 3D로 보기`;
+        bt.addEventListener('click', () => { $('cases-sheet').hidden = true; focusBooth(i); });
+        box.appendChild(bt);
+      }
+      el.appendChild(box);
+    }
+    list.appendChild(el);
+  }
+}
+$('to-cases').addEventListener('click', () => { $('cases-sheet').hidden = false; renderCases(); setTimeout(() => $('cs-q').focus(), 50); });
+$('cs-close').addEventListener('click', () => { $('cases-sheet').hidden = true; });
+$('cs-q').addEventListener('input', renderCases);
 $('ts-cancel').addEventListener('click', () => { $('talk-sheet').hidden = true; });
 function copySync(text){
   // 인앱 브라우저에서도 되도록 동기 복사 먼저, 그다음 clipboard API
