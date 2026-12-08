@@ -60,6 +60,17 @@
     display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start;
   }
 
+  .case-q { width: 100%; padding: 12px; font-size: 16px; border: 1.5px solid var(--border); border-radius: 10px; }
+  .case-list { display: grid; gap: 10px; margin-top: 10px; }
+  .case-list:empty { display: none; }
+  .case-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #fff; }
+  .case-item h4 { margin: 0 0 6px; font-size: 15px; }
+  .case-item h4 small { color: var(--muted); font-weight: 500; margin-left: 6px; font-size: 12px; }
+  .case-item a { display: block; font-size: 13px; color: #1E293B; padding: 4px 0; border-bottom: 1px dashed var(--border); text-decoration: none; }
+  .case-item a b { color: var(--primary); margin-right: 6px; }
+  .case-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .case-acts button { border: 1px solid var(--primary); background: #fff; color: var(--primary); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 700; }
+  .case-none { font-size: 13px; color: var(--muted); }
   .panel {
     background: var(--card); border-radius: 16px; padding: 18px 16px; border: 1px solid var(--border);
     box-shadow: 0 4px 12px rgba(15,23,42,0.03); margin-bottom: 18px;
@@ -276,6 +287,12 @@
 
 <div class="main-layout" id="calcView">
   <div class="left-col">
+    <div class="panel case-panel">
+      <div class="panel-title">🏢 우리 아파트 시공사례 찾기 <span class="spec-hint">금문이 실제 시공한 136개 단지</span></div>
+      <input id="caseQ" class="case-q" type="search" placeholder="아파트 이름 (예: 옥정 푸르지오, 탑석자이)" autocomplete="off" enterkeyhint="search">
+      <div id="caseList" class="case-list"></div>
+    </div>
+
     <div class="panel">
       <div class="panel-title">
         <span class="step-badge">STEP 1</span> 원하시는 도어 모델을 선택하세요
@@ -392,6 +409,7 @@
 </footer>
 
 <script src="price.js"></script>
+<script src="cases.js"></script>
 <script>
 const TALK_CHAT_URL = "https://talk.naver.com/ct/w4ze8v?frm=home";
 
@@ -690,6 +708,37 @@ function submitToNaverTalkChat() {
   // 누른 즉시 열어야 인앱 브라우저가 팝업으로 막지 않는다
   if (!window.open(TALK_CHAT_URL, "_blank")) window.location.href = TALK_CHAT_URL;
 }
+
+// 우리 아파트 시공사례 찾기 (cases.js)
+const CASE_DOOR = d => /원슬라이딩 자동/.test(d) ? 'auto1' : /자동/.test(d) ? 'auto3' : /원슬라이딩/.test(d) ? 'oneslide' : /스윙/.test(d) ? 'swing' : /양개/.test(d) ? 'asym' : /3연동/.test(d) ? 'slim3' : null;
+function renderCases() {
+  const q = document.getElementById('caseQ').value.trim(), list = document.getElementById('caseList');
+  list.innerHTML = '';
+  if (q.length < 2 || !window.GD_findCases) return;
+  const res = window.GD_findCases(q);
+  if (!res.length) { list.innerHTML = '<div class="case-none">아직 이 단지 시공글은 없습니다. 같은 동네 단지 이름으로 찾거나 톡톡으로 물어봐 주세요.</div>'; return; }
+  res.forEach(c => {
+    const el = document.createElement('div'); el.className = 'case-item';
+    const h = document.createElement('h4'); h.textContent = c.a; const sm = document.createElement('small'); sm.textContent = `${c.r} · 시공글 ${c.p.length}편`; h.appendChild(sm); el.appendChild(h);
+    c.p.slice(0, 5).forEach(([no, door, d]) => {
+      const a = document.createElement('a'); a.href = 'https://blog.naver.com/golddoor_8204/' + no; a.target = '_blank'; a.rel = 'noopener';
+      const b = document.createElement('b'); b.textContent = door; a.appendChild(b); a.appendChild(document.createTextNode(`${d} 시공 사진 보기`)); el.appendChild(a);
+    });
+    const ids = [...new Set(c.p.map(p => CASE_DOOR(p[1])).filter(id => id && getActiveDoors().some(x => x.id === id)))];
+    if (ids.length) {
+      const acts = document.createElement('div'); acts.className = 'case-acts';
+      ids.forEach(id => {
+        const bt = document.createElement('button'); bt.type = 'button';
+        bt.textContent = `${getActiveDoors().find(x => x.id === id).name}로 견적 보기`;
+        bt.addEventListener('click', () => { selectDoor(id); document.getElementById('doorGrid').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        acts.appendChild(bt);
+      });
+      el.appendChild(acts);
+    }
+    list.appendChild(el);
+  });
+}
+document.getElementById('caseQ').addEventListener('input', renderCases);
 
 const preset = new URLSearchParams(location.search);
 var FROM_SHOWROOM = preset.get('source') === 'showroom';
