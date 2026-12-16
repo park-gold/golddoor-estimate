@@ -375,7 +375,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   <div class="cs-box">
     <div class="cs-head"><h3>우리 아파트 시공사례</h3><button class="close" id="cs-close" type="button">닫기</button></div>
     <input id="cs-q" type="search" placeholder="아파트 이름 (예: 옥정 푸르지오, 탑석자이)" autocomplete="off" enterkeyhint="search">
-    <p class="cs-note" id="cs-note">양주·의정부·남양주 등 금문이 실제 시공한 단지 136곳의 블로그 시공글입니다.</p>
+    <p class="cs-note" id="cs-note">양주·의정부·남양주 등 금문이 실제 시공한 단지 137곳의 블로그 시공글입니다.</p>
     <div id="cs-list"></div>
   </div>
 </div>
@@ -1526,7 +1526,7 @@ function renderCases(){
   const q = $('cs-q').value.trim(), list = $('cs-list'); list.innerHTML = '';
   if (!window.GD_findCases) return;
   const res = q.length >= 2 ? window.GD_findCases(q) : [];
-  $('cs-note').textContent = q.length < 2 ? '양주·의정부·남양주 등 금문이 실제 시공한 단지 136곳의 블로그 시공글입니다.'
+  $('cs-note').textContent = q.length < 2 ? '양주·의정부·남양주 등 금문이 실제 시공한 단지 137곳의 블로그 시공글입니다.'
     : res.length ? `${res.length}개 단지를 찾았습니다. 글을 누르면 실제 시공 사진(블로그)이 열립니다.`
     : '아직 이 단지 시공글은 없습니다. 같은 동네 단지 이름으로 찾거나 톡톡으로 물어봐 주세요.';
   for (const c of res) {
