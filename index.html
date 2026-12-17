@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://park-gold.github.io/golddoor-estimate/">
-<link rel="stylesheet" href="consult.css?v=20261217">
+<link rel="stylesheet" href="consult.css?v=20261217b">
 <style>
   :root {
     --primary: #1B2A4A;
@@ -438,21 +438,19 @@
     </div>
 
     <div class="cta-stack">
-      <button class="btn btn-primary" onclick="openConsult()">📅 무료 방문 실측·상담 신청</button>
-      <button class="btn btn-naver-combo" onclick="sendSms()">✉️ 이 견적 문자로 보내기</button>
+      <button class="btn btn-primary" onclick="sendSms()">📱 문자로 바로 실측 신청하기</button>
+      <button class="btn btn-outline" onclick="openConsult()">📝 단지·메모 넣어서 신청하기</button>
       <a class="btn btn-outline" href="https://pf.kakao.com/_GmyxaM" target="_blank" rel="noopener">💛 카카오톡 채널 상담</a>
-      <button class="btn btn-outline" onclick="submitToNaverTalkChat()">💬 네이버 톡톡으로 보내기</button>
       <button class="btn btn-outline" onclick="shareToFamily()">👨‍👩‍👧 가족에게 보내기 (카톡·문자)</button>
       <button class="btn btn-img" onclick="saveQuoteImage()">🖼️ 견적서 이미지로 저장</button>
-      <button class="btn btn-outline" onclick="copyEstimate()">📋 견적 내역만 복사하기</button>
       <a class="btn btn-print" href="https://blog.naver.com/golddoor_8204" target="_blank">🏠 시공사례 보러가기 (네이버 블로그)</a>
     </div>
 
-    <p class="notice">※ 인스타그램 안에서 톡톡 창이 안 열리면, 오른쪽 위 ⋯ 메뉴에서 "외부 브라우저에서 열기"를 눌러 주세요. 전화 상담 010-3477-8204</p>
+    <p class="notice">※ 인스타그램 안에서 문자·톡톡이 안 열리면, 오른쪽 위 ⋯ 메뉴에서 "외부 브라우저에서 열기"를 눌러 주세요. 전화 상담 010-3477-8204</p>
 
     <div class="talk-guide-box">
-      <strong>💡 문자 접수 방법:</strong><br>
-      위 초록색 버튼을 누르면 <b>견적 내용이 채워진 문자창</b>이 열립니다. <b>전송</b>만 누르시면 됩니다. 현관 사진을 함께 보내 주시면 더 정확합니다. (010-3477-8204)
+      <strong>📱 문자 신청 방법:</strong><br>
+      위 <b>📱 문자로 바로 실측 신청하기</b>를 누르면 <b>견적 내용이 채워진 문자창</b>이 열립니다. <b>전송</b>만 누르시면 접수됩니다. <b>현관 사진을 함께 첨부</b>해 주시면 더 정확한 상담이 가능합니다. (010-3477-8204)
     </div>
 
     <p class="notice">
@@ -474,8 +472,8 @@
       <div style="font-size:19px; font-weight:900; color:var(--primary);" id="stickyTotal">680,000원</div>
     </div>
     <div class="sticky-btns">
-      <button class="sticky-talk" onclick="submitToNaverTalkChat()">💬 톡톡</button>
-      <button class="sticky-cta" onclick="sendSms()">✉️ 문자로 견적 보내기</button>
+      <button class="sticky-talk" onclick="openConsult()">📝</button>
+      <button class="sticky-cta" onclick="sendSms()">📱 문자로 바로 실측 신청</button>
     </div>
   </div>
 </div>
@@ -547,7 +545,7 @@
 <script src="price.js"></script>
 <script src="cases.js"></script>
 <script src="analytics.js"></script>
-<script src="consult.js?v=20261217"></script>
+<script src="consult.js?v=20261217b"></script>
 <script>
 const TALK_CHAT_URL = "https://talk.naver.com/ct/w4ze8v?frm=home";
 
@@ -780,19 +778,35 @@ function trackQuote() {
   }, 900);
 }
 
-/* 무료 실측·상담 신청 폼 열기 (입력한 성함·연락처·단지를 그대로 채워 줌) */
-function fmtWon(n) {
-  try { return fmt(n); } catch (e) { return ''; }
+/* 견적기 현재 선택값 → 문자 본문 재료 */
+function gdSmsPayload() {
+  const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  const s = getSelected();
+  const door = s.door.id === 'folding' ? ('폴딩도어 ' + (state.panels || 2) + '짝') : s.door.name;
+  const options = [
+    s.glass.name + (state.gosi ? ' + 고시' : ''),
+    s.color.name + (s.color.ask ? ' (추가금 상담)' : '')
+  ].filter(Boolean).join(' / ');
+  return {
+    apt: val('aptInput'),
+    door: door,
+    size: (s.width && s.width.name) || '',
+    options: options,
+    price: fmt(s.total),
+    memo: val('memoInput')
+  };
 }
+
+/* 무료 실측 신청 카드 열기 (단지·메모·견적을 채워 둠) */
 function openConsult() {
   const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  const p = gdSmsPayload();
   if (window.GD_consult) {
-    const sel = getSelected();
     window.GD_consult.open({
-      name: val('custName'), phone: val('custPhone'), apt: val('aptInput'),
-      door: sel.door.id === 'folding' ? '폴딩도어' : sel.door.name,
-      size: (sel.width && sel.width.name) || '',
-      price: (fmtWon(sel.total))
+      apt: val('aptInput'),
+      memo: val('memoInput'),
+      door: p.door,
+      quote: { door: p.door, size: p.size, options: p.options, price: p.price }
     });
   } else {
     const box = document.getElementById('consult');
@@ -900,14 +914,25 @@ function buildCustomerText() {
 무료 방문 실측 및 상세 상담 요청드립니다.`;
 }
 
+function buildCustomerText() {
+  if (window.GD_sms) return window.GD_sms.build(gdSmsPayload());
+  const s = getSelected();
+  return `[현관중문금문 실측 신청]\n· 단지: ${document.getElementById('aptInput').value.trim() || '(미입력)'}\n· 중문: ${s.door.name}\n· 사이즈: ${s.width.name}\n· 예상 견적: ${fmt(s.total)} (부가세 별도)\n\n현관 사진을 함께 첨부해 주시면 더 정확히 상담드립니다.`;
+}
+
+/* 📱 문자로 바로 실측 신청 — 본문을 채워 문자 앱을 연다 (PC는 복사 + 안내) */
 function sendSms() {
   if (window.gdTrack) window.gdTrack('estimate_sms_click', { door: state.doorId });
-  if (!/Android|iPhone|iPad/i.test(navigator.userAgent)) {
-    navigator.clipboard.writeText(buildCustomerText()).catch(() => {});
-    showToast("견적을 복사했습니다. 휴대폰에서 010-3477-8204로 문자 보내 주세요.");
-    return;
+  if (window.GD_sms) { window.GD_sms.send(gdSmsPayload()); return; }
+  const text = buildCustomerText();
+  if (/Android/i.test(navigator.userAgent)) {
+    location.href = 'sms:01034778204?body=' + encodeURIComponent(text);
+  } else if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    location.href = 'sms:01034778204&body=' + encodeURIComponent(text);
+  } else {
+    navigator.clipboard.writeText(text).catch(() => {});
+    showToast('010-3477-8204로 아래 내용을 문자로 보내주세요 (내용 복사됨)');
   }
-  location.href = "sms:01034778204?&body=" + encodeURIComponent(buildCustomerText());
 }
 
 function copyEstimate() {
