@@ -265,7 +265,7 @@
     .sticky-bar { display: block !important; }
   }
   @media print {
-    .gd-trust-strip, .topbar, .copy-strip, .admin-bar, .left-col, .cta-stack, .admin-dispatch-box, .talk-guide-box, .sticky-bar, footer { display: none !important; }
+    .gd-trust-strip, .topbar, .admin-bar, .left-col, .cta-stack, .admin-dispatch-box, .talk-guide-box, .sticky-bar, footer { display: none !important; }
     .main-layout { display: block !important; }
     .receipt-card { position: static !important; border: 1px solid #000 !important; box-shadow: none !important; }
   }
@@ -297,9 +297,6 @@
   .hub-more { display:block; text-align:center; margin-top:10px; font-size:13px; font-weight:800; color:var(--primary); text-decoration:none; border:1.5px solid var(--primary); border-radius:10px; padding:10px; }
 
   /* ── 원터치 주소 복사 (data-copy-url + copylink.js) ── */
-  .copy-strip { background:#fff; border-bottom:1px solid var(--border); padding:10px 0; }
-  .copy-strip-inner { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-  .copy-strip-label { font-size:11.5px; font-weight:800; color:var(--muted); margin-right:2px; }
   .cbtn { display:inline-flex; align-items:center; justify-content:center; gap:3px; flex:0 0 auto;
     font-family:inherit; font-size:11.5px; font-weight:800; line-height:1.2; color:#1B2A4A;
     background:#EEF2FF; border:1px solid #C7D2FE; border-radius:99px; padding:8px 10px;
@@ -311,7 +308,6 @@
   .apt-card .apt-link { display:block; flex:1 1 auto; min-width:0; text-decoration:none; }
   .apt-card .apt-copy { flex:none; font-size:11px; padding:5px 8px; }
   @media (max-width:400px) {
-    .copy-strip-label { display:none; }
     .cbtn { font-size:11px; padding:8px 8px; }
   }
 </style>
@@ -337,15 +333,6 @@
       <a class="top-btn" href="https://blog.naver.com/golddoor_8204" target="_blank">공식 블로그</a>
       <a class="top-btn" href="tel:010-3477-8204">📞 010-3477-8204</a>
     </div>
-  </div>
-</div>
-
-<div class="copy-strip">
-  <div class="container copy-strip-inner">
-    <span class="copy-strip-label">📤 고객에게 보낼 주소</span>
-    <button type="button" class="cbtn" data-copy-url="https://park-gold.github.io/golddoor-estimate/"><span class="cp-label">🔗 견적기 주소복사</span></button>
-    <button type="button" class="cbtn" data-copy-url="https://park-gold.github.io/golddoor-estimate/showroom/"><span class="cp-label">🔗 3D쇼룸 복사</span></button>
-    <button type="button" class="cbtn" data-copy-url="https://park-gold.github.io/golddoor-estimate/apt/"><span class="cp-label">🔗 단지허브 복사</span></button>
   </div>
 </div>
 
@@ -481,7 +468,7 @@
 
 <div class="hub-panel">
   <div class="panel">
-    <div class="panel-title">🏢 주요 시공 단지 안내 <span class="spec-hint">단지별 시공 기록 30곳</span></div>
+    <div class="panel-title">🏢 주요 시공 단지 안내 <span class="spec-hint">시공 기록 많은 30곳 · 전체 142곳</span></div>
     <div class="apt-grid">
         <div class="apt-card">
           <a class="apt-link" href="apt/jeil-punggyeongchae/"><b>제일풍경채</b><span>양주 옥정</span></a>
@@ -532,7 +519,7 @@
           <button type="button" class="cbtn apt-copy" data-copy-url="https://park-gold.github.io/golddoor-estimate/apt/okjeong-daerim-3cha/" title="옥정 대림3차 페이지 주소 복사" aria-label="옥정 대림3차 페이지 주소 복사"><span class="cp-label">🔗 복사</span></button>
         </div>
     </div>
-    <a class="hub-more" href="apt/">단지별 시공사례 30곳 전체 보기 →</a>
+    <a class="hub-more" href="apt/">단지별 시공사례 142곳 전체 보기 →</a>
   </div>
 </div>
 
