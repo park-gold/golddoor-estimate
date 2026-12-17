@@ -106,6 +106,14 @@ table.hub td.blog{white-space:nowrap}
 .blink:hover{background:#D5F3E1;border-color:#7FD6A6}
 .bsub{display:inline-block;margin-left:5px;font-size:11px;color:var(--muted);font-weight:600}
 .bno{color:#94A3B8;font-weight:700}
+table.hub td.copy{white-space:nowrap}
+.cbtn{display:inline-flex;align-items:center;gap:3px;font-family:inherit;font-size:12px;font-weight:800;
+  line-height:1.2;color:#1B2A4A;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:99px;
+  padding:5px 9px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.cbtn:hover{background:#E0E7FF;border-color:#A5B4FC}
+.cbtn:active{transform:translateY(1px)}
+.cbtn.copied{color:#065F36;background:#E9F9F0;border-color:#7FD6A6}
+.cbtn.copyfail{color:#92400E;background:#FEF3C7;border-color:#FCD34D}
 
 footer{background:#1E242B;color:#CBD5E1;margin-top:26px;padding:24px 0 30px;font-size:12px;line-height:1.75}
 footer b{color:#fff}
@@ -131,4 +139,5 @@ footer .fbtns a{display:flex;align-items:center;justify-content:center;backgroun
   table.hub td.region,table.hub td.prod{display:inline;font-size:12px;color:var(--muted);white-space:normal}
   table.hub td.region::after{content:" · ";color:#CBD5E1}
   table.hub td.blog{margin-top:8px;white-space:normal}
+  table.hub td.copy{margin-top:6px;white-space:normal}
 }
