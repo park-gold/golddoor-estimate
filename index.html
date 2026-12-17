@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://park-gold.github.io/golddoor-estimate/">
-<link rel="stylesheet" href="consult.css">
+<link rel="stylesheet" href="consult.css?v=20261217">
 <style>
   :root {
     --primary: #1B2A4A;
@@ -547,7 +547,7 @@
 <script src="price.js"></script>
 <script src="cases.js"></script>
 <script src="analytics.js"></script>
-<script src="consult.js"></script>
+<script src="consult.js?v=20261217"></script>
 <script>
 const TALK_CHAT_URL = "https://talk.naver.com/ct/w4ze8v?frm=home";
 
@@ -781,13 +781,18 @@ function trackQuote() {
 }
 
 /* 무료 실측·상담 신청 폼 열기 (입력한 성함·연락처·단지를 그대로 채워 줌) */
+function fmtWon(n) {
+  try { return fmt(n); } catch (e) { return ''; }
+}
 function openConsult() {
   const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
   if (window.GD_consult) {
     const sel = getSelected();
     window.GD_consult.open({
       name: val('custName'), phone: val('custPhone'), apt: val('aptInput'),
-      door: sel.door.id === 'folding' ? '폴딩도어' : sel.door.name
+      door: sel.door.id === 'folding' ? '폴딩도어' : sel.door.name,
+      size: (sel.width && sel.width.name) || '',
+      price: (fmtWon(sel.total))
     });
   } else {
     const box = document.getElementById('consult');
