@@ -1,0 +1,46 @@
+/* 현관중문금문 — 무료 실측·상담 신청 폼 스타일 (index.html · 단지 페이지 공용) */
+#consult{margin:16px 0}
+.cf-card{background:#fff;border:1.5px solid var(--primary);border-radius:16px;overflow:hidden;
+  box-shadow:0 8px 24px rgba(27,42,74,.08)}
+.cf-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:linear-gradient(135deg,var(--primary) 0%,#263B66 100%);color:#fff;border:none;padding:15px 16px;cursor:pointer;font:inherit;text-align:left}
+.cf-head-t b{display:block;font-size:15px;font-weight:800}
+.cf-head-t span{display:block;font-size:11.5px;color:#FDE68A;font-weight:600;margin-top:2px}
+.cf-head-arrow{font-size:14px;transition:transform .2s}
+.cf-card.open .cf-head-arrow{transform:rotate(180deg)}
+.cf-body{display:none;padding:16px}
+.cf-card.open .cf-body{display:block}
+.cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cf-field{display:block;margin-bottom:10px}
+.cf-field span{display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:4px}
+.cf-field input,.cf-field select{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:11px 12px;
+  font-size:14px;background:#fff;color:var(--text)}
+.cf-field input:focus,.cf-field select:focus{outline:none;border-color:var(--primary)}
+.cf-agree{display:flex;gap:8px;align-items:flex-start;font-size:11.8px;color:#475569;line-height:1.5;margin:6px 0 10px}
+.cf-agree input{width:16px;height:16px;margin-top:2px;flex:none}
+.cf-agree b{color:var(--primary)}
+.cf-err{display:none;font-size:12.5px;font-weight:700;color:var(--danger);margin-bottom:8px}
+.cf-submit{width:100%;background:var(--naver);color:#fff;border:none;border-radius:12px;padding:14px;
+  font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(3,199,90,.22)}
+.cf-note{font-size:11.8px;color:var(--muted);line-height:1.55;margin-top:9px}
+.cf-note b{color:var(--primary)}
+.cf-done:focus{outline:none}
+.cf-done-head{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:11px 13px;margin-bottom:10px}
+.cf-done-head b{display:block;font-size:14.5px;color:#166534}
+.cf-done-head span{display:block;font-size:12px;color:#15803D;margin-top:2px}
+.cf-preview{background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:10px;padding:11px 13px;
+  font-size:12.3px;line-height:1.6;color:#334155;white-space:pre-wrap;word-break:break-all;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-bottom:10px}
+.cf-done-btns{display:grid;gap:8px}
+.cf-b{display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:11px;
+  padding:13px;font-size:14px;font-weight:800;cursor:pointer;border:none;font-family:inherit}
+.cf-b.sms{background:var(--naver);color:#fff}
+.cf-b.kakao{background:#FEE500;color:#3C1E1E}
+.cf-b.tel{background:#fff;color:var(--primary);border:1.5px solid var(--primary)}
+.cf-b.copy{background:#F1F5F9;color:#334155}
+.cf-again{background:none;border:none;color:var(--muted);font-size:12px;font-weight:700;
+  text-decoration:underline;cursor:pointer;margin-top:10px;font-family:inherit}
+
+@media (max-width:520px){
+  .cf-grid{grid-template-columns:1fr}
+}
