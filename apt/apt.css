@@ -60,9 +60,12 @@ h1{font-size:25px;line-height:1.34;letter-spacing:-.6px;color:var(--primary);mar
 .bar-box i{display:block;height:100%;background:linear-gradient(90deg,#3B5488,var(--primary));border-radius:6px}
 .bar-row .c{text-align:right;font-weight:800;color:var(--primary)}
 
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px;padding:0 2px}
+.tscroll table.rec{min-width:100%}
 table.rec{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
 table.rec th,table.rec td{border-bottom:1px solid var(--border);padding:9px 7px;text-align:left;vertical-align:middle}
-table.rec th{background:#F8FAFC;color:var(--muted);font-weight:700;font-size:12px}
+table.rec th{background:#F8FAFC;color:var(--muted);font-weight:700;font-size:12px;white-space:nowrap}
+table.rec td b{word-break:keep-all}
 table.rec td.num{text-align:right;font-weight:700;white-space:nowrap}
 table.rec tr:last-child td{border-bottom:none}
 table.rec td.price{color:#166534;font-weight:700;font-size:12.5px;white-space:nowrap}
