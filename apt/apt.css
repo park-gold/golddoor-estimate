@@ -99,6 +99,14 @@ details p{font-size:13px;color:#334155;margin-top:8px}
 .more{display:inline-block;margin-top:12px;font-size:13px;font-weight:800;color:var(--primary);text-decoration:none;
   border-bottom:2px solid var(--accent);padding-bottom:2px}
 
+/* 허브 단지 목록 — 블로그 바로가기 */
+table.hub td.blog{white-space:nowrap}
+.blink{display:inline-flex;align-items:center;gap:3px;text-decoration:none;font-size:12px;font-weight:800;
+  line-height:1.2;color:#065F36;background:#E9F9F0;border:1px solid #B4E7C9;border-radius:99px;padding:5px 9px}
+.blink:hover{background:#D5F3E1;border-color:#7FD6A6}
+.bsub{display:inline-block;margin-left:5px;font-size:11px;color:var(--muted);font-weight:600}
+.bno{color:#94A3B8;font-weight:700}
+
 footer{background:#1E242B;color:#CBD5E1;margin-top:26px;padding:24px 0 30px;font-size:12px;line-height:1.75}
 footer b{color:#fff}
 footer a{color:#E2C799;text-decoration:none}
@@ -110,4 +118,17 @@ footer .fbtns a{display:flex;align-items:center;justify-content:center;backgroun
   h1{font-size:21.5px}
   .others{grid-template-columns:1fr}
   .cta-row{grid-template-columns:1fr}
+
+  /* 좁은 화면: 단지 목록을 표 대신 한 줄짜리 카드로 펼친다 (블로그 버튼이 화면 밖으로 밀리지 않게) */
+  .hubwrap{overflow-x:visible;margin:0;padding:0}
+  table.hub,table.hub tbody{display:block}
+  table.hub thead{display:none}
+  table.hub tr{display:block;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+  table.hub tr:last-child{margin-bottom:0}
+  table.hub td{display:block;border:none;padding:0}
+  table.hub td.num{display:none}
+  table.hub td.apt{font-size:14.5px;line-height:1.35}
+  table.hub td.region,table.hub td.prod{display:inline;font-size:12px;color:var(--muted);white-space:normal}
+  table.hub td.region::after{content:" · ";color:#CBD5E1}
+  table.hub td.blog{margin-top:8px;white-space:normal}
 }
