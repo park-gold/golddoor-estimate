@@ -9,6 +9,9 @@
 <meta property="og:description" content="문·폭·유리·색을 고르면 예상가가 바로 나옵니다. 무료 실측.">
 <meta property="og:image" content="https://park-gold.github.io/golddoor-estimate/showroom/img/golddoor-main.jpg">
 <meta property="og:url" content="https://park-gold.github.io/golddoor-estimate/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://park-gold.github.io/golddoor-estimate/">
 <style>
   :root {
     --primary: #1B2A4A;
@@ -281,6 +284,15 @@
   .sticky-btns { display:flex; gap:6px; }
   .sticky-talk { background:#fff; color:#03A94D; border:1.5px solid #03C75A; padding:10px 12px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer; white-space:nowrap; }
   .capturing .cta-stack, .capturing .notice, .capturing .talk-guide-box, .capturing .rc-empty { display:none !important; }
+  .consult-wrap { max-width:480px; margin:14px auto 0; padding:0 18px; }
+  .hub-panel { max-width:480px; margin:20px auto 0; padding:0 18px; }
+  .hub-panel .panel { margin-bottom:0; }
+  .apt-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .apt-card { display:block; text-decoration:none; background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:10px 11px; }
+  .apt-card b { display:block; font-size:13px; font-weight:800; color:var(--primary); letter-spacing:-0.3px; }
+  .apt-card span { display:block; font-size:11.5px; color:var(--muted); margin-top:2px; font-weight:600; }
+  .apt-card:hover { border-color:#94A3B8; background:#fff; }
+  .hub-more { display:block; text-align:center; margin-top:10px; font-size:13px; font-weight:800; color:var(--primary); text-decoration:none; border:1.5px solid var(--primary); border-radius:10px; padding:10px; }
 </style>
 </head>
 <body>
@@ -300,11 +312,14 @@
     <div class="top-actions">
       <a class="top-btn" href="showroom/?rec=1">🧭 우리 집 중문 추천</a>
       <a class="top-btn" href="showroom/">🚪 3D 쇼룸·시공사진</a>
+      <a class="top-btn" href="apt/">🏢 단지별 시공사례</a>
       <a class="top-btn" href="https://blog.naver.com/golddoor_8204" target="_blank">공식 블로그</a>
       <a class="top-btn" href="tel:010-3477-8204">📞 010-3477-8204</a>
     </div>
   </div>
 </div>
+
+<div class="consult-wrap"><div id="consult" data-apt="" data-open="0"></div></div>
 
 <div class="main-layout" id="calcView">
   <div class="left-col">
@@ -394,6 +409,7 @@
     </div>
 
     <div class="cta-stack">
+      <button class="btn btn-primary" onclick="openConsult()">📅 무료 방문 실측·상담 신청</button>
       <button class="btn btn-naver-combo" onclick="sendSms()">✉️ 이 견적 문자로 보내기</button>
       <a class="btn btn-outline" href="https://pf.kakao.com/_GmyxaM" target="_blank" rel="noopener">💛 카카오톡 채널 상담</a>
       <button class="btn btn-outline" onclick="submitToNaverTalkChat()">💬 네이버 톡톡으로 보내기</button>
@@ -435,13 +451,37 @@
   </div>
 </div>
 
+<div class="hub-panel">
+  <div class="panel">
+    <div class="panel-title">🏢 주요 시공 단지 안내 <span class="spec-hint">단지별 시공 기록 30곳</span></div>
+    <div class="apt-grid">
+        <a class="apt-card" href="apt/jeil-punggyeongchae/"><b>제일풍경채</b><span>양주 옥정 · 115건</span></a>
+        <a class="apt-card" href="apt/daebang-2cha/"><b>대방2차</b><span>양주 옥정 · 64건</span></a>
+        <a class="apt-card" href="apt/hoechon-familie-elleef/"><b>회천 파밀리에 엘리프</b><span>양주 회천 · 62건</span></a>
+        <a class="apt-card" href="apt/okjeong-daerim-4cha/"><b>옥정 대림4차</b><span>양주 옥정 · 57건</span></a>
+        <a class="apt-card" href="apt/yangju-xi/"><b>양주자이</b><span>양주 · 51건</span></a>
+        <a class="apt-card" href="apt/okjeong-junghung-s/"><b>옥정 중흥S클래스</b><span>양주 옥정 · 44건</span></a>
+        <a class="apt-card" href="apt/yuljeong-13/"><b>율정마을 13단지</b><span>양주 옥정 · 38건</span></a>
+        <a class="apt-card" href="apt/deokjeong-jugong/"><b>덕정주공</b><span>양주 덕정 · 35건</span></a>
+        <a class="apt-card" href="apt/the-park-foret/"><b>더파크포레</b><span>양주 옥정 · 34건</span></a>
+        <a class="apt-card" href="apt/daebang-3cha/"><b>대방3차</b><span>양주 옥정 · 33건</span></a>
+        <a class="apt-card" href="apt/hoechon-daebang/"><b>회천대방</b><span>양주 회천 · 31건</span></a>
+        <a class="apt-card" href="apt/okjeong-daerim-3cha/"><b>옥정 대림3차</b><span>양주 옥정 · 27건</span></a>
+    </div>
+    <a class="hub-more" href="apt/">단지별 시공사례 30곳 전체 보기 →</a>
+  </div>
+</div>
+
 <footer>
-  <strong>현관중문금문</strong> | 슬로건: 현관을 디자인하다 | 주소: 경기도 양주시 율정로 217 | 대표전화: 010-3477-8204<br>
-  공식 블로그: https://blog.naver.com/golddoor_8204 | 인스타그램: https://www.instagram.com/gold_door
+  <strong>현관중문금문</strong> | 슬로건: 현관을 디자인하다 | 주소: 경기도 양주시 율정로 217 | 대표전화: 031-840-8204 · 상담: 010-3477-8204<br>
+  공식 블로그: https://blog.naver.com/golddoor_8204 | 인스타그램: https://www.instagram.com/gold_door |
+  <a href="apt/" style="color:var(--primary);font-weight:700;text-decoration:none;">단지별 시공사례</a>
 </footer>
 
 <script src="price.js"></script>
 <script src="cases.js"></script>
+<script src="analytics.js"></script>
+<script src="consult.js"></script>
 <script>
 const TALK_CHAT_URL = "https://talk.naver.com/ct/w4ze8v?frm=home";
 
@@ -656,6 +696,38 @@ function renderAll() {
   `).join('');
 
   updateReceipt();
+  trackQuote();
+}
+
+/* 견적 계산 이벤트 기록 (GA4 연결 시 그대로 전송, 연결 전에는 dataLayer에만 쌓임) */
+let __gdQuoteT = null, __gdQuoteFirst = true;
+function trackQuote() {
+  clearTimeout(__gdQuoteT);
+  __gdQuoteT = setTimeout(() => {
+    if (!window.gdTrack) return;
+    const sel = getSelected();
+    window.gdTrack(__gdQuoteFirst ? 'quote_view' : 'quote_change', {
+      door: state.doorId, width: state.widthId, glass: state.glassId, color: state.colorId,
+      total: sel.total
+    });
+    __gdQuoteFirst = false;
+  }, 900);
+}
+
+/* 무료 실측·상담 신청 폼 열기 (입력한 성함·연락처·단지를 그대로 채워 줌) */
+function openConsult() {
+  const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  if (window.GD_consult) {
+    const sel = getSelected();
+    window.GD_consult.open({
+      name: val('custName'), phone: val('custPhone'), apt: val('aptInput'),
+      door: sel.door.id === 'folding' ? '폴딩도어' : sel.door.name
+    });
+  } else {
+    const box = document.getElementById('consult');
+    if (box && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (window.gdTrack) window.gdTrack('consult_open', { from: 'receipt' });
 }
 
 function updateReceipt() {
@@ -758,6 +830,7 @@ function buildCustomerText() {
 }
 
 function sendSms() {
+  if (window.gdTrack) window.gdTrack('estimate_sms_click', { door: state.doorId });
   if (!/Android|iPhone|iPad/i.test(navigator.userAgent)) {
     navigator.clipboard.writeText(buildCustomerText()).catch(() => {});
     showToast("견적을 복사했습니다. 휴대폰에서 010-3477-8204로 문자 보내 주세요.");
@@ -785,6 +858,7 @@ function shareToFamily() {
 }
 
 function submitToNaverTalkChat() {
+  if (window.gdTrack) window.gdTrack('estimate_talk_click', { door: state.doorId });
   navigator.clipboard.writeText(buildCustomerText())
     .then(() => showToast("견적 복사 완료! 톡톡 채팅창에 붙여넣기 후 전송해 주세요."))
     .catch(() => showToast("복사가 안 되면 이 화면을 캡처해 톡톡으로 보내 주세요."));
@@ -830,6 +904,10 @@ if (getActiveGlasses().some(g => g.id === preset.get('glass'))) state.glassId = 
 if (getActiveColors().some(c => c.id === preset.get('color'))) state.colorId = preset.get('color');
 if (getActiveWidths().some(w => w.id === preset.get('width'))) selectWidth(preset.get('width'));
 if (/^(2|4|6)$/.test(preset.get('panels') || '')) state.panels = Number(preset.get('panels'));
+if (preset.get('apt')) {
+  const aptEl = document.getElementById('aptInput');
+  if (aptEl) aptEl.value = preset.get('apt').slice(0, 60);
+}
 renderAll();
 </script>
 </body>
