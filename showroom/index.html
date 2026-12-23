@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>현관중문금문 가상 쇼룸</title>
@@ -10,20 +10,23 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=IBM+Plex+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@400;600&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
+<!-- 브랜드 영문 display(Cormorant) 1종만 비차단(media=print → onload all) 로드. 한글 명조·본문 산세리프는 시스템 폰트 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: full-bleed WebGL hall; quiet black-and-brass chrome floats at the edges. Single dark look by design. */
 :root{
   --ink:#0a0908;
-  --veil:rgba(12,11,10,.78);
+  --veil:rgba(15,14,12,.92);
   --line:rgba(201,169,107,.26);
   --brass:#c9a96b;
   --brass-hi:#ead39f;
   --text:#ece6dc;
   --muted:#a1978a;
-  --f-display:"Cormorant Garamond","Times New Roman",serif;
-  --f-serif:"Noto Serif KR","Nanum Myeongjo",serif;
-  --f-sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-display:"Cormorant Garamond","Times New Roman",Georgia,serif;
+  --f-serif:"Noto Serif KR","Nanum Myeongjo",Batang,serif;
+  --f-sans:"Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Noto Sans KR",sans-serif;
   color-scheme:dark;
 }
 html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--text);font-family:var(--f-sans);-webkit-font-smoothing:antialiased}
@@ -33,24 +36,69 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--brass-hi);outline-offset:3px}
 
 /* ---------- intro ---------- */
-#intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;text-align:center;
-  background:radial-gradient(120% 80% at 50% 45%,rgba(10,9,8,.55),rgba(10,9,8,.96) 70%);
-  transition:opacity 1.4s ease, visibility 1.4s;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#intro{position:fixed;inset:0;z-index:40;overflow-y:auto;-webkit-overflow-scrolling:touch;text-align:center;
+  background:radial-gradient(120% 80% at 50% 45%,#14120e 0%,#0a0908 68%);
+  transition:opacity .5s ease, visibility .5s;
+  padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));box-sizing:border-box}
 #intro.loading{background:var(--ink)}
 #intro.gone{opacity:0;visibility:hidden;pointer-events:none}
-.intro-inner{display:grid;gap:22px;justify-items:center;max-width:640px}
-.mark{font-family:var(--f-display);font-weight:300;font-size:clamp(44px,9vw,104px);letter-spacing:.32em;margin-right:-.32em;line-height:1;
+.intro-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;max-width:960px;min-height:100%;margin:0 auto;padding:26px 0 26px;box-sizing:border-box}
+.mark{font-family:var(--f-display);font-weight:300;font-size:clamp(38px,8vw,92px);letter-spacing:.32em;margin-right:-.32em;line-height:1;
   background:linear-gradient(180deg,#f3e2b8 0%,#c9a96b 48%,#8c6a36 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mark-ko{font-family:var(--f-serif);font-size:clamp(14px,2.2vw,18px);letter-spacing:.6em;margin-right:-.6em;color:var(--brass)}
+.mark-ko{font-family:var(--f-serif);font-size:clamp(13px,2.2vw,17px);letter-spacing:.6em;margin-right:-.6em;color:var(--brass)}
 .rule{width:56px;height:1px;background:var(--brass);opacity:.6}
-.tagline{font-family:var(--f-serif);font-size:clamp(15px,2.4vw,19px);color:var(--text);opacity:.86;line-height:1.7;text-wrap:balance}
-.enter{margin-top:8px;padding:15px 46px;border:1px solid var(--brass);background:transparent;letter-spacing:.42em;font-size:13px;color:var(--brass-hi);
+.tagline{font-family:var(--f-serif);font-size:clamp(14px,2.4vw,18px);color:var(--text);opacity:.86;line-height:1.6;text-wrap:balance;margin:0}
+.enter{margin-top:4px;padding:14px 32px;border:1px solid var(--brass);background:rgba(15,14,12,.7);letter-spacing:.14em;font-size:13.5px;color:var(--brass-hi);white-space:nowrap;
   transition:background .4s,color .4s}
 .enter:hover{background:var(--brass);color:#14110c}
 .enter[hidden]{display:none!important}
-.progress{display:grid;gap:10px;justify-items:center;font-size:12px;letter-spacing:.18em;color:var(--muted)}
+.progress{display:grid;gap:8px;justify-items:center;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.progress[hidden]{display:none!important}
 .bar{width:180px;height:1px;background:rgba(201,169,107,.18);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--brass);transition:width .35s ease}
+.intro-enter{display:grid;gap:9px;justify-items:center;margin-top:2px}
+
+/* ---------- 우리 현관 구조 고르기 (정적 DOM · 3D 로딩과 무관하게 즉시 표시) ---------- */
+.st-sec{width:100%;display:grid;gap:13px;margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+.st-head{display:grid;gap:5px;justify-items:center}
+.st-head h2{margin:0;font-family:var(--f-serif);font-weight:600;font-size:clamp(17px,4.4vw,22px);letter-spacing:.06em;color:var(--text)}
+.st-head p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.st-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.st-card{position:relative;display:grid;gap:5px;justify-items:start;align-content:start;text-align:left;padding:15px 13px 12px;background:rgba(15,14,12,.92);border:1px solid var(--line);color:var(--text);transition:border-color .25s,background .25s,transform .25s;min-width:0}
+.st-card:hover,.st-card:focus-visible{border-color:var(--brass-hi);background:rgba(24,21,17,.96);transform:translateY(-2px)}
+.st-card .st-no{font-family:var(--f-display);font-size:12px;letter-spacing:.24em;color:var(--brass)}
+.st-card b{font-family:var(--f-serif);font-weight:600;font-size:16px;letter-spacing:.01em;line-height:1.35}
+.st-card small{font-size:11.5px;color:var(--muted);line-height:1.45}
+.st-card .st-hint{font-style:normal;font-size:11px;color:var(--brass-hi);line-height:1.5;border-top:1px solid var(--line);padding-top:6px;width:100%;margin-top:2px;white-space:pre-line}
+.st-card .st-arrow{position:absolute;right:11px;top:11px;color:var(--brass);font-size:14px;opacity:.85}
+.st-detail{width:100%;display:grid;gap:11px;text-align:left}
+.st-detail[hidden]{display:none!important}
+.st-dtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.st-back{background:rgba(15,14,12,.9);border:1px solid var(--line);color:var(--brass-hi);font-size:12px;letter-spacing:.06em;padding:7px 12px}
+.st-back:hover{border-color:var(--brass)}
+.st-dhead{display:grid;gap:4px}
+.st-dhead h3{margin:0;font-family:var(--f-serif);font-weight:600;font-size:clamp(17px,4.2vw,21px);color:var(--text)}
+.st-dhead p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.st-dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.st-door{background:rgba(15,14,12,.94);border:1px solid var(--line);padding:12px 13px 11px;display:grid;gap:6px;align-content:start;min-width:0}
+.st-door .s-dhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.st-door h4{margin:0;font-family:var(--f-serif);font-weight:600;font-size:15.5px;color:var(--text)}
+.st-door .s-tag{font-size:10.5px;color:var(--brass);letter-spacing:.03em;white-space:nowrap}
+.st-door .s-rec{display:inline-block;font-size:10px;color:#15110b;background:var(--brass);padding:1px 6px;margin-left:6px;vertical-align:2px;font-family:var(--f-sans);font-weight:500}
+.st-door .s-spec{font-size:11.5px;color:#cfc6b8;line-height:1.55}
+.st-door .s-price{font-size:13px;color:var(--brass-hi);font-variant-numeric:tabular-nums;line-height:1.4}
+.st-door .s-price small{display:block;font-size:10.5px;color:var(--muted);font-weight:400}
+.st-door .s-no{font-size:11px;color:#d8a08d;line-height:1.5}
+.st-door .s-no.ok{color:var(--muted)}
+.st-door .s-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
+.st-door .s-acts button{background:none;border:1px solid var(--brass);color:var(--text);font-size:12px;padding:9px 4px;letter-spacing:.01em}
+.st-door .s-acts button:hover{border-color:var(--brass-hi)}
+.st-door .s-acts .st-3d-btn{background:var(--brass);color:#15110b;font-weight:500}
+.st-door .s-acts .st-case-btn{border-color:var(--line);color:var(--brass-hi)}
+.st-corner-link{width:100%;background:rgba(201,169,107,.1);border:1px solid var(--brass);color:var(--brass-hi);font-size:12.5px;padding:10px 12px;letter-spacing:.01em;text-align:left}
+.st-corner-link:hover{background:rgba(201,169,107,.18)}
+@media (max-width:820px){.st-cards{grid-template-columns:repeat(2,1fr);gap:8px}.st-card{padding:12px 11px 10px}.st-card b{font-size:14.5px}.st-card small{font-size:11px}.st-card .st-hint{font-size:10.5px}}
+@media (max-width:640px){.st-dgrid{grid-template-columns:1fr}}
 #skip{position:fixed;z-index:41;right:max(20px,calc(env(safe-area-inset-right,0px) + 20px));bottom:calc(env(safe-area-inset-bottom,0px) + 22px);
   background:none;border:0;color:var(--muted);letter-spacing:.2em;font-size:12px;padding:8px}
 
@@ -63,7 +111,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .brand b{font-family:var(--f-display);font-weight:400;font-size:22px;letter-spacing:.3em;color:var(--brass-hi)}
 .brand span{font-family:var(--f-serif);font-size:12px;letter-spacing:.3em;color:var(--muted)}
 .hud-actions{display:flex;gap:8px;pointer-events:auto}
-.ghost{text-decoration:none;color:inherit;white-space:nowrap;background:rgba(12,11,10,.5);border:1px solid var(--line);padding:9px 14px;font-size:12px;letter-spacing:.14em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ghost{text-decoration:none;color:inherit;white-space:nowrap;background:rgba(15,14,12,.92);border:1px solid var(--line);padding:9px 14px;font-size:12px;letter-spacing:.14em}
 .ghost:hover{border-color:var(--brass)}
 
 /* ---------- dock ---------- */
@@ -73,7 +121,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .ui-on .dock{opacity:1;transform:none}
 .hint{font-size:12px;letter-spacing:.12em;color:var(--muted);text-align:center}
 .dock-row{display:flex;gap:6px;pointer-events:auto;max-width:100%;overflow-x:auto;scrollbar-width:none;
-  background:var(--veil);border:1px solid var(--line);padding:6px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  background:rgba(15,14,12,.92);border:1px solid var(--line);padding:6px}
 .dock-row::-webkit-scrollbar{display:none}
 .dock-row button{flex:0 0 auto;background:none;border:1px solid transparent;padding:10px 16px;display:grid;gap:3px;text-align:left;min-width:0}
 .dock-row button b{font-family:var(--f-serif);font-weight:400;font-size:14px;white-space:nowrap}
@@ -85,7 +133,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 /* ---------- panel ---------- */
 #panel{position:fixed;z-index:25;top:calc(env(safe-area-inset-top,0px) + 70px);right:max(20px,calc(env(safe-area-inset-right,0px) + 20px));
   bottom:calc(env(safe-area-inset-bottom,0px) + 120px);width:340px;overflow-y:auto;
-  background:var(--veil);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(15,14,12,.94);border:1px solid var(--line);
   padding:26px 26px 22px;display:flex;flex-direction:column;gap:22px;
   opacity:0;transform:translateX(24px);pointer-events:none;transition:opacity .6s,transform .6s}
 .focused #panel{opacity:1;transform:none;pointer-events:auto}
@@ -126,10 +174,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .wchips .chip[disabled]{opacity:.35}
 #toast-sr{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);z-index:70;background:#15110b;color:var(--text);border:1px solid var(--brass);padding:10px 16px;font-size:13px;display:none;max-width:90vw;text-align:center}
 #fatal a{color:var(--brass-hi)}
-#cases-sheet{position:fixed;inset:0;z-index:66;background:rgba(0,0,0,.6);display:grid;place-items:end center}
+#cases-sheet{position:fixed;inset:0;z-index:66;background:rgba(0,0,0,.72);display:grid;place-items:end center}
 #cases-sheet[hidden]{display:none}
-#rec-sheet{position:fixed;inset:0;z-index:66;background:rgba(0,0,0,.6);display:grid;place-items:end center}
+#rec-sheet{position:fixed;inset:0;z-index:66;background:rgba(0,0,0,.72);display:grid;place-items:end center}
 #rec-sheet[hidden]{display:none}
+.cs-filters{display:grid;gap:6px}
+.cs-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.cs-row::-webkit-scrollbar{display:none}
+.cs-chip{flex:0 0 auto;background:none;border:1px solid var(--line);color:var(--text);font-size:12px;padding:6px 10px;white-space:nowrap}
+.cs-chip[aria-pressed="true"]{border-color:var(--brass-hi);background:rgba(201,169,107,.14);color:var(--brass-hi)}
+.cs-active{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--brass-hi);border:1px solid var(--line);padding:7px 10px}
+.cs-active[hidden]{display:none!important}
+.cs-active button{background:none;border:0;color:var(--muted);font-size:11.5px;padding:2px 0;text-decoration:underline}
 .p-tools{display:flex;gap:14px;align-items:center}
 .p-fold{color:var(--brass-hi)!important;border:1px solid var(--line)!important;padding:5px 10px!important}
 #panel.mini{gap:10px}
@@ -177,7 +233,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .ts-acts{display:grid;grid-template-columns:1fr 2fr;gap:8px}
 
 /* ---------- quote ---------- */
-#quote{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(5,5,4,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+#quote{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(5,5,4,.86);
   padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
 .q-card{width:min(520px,100%);max-height:100%;overflow-y:auto;background:#12100e;border:1px solid var(--line);padding:30px 28px;display:grid;gap:20px}
 .q-card h3{margin:0;font-family:var(--f-serif);font-weight:600;font-size:22px}
@@ -199,11 +255,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .photo-link{justify-self:start;background:none;border:0;padding:0;font-size:12px;letter-spacing:.12em;color:var(--brass-hi);border-bottom:1px solid var(--brass)}
 #viewer{position:fixed;inset:0;z-index:45;background:var(--ink);overflow:hidden;touch-action:pan-y}
-.v-bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(36px) brightness(.36);transform:scale(1.1)}
+.v-bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 20%,#1c1712 0%,#0d0b09 55%,#070606 100%)}
 .v-room{position:absolute;inset:0;display:flex;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 70px) 0 calc(env(safe-area-inset-bottom,0px) + 118px)}
-.v-shot{align-self:stretch;min-height:0;display:flex;align-items:center;justify-content:center;will-change:transform,opacity}
-.v-shot img{height:100%;width:auto;max-width:92vw;object-fit:contain;display:block;box-shadow:0 40px 90px rgba(0,0,0,.6);animation:vdrift 16s ease-in-out infinite alternate}
-@keyframes vdrift{from{transform:scale(1)}to{transform:scale(1.035)}}
+.v-shot{align-self:stretch;min-height:0;display:flex;align-items:center;justify-content:center}
+.v-shot img{height:100%;width:auto;max-width:92vw;object-fit:contain;display:block;box-shadow:0 18px 44px rgba(0,0,0,.55)}
 .v-light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 0%,rgba(255,228,184,.12),transparent 70%),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.6))}
 .v-step{position:absolute;top:calc(env(safe-area-inset-top,0px) + 70px);bottom:calc(env(safe-area-inset-bottom,0px) + 118px);width:min(22vw,170px);display:grid;align-items:center;background:none;border:0;color:rgba(255,248,235,.8)}
 .v-step.l{left:0;justify-items:start;padding-left:calc(env(safe-area-inset-left,0px) + 18px)}
@@ -233,7 +288,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 }
 
 /* ---------- admin ---------- */
-#admin{position:fixed;inset:0;z-index:55;background:rgba(5,5,4,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;
+#admin{position:fixed;inset:0;z-index:55;background:rgba(5,5,4,.92);display:grid;place-items:center;
   padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
 .a-card{width:min(980px,100%);height:100%;max-height:860px;background:#12100e;border:1px solid var(--line);display:grid;grid-template-rows:auto auto 1fr auto;min-height:0}
 .a-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}
@@ -265,7 +320,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .a-status.warn{color:#e3b07a}
 .a-acts{display:flex;gap:8px}
 
-#fatal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;text-align:center;background:var(--ink);padding:0 max(16px,env(safe-area-inset-left,0px));font-size:15px;line-height:1.8}
+#fatal{position:fixed;z-index:45;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));box-sizing:border-box;background:rgba(15,14,12,.96);border:1px solid var(--brass);color:var(--text);padding:12px 16px;text-align:center;font-size:13px;line-height:1.6;border-radius:0}
+#fatal p{margin:0 0 4px}
 
 @media (max-width:820px){
   .brand span{display:none}
@@ -292,8 +348,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     <div class="mark-ko">현관중문금문</div>
     <div class="rule"></div>
     <p class="tagline">문 하나로, 집의 첫인상이 달라집니다.</p>
-    <div class="progress" id="progress"><span id="progress-label">전시장을 준비하고 있습니다</span><div class="bar"><i id="progress-bar"></i></div></div>
-    <button class="enter" id="enter" hidden>입장하기</button>
+    <section class="st-sec" id="struct-sec" aria-label="우리 현관 구조 고르기">
+      <div class="st-head">
+        <h2>우리 현관 구조 고르기</h2>
+        <p>현관 모양을 고르면 설치 가능한 중문·최대 폭·예상가를 바로 보여 드립니다.</p>
+      </div>
+      <div class="st-cards" id="st-cards">
+        <button class="st-card" type="button" data-st="short">
+          <span class="st-no">01</span><span class="st-arrow">→</span>
+          <b>옆 벽이 짧음</b>
+          <small>신발장·모서리 바로 옆</small>
+          <em class="st-hint" data-st-hint="short"></em>
+        </button>
+        <button class="st-card" type="button" data-st="wide">
+          <span class="st-no">02</span><span class="st-arrow">→</span>
+          <b>옆 벽이 넉넉함</b>
+          <small>문 한 장이 들어갈 벽 여유</small>
+          <em class="st-hint" data-st-hint="wide"></em>
+        </button>
+        <button class="st-card" type="button" data-st="corner">
+          <span class="st-no">03</span><span class="st-arrow">→</span>
+          <b>ㄱ자로 꺾인 현관</b>
+          <small>거실 노출·파티션 필요</small>
+          <em class="st-hint" data-st-hint="corner"></em>
+        </button>
+        <button class="st-card" type="button" data-st="depth">
+          <span class="st-no">04</span><span class="st-arrow">→</span>
+          <b>앞뒤 열릴 여유 있음</b>
+          <small>안/밖 여닫이 공간</small>
+          <em class="st-hint" data-st-hint="depth"></em>
+        </button>
+      </div>
+      <div class="st-detail" id="st-detail" hidden></div>
+    </section>
+    <div class="intro-enter">
+      <button class="enter" id="enter">3D 전시장 바로 들어가기</button>
+      <div class="progress" id="progress"><span id="progress-label">3D 전시장을 준비하고 있습니다</span><div class="bar"><i id="progress-bar"></i></div></div>
+    </div>
   </div>
 </div>
 <button id="skip" hidden>건너뛰기</button>
@@ -301,6 +392,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <header class="hud">
   <div class="brand"><b>GOLDDOOR</b><span>현관중문금문 가상 쇼룸</span></div>
   <div class="hud-actions">
+    <button class="ghost" id="to-struct" type="button">현관 구조</button>
     <button class="ghost" id="to-rec" type="button">중문 추천받기</button>
     <button class="ghost" id="to-cases" type="button">우리 아파트 사례</button>
     <a class="ghost" id="to-quote" href="../">예상 견적</a>
@@ -354,7 +446,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <div id="viewer" hidden role="dialog" aria-modal="true" aria-label="실제 시공 사진">
   <div class="v-bg" id="v-bg"></div>
-  <div class="v-room"><div class="v-shot" id="v-shot"><img id="v-img" alt=""></div></div>
+  <div class="v-room"><div class="v-shot" id="v-shot"><img id="v-img" alt="" decoding="async"></div></div>
   <div class="v-light"></div>
   <button class="v-step l" id="v-prev" type="button" aria-label="이전 사진"><i>‹</i></button>
   <button class="v-step r" id="v-next" type="button" aria-label="다음 사진"><i>›</i></button>
@@ -377,6 +469,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   <div class="cs-box">
     <div class="cs-head"><h3>우리 아파트 시공사례</h3><button class="close" id="cs-close" type="button">닫기</button></div>
     <input id="cs-q" type="search" placeholder="아파트 이름 (예: 옥정 푸르지오, 탑석자이)" autocomplete="off" enterkeyhint="search">
+    <div class="cs-filters">
+      <div class="cs-row" id="cs-regions" role="group" aria-label="지역 선택"></div>
+      <div class="cs-row" id="cs-structs" role="group" aria-label="구조·도어 선택"></div>
+    </div>
+    <div class="cs-active" id="cs-active" hidden><span id="cs-active-txt"></span><button type="button" id="cs-reset">필터 해제 ✕</button></div>
     <p class="cs-note" id="cs-note">양주·의정부·남양주 등 금문이 실제 시공한 단지 137곳의 블로그 시공글입니다.</p>
     <div id="cs-list"></div>
   </div>
@@ -390,9 +487,297 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   </div>
 </div>
 
-<script type="application/json" id="gd-data">{"photos": {"triple": [{"src": "img/t04.jpg", "cap": "블랙 · 하부 바 · 투명유리"}, {"src": "img/t11.jpg", "cap": "실버 · 플루티드 유리"}, {"src": "img/t09.jpg", "cap": "블랙 · 격자 바"}, {"src": "img/t02.jpg", "cap": "화이트 · 아치 패턴"}, {"src": "img/t03.jpg", "cap": "블랙 격자 · 패턴유리"}, {"src": "img/t10.jpg", "cap": "화이트 · 트리플 아치"}, {"src": "img/t06.jpg", "cap": "골드 · 그레이 유리"}, {"src": "img/t05.jpg", "cap": "블랙 · 투명유리"}, {"src": "img/t12.jpg", "cap": "화이트 · 격자 바"}, {"src": "img/t08.jpg", "cap": "네이비 · 상하 분할"}, {"src": "img/t07.jpg", "cap": "그레이 · 격자 바"}, {"src": "img/t01.jpg", "cap": "화이트 · 투명유리"}], "one": [{"src": "img/o05.jpg", "cap": "화이트 · 아치 유리"}, {"src": "img/o12.jpg", "cap": "블랙 · 격자 투명"}, {"src": "img/o06.jpg", "cap": "화이트 · 반원 유리"}, {"src": "img/o02.jpg", "cap": "블랙 · 격자 바"}, {"src": "img/o08.jpg", "cap": "네이비 · 아치"}, {"src": "img/o11.jpg", "cap": "블랙 · 샤틴 격자"}, {"src": "img/o07.jpg", "cap": "화이트 · 아치"}, {"src": "img/o03.jpg", "cap": "블랙 · 격자 바"}, {"src": "img/o04.jpg", "cap": "화이트 · 루버 포인트"}, {"src": "img/o10.jpg", "cap": "화이트 · 샤틴"}, {"src": "img/o01.jpg", "cap": "블랙 · 투명유리"}], "swing": [{"src": "img/s05.jpg", "cap": "블랙 · 하부 바"}, {"src": "img/s11.jpg", "cap": "화이트 · 반아치"}, {"src": "img/s04.jpg", "cap": "화이트 · 골드 몰딩 패널"}, {"src": "img/s12.jpg", "cap": "블랙 · 아치"}, {"src": "img/s02.jpg", "cap": "우드 · 플루티드"}, {"src": "img/s01.jpg", "cap": "화이트 · 골드 몰딩"}, {"src": "img/s10.jpg", "cap": "블랙 · 하부 바"}, {"src": "img/s07.jpg", "cap": "화이트 · 아치"}, {"src": "img/s03.jpg", "cap": "화이트 · 골드 몰딩"}, {"src": "img/s08.jpg", "cap": "그린그레이 · 패턴유리"}, {"src": "img/s09.jpg", "cap": "골드 · 샤틴"}, {"src": "img/s06.jpg", "cap": "화이트 · 하부 패널"}], "folding": [], "auto": [], "double": [{"src": "img/a03.jpg", "cap": "블랙 · 아치 · 골드 손잡이"}, {"src": "img/a11.jpg", "cap": "화이트 클래식 패널 · 골드 몰딩"}, {"src": "img/a10.jpg", "cap": "그레이 · 골드 몰딩"}, {"src": "img/a09.jpg", "cap": "우드 · 플루티드"}, {"src": "img/a04.jpg", "cap": "화이트 · 오벌 유리"}, {"src": "img/a05.jpg", "cap": "우드 · 샤틴"}, {"src": "img/a02.jpg", "cap": "블랙 · 격자"}, {"src": "img/a07.jpg", "cap": "화이트 · 투명유리"}, {"src": "img/a12.jpg", "cap": "화이트 · 하부 패널"}, {"src": "img/a06.jpg", "cap": "블랙 · 격자"}, {"src": "img/a08.jpg", "cap": "화이트 · 투명유리"}, {"src": "img/a01.jpg", "cap": "화이트 · 격자"}]}, "glasses": [{"key": "clear", "name": "투명"}, {"key": "bronze", "name": "브론즈"}, {"key": "satin", "name": "투명사틴"}, {"key": "fluted", "name": "플루티드"}], "frames": [{"key": "white", "name": "백색", "hex": "#ebe8e2", "metal": 0.1, "rough": 0.42}, {"key": "black", "name": "검정", "hex": "#1d1d1f", "metal": 0.55, "rough": 0.36}, {"key": "gray", "name": "그레이", "hex": "#7b7d81", "metal": 0.9, "rough": 0.3}, {"key": "gold", "name": "샴페인골드", "hex": "#c9a66a", "metal": 1, "rough": 0.25}]}</script>
+<script type="application/json" id="gd-data">{"photos": {"triple": [{"src": "img/t04.webp", "cap": "블랙 · 하부 바 · 투명유리"}, {"src": "img/t11.webp", "cap": "실버 · 플루티드 유리"}, {"src": "img/t09.webp", "cap": "블랙 · 격자 바"}, {"src": "img/t02.webp", "cap": "화이트 · 아치 패턴"}, {"src": "img/t03.webp", "cap": "블랙 격자 · 패턴유리"}, {"src": "img/t10.webp", "cap": "화이트 · 트리플 아치"}, {"src": "img/t06.webp", "cap": "골드 · 그레이 유리"}, {"src": "img/t05.webp", "cap": "블랙 · 투명유리"}, {"src": "img/t12.webp", "cap": "화이트 · 격자 바"}, {"src": "img/t08.webp", "cap": "네이비 · 상하 분할"}, {"src": "img/t07.webp", "cap": "그레이 · 격자 바"}, {"src": "img/t01.webp", "cap": "화이트 · 투명유리"}], "one": [{"src": "img/o05.webp", "cap": "화이트 · 아치 유리"}, {"src": "img/o12.webp", "cap": "블랙 · 격자 투명"}, {"src": "img/o06.webp", "cap": "화이트 · 반원 유리"}, {"src": "img/o02.webp", "cap": "블랙 · 격자 바"}, {"src": "img/o08.webp", "cap": "네이비 · 아치"}, {"src": "img/o11.webp", "cap": "블랙 · 샤틴 격자"}, {"src": "img/o07.webp", "cap": "화이트 · 아치"}, {"src": "img/o03.webp", "cap": "블랙 · 격자 바"}, {"src": "img/o04.webp", "cap": "화이트 · 루버 포인트"}, {"src": "img/o10.webp", "cap": "화이트 · 샤틴"}, {"src": "img/o01.webp", "cap": "블랙 · 투명유리"}], "swing": [{"src": "img/s05.webp", "cap": "블랙 · 하부 바"}, {"src": "img/s11.webp", "cap": "화이트 · 반아치"}, {"src": "img/s04.webp", "cap": "화이트 · 골드 몰딩 패널"}, {"src": "img/s12.webp", "cap": "블랙 · 아치"}, {"src": "img/s02.webp", "cap": "우드 · 플루티드"}, {"src": "img/s01.webp", "cap": "화이트 · 골드 몰딩"}, {"src": "img/s10.webp", "cap": "블랙 · 하부 바"}, {"src": "img/s07.webp", "cap": "화이트 · 아치"}, {"src": "img/s03.webp", "cap": "화이트 · 골드 몰딩"}, {"src": "img/s08.webp", "cap": "그린그레이 · 패턴유리"}, {"src": "img/s09.webp", "cap": "골드 · 샤틴"}, {"src": "img/s06.webp", "cap": "화이트 · 하부 패널"}], "folding": [], "auto": [], "double": [{"src": "img/a03.webp", "cap": "블랙 · 아치 · 골드 손잡이"}, {"src": "img/a11.webp", "cap": "화이트 클래식 패널 · 골드 몰딩"}, {"src": "img/a10.webp", "cap": "그레이 · 골드 몰딩"}, {"src": "img/a09.webp", "cap": "우드 · 플루티드"}, {"src": "img/a04.webp", "cap": "화이트 · 오벌 유리"}, {"src": "img/a05.webp", "cap": "우드 · 샤틴"}, {"src": "img/a02.webp", "cap": "블랙 · 격자"}, {"src": "img/a07.webp", "cap": "화이트 · 투명유리"}, {"src": "img/a12.webp", "cap": "화이트 · 하부 패널"}, {"src": "img/a06.webp", "cap": "블랙 · 격자"}, {"src": "img/a08.webp", "cap": "화이트 · 투명유리"}, {"src": "img/a01.webp", "cap": "화이트 · 격자"}]}, "glasses": [{"key": "clear", "name": "투명"}, {"key": "bronze", "name": "브론즈"}, {"key": "satin", "name": "투명사틴"}, {"key": "fluted", "name": "플루티드"}], "frames": [{"key": "white", "name": "백색", "hex": "#ebe8e2", "metal": 0.1, "rough": 0.42}, {"key": "black", "name": "검정", "hex": "#1d1d1f", "metal": 0.55, "rough": 0.36}, {"key": "gray", "name": "그레이", "hex": "#7b7d81", "metal": 0.9, "rough": 0.3}, {"key": "gold", "name": "샴페인골드", "hex": "#c9a66a", "metal": 1, "rough": 0.25}]}</script>
 <script src="../price.js"></script>
 <script src="../cases.js"></script>
+<script>
+/* ===== 우리 현관 구조 고르기 + 시공사례 필터 (Three.js 없이 즉시 동작하는 정적 UI, <100ms) ===== */
+(function(){
+  var GP = window.GD_PRICE || { doors:[], widths:[] };
+  var CASES = window.GD_CASES || [];
+  var srToast = function(msg){ if (typeof window.__srToast === 'function') window.__srToast(msg); };
+
+  var STRUCTS = [
+    { id:'short', name:'옆 벽이 짧음', sub:'신발장·모서리 바로 옷',
+      desc:'문짝이 여러 장 겹쳐 모이는 3연동 계열이 옆 벽이 짧아도 통로를 넓게 씁니다. 여닫이(스윙)도 옆 벽 없이 설치됩니다.',
+      doors:[ {id:'slim3'}, {id:'auto3'}, {id:'swing'} ] },
+    { id:'wide', name:'옆 벽이 넉넉함', sub:'문 한 장이 들어갈 벽 여유',
+      desc:'문짝 한 장이 벽으로 밀려 들어가는 원슬라이딩 계열까지 폭넓게 고를 수 있습니다.',
+      doors:[ {id:'slim3'}, {id:'oneslide'}, {id:'auto1'}, {id:'auto3'}, {id:'folding'} ] },
+    { id:'corner', name:'ㄱ자로 꺾인 현관', sub:'거실 노출·파티션 필요',
+      desc:'꺾인 현관은 ㄱ자 3연동으로 거실 시선을 가리며 통로를 확보합니다.',
+      doors:[ {id:'slim3', corner:true}, {id:'auto3'}, {id:'folding'}, {id:'oneslide'} ] },
+    { id:'depth', name:'앞뒤 열릴 여유 있음', sub:'안/밖 여닫이 공간',
+      desc:'문이 앞뒤로 열릴 깊이가 있으면 바닥 레일 없는 여닫이(비대칭 양개·스윙)를 쓸 수 있습니다.',
+      doors:[ {id:'asym'}, {id:'swing'}, {id:'slim3'}, {id:'auto3'} ] }
+  ];
+
+  /* 시공글 도어 라벨 → 필터 */
+  var FILTERS = {
+    corner:  { label:'ㄱ자 3연동', test:function(l){ return /ㄱ자/.test(l); } },
+    slim3:   { label:'슬림 3연동', test:function(l){ return /3연동/.test(l) && !/자동/.test(l) && !/ㄱ자/.test(l) && !/4·6/.test(l); } },
+    oneslide:{ label:'원슬라이딩', test:function(l){ return /원슬라이딩/.test(l) && !/자동/.test(l); } },
+    swing:   { label:'스윙도어', test:function(l){ return /스윙/.test(l); } },
+    asym:    { label:'양개·분합', test:function(l){ return /양개|분합|플로어|유압/.test(l); } },
+    auto:    { label:'자동문', test:function(l){ return /자동/.test(l); } },
+    auto3:   { label:'3연동 자동문', test:function(l){ return /자동/.test(l) && !/원슬라이딩/.test(l); } },
+    auto1:   { label:'원슬라이딩 자동문', test:function(l){ return /원슬라이딩\s*자동문/.test(l); } },
+    folding: { label:'폴딩도어', test:function(l){ return /폴딩/.test(l); } }
+  };
+  function countFor(fid){
+    var f = FILTERS[fid]; if (!f) return 0;
+    var n = 0;
+    CASES.forEach(function(c){ c.p.forEach(function(p){ if (f.test(p[1])) n++; }); });
+    return n;
+  }
+  function won(n){ return Number(n).toLocaleString('ko-KR'); }
+  var DISP = { slim3:'슬림 3연동도어', oneslide:'원슬라이딩도어', asym:'비대칭양개도어(유압)', swing:'스윙도어', auto3:'3연동 자동문', auto1:'원슬라이딩 자동문', folding:'폴딩도어' };
+  var DISP_S = { slim3:'슬림 3연동', oneslide:'원슬라이딩', asym:'비대칭 양개', swing:'스윙도어', auto3:'3연동 자동문', auto1:'원슬라이딩 자동문', folding:'폴딩도어' };
+
+  /* price.js의 maxWidth·폭 6구간으로 도어별 가능 범위 계산 */
+  function doorInfo(id){
+    var d = null; GP.doors.forEach(function(x){ if (x.id === id) d = x; });
+    if (!d) return null;
+    var ws = (GP.widths || []).filter(function(w){ return w.enabled !== false; });
+    var ok = ws.filter(function(w){ return w.maxMm <= d.maxWidth; });
+    var no = ws.filter(function(w){ return w.maxMm > d.maxWidth; });
+    var lo, hi, priceText, note, maxText;
+    if (id === 'folding') {
+      lo = d.base*2; hi = d.base*6;
+      priceText = '1짝 ' + won(d.base) + '원 · 2짝 ' + won(lo) + ' ~ 6짝 ' + won(hi) + '원';
+      note = '짝수(2·4·6짝)로 제작합니다.';
+      maxText = '짝당 폭 실측 후 확정';
+    } else {
+      lo = d.base + ((ok[0] && ok[0].add) || 0);
+      hi = d.base + ((ok[ok.length-1] && ok[ok.length-1].add) || 0);
+      priceText = won(lo) + (hi > lo ? ' ~ ' + won(hi) : '') + '원';
+      note = no.length ? ('제작 불가 구간: ' + no[0].name + ' 이상 ' + no.length + '개 구간 (최대 ' + d.maxWidth.toLocaleString('ko-KR') + 'mm까지 제작)') : '제작 불가 구간 없음 · 전 폭 구간 제작 가능';
+      maxText = '최대 폭 ' + d.maxWidth.toLocaleString('ko-KR') + 'mm';
+    }
+    return { d:d, ok:ok, no:no, lo:lo, hi:hi, priceText:priceText, note:note, maxText:maxText };
+  }
+
+  var stDetail = document.getElementById('st-detail');
+  var stCards = document.getElementById('st-cards');
+
+  function goBooth(doorId, autoType){
+    if (window.__sr3dFailed) { srToast('이 기기에서는 3D 전시장을 열 수 없습니다. 시공사례와 시공글은 계속 볼 수 있어요.'); return; }
+    if (typeof window.__srGoBooth === 'function') {
+      var r = window.__srGoBooth(doorId, autoType || null);
+      if (r === 'loading') srToast('3D 전시장을 준비하고 있습니다. 준비되는 대로 선택한 중문으로 안내합니다.');
+      else if (r === false) srToast('3D 전시장을 불러오지 못했습니다. 시공사례와 시공글은 계속 볼 수 있어요.');
+    } else {
+      srToast('3D 전시장을 준비하고 있습니다…');
+    }
+  }
+
+  function showList(){ stDetail.hidden = true; stDetail.innerHTML = ''; stCards.hidden = false; }
+
+  function renderDetail(st){
+    stCards.hidden = true; stDetail.hidden = false; stDetail.innerHTML = '';
+    var top = document.createElement('div'); top.className = 'st-dtop';
+    var back = document.createElement('button'); back.type = 'button'; back.className = 'st-back'; back.textContent = '← 구조 다시 고르기';
+    back.addEventListener('click', showList); top.appendChild(back); stDetail.appendChild(top);
+
+    var head = document.createElement('div'); head.className = 'st-dhead';
+    var h3 = document.createElement('h3'); h3.textContent = st.name + ' · 설치 가능한 중문';
+    var p = document.createElement('p'); p.textContent = st.desc;
+    head.appendChild(h3); head.appendChild(p); stDetail.appendChild(head);
+
+    if (st.id === 'corner') {
+      var cbtn = document.createElement('button'); cbtn.type = 'button'; cbtn.className = 'st-corner-link';
+      cbtn.textContent = 'ㄱ자 3연동 시공글 ' + countFor('corner') + '편 보기 →';
+      cbtn.addEventListener('click', function(){ openCases('corner'); });
+      stDetail.appendChild(cbtn);
+    }
+
+    var grid = document.createElement('div'); grid.className = 'st-dgrid';
+    st.doors.forEach(function(dd, idx){
+      var inf = doorInfo(dd.id); if (!inf) return;
+      var fid = dd.corner ? 'corner' : dd.id;
+      var n = countFor(fid);
+      var card = document.createElement('div'); card.className = 'st-door';
+      var dh = document.createElement('div'); dh.className = 's-dhead';
+      var h4 = document.createElement('h4');
+      h4.textContent = dd.corner ? 'ㄱ자 3연동' : (DISP[dd.id] || inf.d.name);
+      if (idx === 0) { var rec = document.createElement('span'); rec.className = 's-rec'; rec.textContent = '추천'; h4.appendChild(rec); }
+      var tag = document.createElement('span'); tag.className = 's-tag'; tag.textContent = dd.corner ? 'ㄱ자 현관 · 파티션' : (inf.d.tag || '');
+      dh.appendChild(h4); dh.appendChild(tag); card.appendChild(dh);
+
+      var spec = document.createElement('div'); spec.className = 's-spec';
+      var rule = String(inf.d.ruleText || '').replace(/^※\s*/, '');
+      spec.textContent = /최대/.test(rule) ? rule : (inf.maxText + ' · ' + rule);
+      card.appendChild(spec);
+
+      var pr = document.createElement('div'); pr.className = 's-price';
+      pr.appendChild(document.createTextNode('예상 ' + inf.priceText));
+      var small = document.createElement('small'); small.textContent = '기본 옵션(투명유리·화이트) 기준 · 부가세 별도 · 실측 후 확정';
+      pr.appendChild(small); card.appendChild(pr);
+
+      var no = document.createElement('div'); no.className = 's-no' + (inf.no.length ? '' : ' ok');
+      no.textContent = (dd.corner ? 'ㄱ자형은 현장 실측 후 최종 폭 확정 · ' : '') + inf.note;
+      card.appendChild(no);
+
+      var acts = document.createElement('div'); acts.className = 's-acts';
+      var b3 = document.createElement('button'); b3.type = 'button'; b3.className = 'st-3d-btn'; b3.textContent = '3D로 보기';
+      b3.addEventListener('click', function(){ goBooth(dd.id, dd.id === 'auto1' ? 'auto1' : (dd.id === 'auto3' ? 'auto3' : null)); });
+      acts.appendChild(b3);
+      var bc = document.createElement('button'); bc.type = 'button'; bc.className = 'st-case-btn';
+      bc.textContent = n > 0 ? ('시공사례 ' + n + '편') : '시공사례 준비 중';
+      if (n > 0) bc.addEventListener('click', function(){ openCases(fid); }); else bc.disabled = true;
+      acts.appendChild(bc);
+      card.appendChild(acts);
+      grid.appendChild(card);
+    });
+    stDetail.appendChild(grid);
+    var foot = document.createElement('p'); foot.className = 's-no ok'; foot.style.cssText = 'margin:0;text-align:left';
+    foot.textContent = '※ 예상가는 기본 옵션·부가세 별도 기준입니다. 실제 금액은 현관 폭 실측과 유리·색상 옵션에 따라 확정됩니다.';
+    stDetail.appendChild(foot);
+    stDetail.scrollIntoView({ block:'start' });
+  }
+
+  /* ---------- 시공사례 시트 (지역·구조 필터 칩) ---------- */
+  var CS = { q:'', region:'', struct:'' };
+  var REGIONS = ['', '양주', '의정부', '남양주', '구리', '연천', '포천', '동두천', '서울'];
+  var STRUCT_CHIPS = [
+    { id:'', label:'전체' }, { id:'corner', label:'ㄱ자' }, { id:'slim3', label:'슬림3연동' }, { id:'oneslide', label:'원슬라이딩' },
+    { id:'swing', label:'스윙' }, { id:'asym', label:'양개' }, { id:'auto', label:'자동문' }
+  ];
+  function normName(s){ return String(s||'').toLowerCase().replace(/\s+/g,'').replace(/e편한/g,'이편한').replace(/아파트|단지$/g,''); }
+  function evalFilter(){
+    var q = CS.q.trim(), qk = normName(q);
+    var inFilter = CS.struct && FILTERS[CS.struct];
+    if (!qk && !CS.region && !inFilter) return { active:false, list:[], total:0, posts:0 };
+    if (q && q.length < 2) return { active:true, tooShort:true, list:[], total:0, posts:0 };
+    var out = [];
+    CASES.forEach(function(c){
+      if (CS.region && String(c.r).indexOf(CS.region) < 0) return;
+      var ps = inFilter ? c.p.filter(function(p){ return inFilter.test(p[1]); }) : c.p;
+      if (inFilter && !ps.length) return;
+      var score = 0;
+      if (qk) {
+        var name = normName(c.a), area = normName(c.r);
+        if (name === qk) score = 100;
+        else if (name.indexOf(qk) >= 0) score = 80;
+        else if (qk.indexOf(name) >= 0) score = 70;
+        else if (area.indexOf(qk) >= 0 || qk.indexOf(area) >= 0) score = 40;
+        if (!score) return;
+      }
+      out.push({ c:c, posts:ps, s: score + Math.min(ps.length, 9) });
+    });
+    out.sort(function(a,b){ return b.s - a.s || b.posts.length - a.posts.length; });
+    var all = out.reduce(function(n,x){ return n + x.posts.length; }, 0);
+    return { active:true, list: out.slice(0, 30), total: out.length, posts: all };
+  }
+  function caseBooth(d){ return /자동/.test(d) ? 'auto' : /원슬라이딩/.test(d) ? 'one' : /스윙/.test(d) ? 'swing' : /양개|분합|플로어|유압/.test(d) ? 'double' : /3연동/.test(d) ? 'triple' : null; }
+  var BOOTH_LABEL = { triple:'슬림 3연동', one:'원슬라이딩', swing:'스윙도어', double:'비대칭 양개도어', auto:'자동문' };
+
+  function renderCases(){
+    var res = evalFilter();
+    var list = document.getElementById('cs-list'); list.innerHTML = '';
+    var rEl = document.getElementById('cs-regions'), sEl = document.getElementById('cs-structs');
+    Array.prototype.forEach.call(rEl.querySelectorAll('.cs-chip'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.region === CS.region)); });
+    Array.prototype.forEach.call(sEl.querySelectorAll('.cs-chip'), function(b){
+      var on = b.dataset.struct === CS.struct || (b.dataset.struct === 'auto' && /^auto/.test(CS.struct));
+      b.setAttribute('aria-pressed', String(on));
+    });
+    var bits = [];
+    if (CS.region) bits.push(CS.region);
+    if (CS.struct && FILTERS[CS.struct]) bits.push(FILTERS[CS.struct].label);
+    if (CS.q.trim()) bits.push('“' + CS.q.trim() + '”');
+    document.getElementById('cs-active').hidden = !bits.length;
+    document.getElementById('cs-active-txt').textContent = bits.length ? ('선택: ' + bits.join(' · ')) : '';
+    var note = document.getElementById('cs-note');
+    if (!res.active) { note.textContent = '양주·의정부·남양주 등 금문이 실제 시공한 단지 137곳의 블로그 시공글입니다. 지역·구조 칩으로 찾아보세요.'; return; }
+    if (res.tooShort) { note.textContent = '검색어를 두 글자 이상 입력해 주세요.'; return; }
+    note.textContent = res.total
+      ? (res.total + '개 단지 · 시공글 ' + res.posts + '편을 찾았습니다. 글을 누르면 실제 시공 사진(블로그)이 열립니다.' + (res.total > res.list.length ? ' 상위 ' + res.list.length + '곳만 표시' : ''))
+      : '조건에 맞는 시공글이 없습니다. 다른 지역·구조를 골라 보세요.';
+    res.list.forEach(function(it){
+      var c = it.c, posts = it.posts;
+      var el = document.createElement('div'); el.className = 'cs-item';
+      var h = document.createElement('h4'); h.textContent = c.a;
+      var sm = document.createElement('small'); sm.textContent = c.r + ' · 시공글 ' + posts.length + '편'; h.appendChild(sm); el.appendChild(h);
+      var ps = document.createElement('div'); ps.className = 'cs-posts';
+      posts.slice(0, 10).forEach(function(p){
+        var a = document.createElement('a'); a.href = 'https://blog.naver.com/golddoor_8204/' + p[0]; a.target = '_blank'; a.rel = 'noopener';
+        var bb = document.createElement('b'); bb.textContent = p[1]; a.appendChild(bb);
+        a.appendChild(document.createTextNode(p[2] + ' 시공 사진 보기')); ps.appendChild(a);
+      });
+      el.appendChild(ps);
+      var ids = [];
+      posts.forEach(function(p){ var id = caseBooth(p[1]); if (id && ids.indexOf(id) < 0) ids.push(id); });
+      if (ids.length) {
+        var box = document.createElement('div'); box.className = 'cs-3d';
+        ids.forEach(function(id){
+          var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = (BOOTH_LABEL[id] || id) + ' 3D로 보기';
+          bt.addEventListener('click', function(){ document.getElementById('cases-sheet').hidden = true; goBooth(id, id === 'auto' ? 'auto3' : null); });
+          box.appendChild(bt);
+        });
+        el.appendChild(box);
+      }
+      list.appendChild(el);
+    });
+  }
+
+  function openCases(filterId){
+    CS.q = ''; CS.region = ''; CS.struct = filterId || '';
+    document.getElementById('cs-q').value = '';
+    document.getElementById('cases-sheet').hidden = false;
+    renderCases();
+  }
+  function openAllCases(){
+    CS.q = ''; CS.region = ''; CS.struct = '';
+    document.getElementById('cs-q').value = '';
+    document.getElementById('cases-sheet').hidden = false;
+    renderCases();
+    setTimeout(function(){ document.getElementById('cs-q').focus(); }, 50);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#st-cards .st-card'), function(btn){
+    btn.addEventListener('click', function(){
+      var st = null; STRUCTS.forEach(function(s){ if (s.id === btn.dataset.st) st = s; });
+      if (st) renderDetail(st);
+    });
+  });
+
+  function buildHints(){
+    STRUCTS.forEach(function(st){
+      var el = document.querySelector('.st-hint[data-st-hint="' + st.id + '"]'); if (!el) return;
+      var names = [], lo = Infinity, hi = 0, maxW = 0;
+      st.doors.forEach(function(dd){
+        var inf = doorInfo(dd.id); if (!inf) return;
+        names.push(dd.corner ? 'ㄱ자 3연동' : (DISP_S[dd.id] || inf.d.name));
+        lo = Math.min(lo, inf.lo); hi = Math.max(hi, inf.hi); if (inf.d.maxWidth) maxW = Math.max(maxW, inf.d.maxWidth);
+      });
+      var man = function(n){ return n >= 10000 ? (Math.round(n/10000) + '만') : String(n); };
+      el.textContent = '가능 ' + st.doors.length + '종 · ' + names.join(' · ') + '\n' + (st.id === 'corner' ? 'ㄱ자 3연동 포함 · ' : '') + '최대 ' + maxW.toLocaleString('ko-KR') + 'mm · ' + man(lo) + '~' + man(hi) + '원';
+    });
+  }
+  function buildChips(){
+    var rEl = document.getElementById('cs-regions'), sEl = document.getElementById('cs-structs');
+    REGIONS.forEach(function(rg){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'cs-chip'; b.dataset.region = rg; b.textContent = rg || '전체 지역';
+      b.addEventListener('click', function(){ CS.region = rg; renderCases(); });
+      rEl.appendChild(b);
+    });
+    STRUCT_CHIPS.forEach(function(s){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'cs-chip'; b.dataset.struct = s.id; b.textContent = s.label;
+      b.addEventListener('click', function(){ CS.struct = s.id; renderCases(); });
+      sEl.appendChild(b);
+    });
+  }
+
+  buildHints(); buildChips(); renderCases();
+
+  document.getElementById('cs-q').addEventListener('input', function(e){ CS.q = e.target.value; renderCases(); });
+  document.getElementById('cs-reset').addEventListener('click', function(){ CS.q = ''; CS.region = ''; CS.struct = ''; document.getElementById('cs-q').value = ''; renderCases(); });
+  document.getElementById('cs-close').addEventListener('click', function(){ document.getElementById('cases-sheet').hidden = true; });
+  document.getElementById('to-cases').addEventListener('click', openAllCases);
+
+  window.SRUI = { showList: showList, openCases: openCases, STRUCTS: STRUCTS };
+})();
+</script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -403,12 +788,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { Reflector } from 'three/addons/objects/Reflector.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+// Reflector(데스크톱 전용)·후처리(블룸) 모듈은 필요한 기기에서만 동적으로 불러온다 (모바일: 0요청)
+let Reflector = null;
 
 /* ================= 업체 정보 (실제 값으로 교체) ================= */
 const CONFIG = { tel: '010-3477-8204', mobile: '010-3477-8204' };
@@ -464,9 +845,14 @@ const LAYOUT = { triple:[0,-12.6,0], one:[-6,4.6,Math.PI/2], swing:[-6,-2.0,Math
 
 /* ================= 품질 ================= */
 const isMobile = matchMedia('(max-width: 820px)').matches || matchMedia('(pointer: coarse)').matches;
+function dprStepList(cap, steps){
+  const c = Math.min(devicePixelRatio, cap), arr = [c];
+  steps.forEach(v => { if (v < c - .02) arr.push(v); });
+  return arr;
+}
 const Q = isMobile
-  ? { dpr:Math.min(devicePixelRatio,1.5), shadows:false, bloom:false, refl:.35, tex:512, points:false }
-  : { dpr:Math.min(devicePixelRatio,1.75), shadows:true, bloom:true, refl:.5, tex:1024, points:true };
+  ? { dpr:Math.min(devicePixelRatio,1.25), dprSteps:dprStepList(1.25, [1.0, .85]), shadows:false, bloom:false, refl:0, tex:256, points:false }
+  : { dpr:Math.min(devicePixelRatio,1.75), dprSteps:dprStepList(1.75, [1.35, 1.0]), shadows:true, bloom:true, refl:.5, tex:512, points:true };
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ================= 유틸 ================= */
@@ -503,9 +889,11 @@ function drawSpaced(ctx, text, cx, y, spacing){
 const cv = $('gl');
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas:cv, antialias:!Q.bloom, powerPreference:'high-performance' });
+  // 모바일: MSAA 캔버스·transmission·거울 없음 → 씬 렌더 1회/프레임
+  renderer = new THREE.WebGLRenderer({ canvas:cv, antialias:false, powerPreference:'high-performance' });
 } catch (e) {
-  showFatal('이 휴대폰(브라우저)에서는 3D 전시장을 열 수 없어 3초 뒤 일반 견적기로 이동합니다.', true);
+  window.__sr3dFailed = true;
+  showFatal('이 기기(브라우저)에서는 3D 전시장을 열 수 없습니다. 현관 구조 카드에서 가능한 중문과 시공글을 계속 볼 수 있어요.');
   throw e;
 }
 renderer.setPixelRatio(Q.dpr);
@@ -528,7 +916,6 @@ function showFatal(msg, toQuote){
   const box = document.createElement('div'); const p = document.createElement('p'); p.textContent = msg; box.appendChild(p);
   const a = document.createElement('a'); a.href = '../?source=showroom'; a.textContent = '사진과 예상 견적은 일반 견적기에서 보기 →'; box.appendChild(a);
   f.appendChild(box); f.hidden = false;
-  if (toQuote) setTimeout(() => { location.href = '../?source=showroom'; }, 3000);
 }
 addEventListener('error', e => { if (String(e.message || '').match(/import|module|fetch/i)) showFatal('전시장 파일을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요.'); });
 
@@ -546,7 +933,7 @@ function marbleCanvas(N){
   const n1 = makeNoise(7), n2 = makeNoise(19), TAU = Math.PI*2;
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
     const u = x/N, v = y/N;
-    const t = fbm(n1, u*4, v*4, 5, 4), t2 = fbm(n2, u*8, v*8, 4, 8);
+    const t = fbm(n1, u*4, v*4, 3, 4), t2 = fbm(n2, u*8, v*8, 2, 8);
     const a = Math.sin((u + v*2 + t*1.9)*TAU), b = Math.sin((u*3 - v + t2*1.3)*TAU);
     let vein = Math.pow(1 - Math.abs(a), 26)*.95 + Math.pow(1 - Math.abs(b), 70)*.5;
     vein = Math.min(1, vein*(.55 + t*.9));
@@ -562,24 +949,25 @@ function marbleCanvas(N){
 function speckleCanvas(N, base, amp, seed, sx = 6, sy = 6){
   const c = canvas(N, N), ctx = c.getContext('2d'), img = ctx.createImageData(N, N), d = img.data, n = makeNoise(seed), r = rng(seed);
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const k = (fbm(n, x/N*sx, y/N*sy, 4, sx) - .5)*amp + (r() - .5)*amp*.25;
+    const k = (fbm(n, x/N*sx, y/N*sy, 2, sx) - .5)*amp + (r() - .5)*amp*.25;
     const i = (y*N + x)*4;
     d[i] = base[0] + k*255; d[i+1] = base[1] + k*255; d[i+2] = base[2] + k*255; d[i+3] = 255;
   }
   ctx.putImageData(img, 0, 0); return c;
 }
 function hallWallCanvas(){
-  const c = speckleCanvas(512, [27,25,23], .05, 3), x = c.getContext('2d');
+  const N = Math.max(256, Q.tex);
+  const c = speckleCanvas(N, [27,25,23], .05, 3), x = c.getContext('2d');
   for (let i = 0; i < 4; i++) {
-    x.fillStyle = 'rgba(0,0,0,.6)'; x.fillRect(i*128, 0, 3, 512);
-    x.fillStyle = 'rgba(255,236,210,.07)'; x.fillRect(i*128 + 3, 0, 1, 512);
+    x.fillStyle = 'rgba(0,0,0,.6)'; x.fillRect(i*N/4, 0, 3, N);
+    x.fillStyle = 'rgba(255,236,210,.07)'; x.fillRect(i*N/4 + 3, 0, 1, N);
   }
   return c;
 }
 function travertineCanvas(N){
   const c = canvas(N, N), ctx = c.getContext('2d'), img = ctx.createImageData(N, N), d = img.data, n = makeNoise(41), r = rng(41);
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const s = fbm(n, x/N*2, y/N*24, 4, 2), p = r() < .004 ? -.18 : 0;
+    const s = fbm(n, x/N*2, y/N*24, 2, 2), p = r() < .004 ? -.18 : 0;
     const k = (s - .5)*.22 + p;
     const i = (y*N + x)*4;
     d[i] = 214 + k*255; d[i+1] = 200 + k*240; d[i+2] = 178 + k*220; d[i+3] = 255;
@@ -654,27 +1042,36 @@ function wireCanvas(){
   return c;
 }
 function logoCanvas(){
-  const W = 2048, H = 520, c = canvas(W, H), x = c.getContext('2d');
+  const W = 1024, H = 260, c = canvas(W, H), x = c.getContext('2d');
+  x.scale(W/2048, H/520);
   const g = x.createLinearGradient(0, 60, 0, 330); g.addColorStop(0, '#f6e6bd'); g.addColorStop(.5, '#cfae70'); g.addColorStop(1, '#8e6c37');
   x.fillStyle = g; x.textBaseline = 'alphabetic';
-  x.font = '300 250px "Cormorant Garamond", serif'; drawSpaced(x, 'GOLDDOOR', W/2, 300, 70);
-  x.fillStyle = '#c9a96b'; x.fillRect(W/2 - 60, 360, 120, 3);
-  x.font = '400 70px "Noto Serif KR", serif'; drawSpaced(x, '현관중문금문', W/2, 470, 46);
+  x.font = '300 250px "Cormorant Garamond", serif'; drawSpaced(x, 'GOLDDOOR', 1024, 300, 70);
+  x.fillStyle = '#c9a96b'; x.fillRect(1024 - 60, 360, 120, 3);
+  x.font = '400 70px "Noto Serif KR", serif'; drawSpaced(x, '현관중문금문', 1024, 470, 46);
   return c;
 }
 function plateCanvas(ko, en){
-  const W = 1024, H = 340, c = canvas(W, H), x = c.getContext('2d'), r = rng(ko.length*97);
-  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#8d6c37'); g.addColorStop(.48, '#e3c78d'); g.addColorStop(1, '#97763e');
-  x.fillStyle = g; x.fillRect(0, 0, W, H);
-  for (let i = 0; i < 1600; i++) { x.fillStyle = r() < .5 ? `rgba(255,245,220,${r()*.07})` : `rgba(60,40,10,${r()*.07})`; x.fillRect(0, r()*H, W, 1); }
-  x.strokeStyle = 'rgba(70,48,18,.55)'; x.lineWidth = 3; x.strokeRect(22, 22, W - 44, H - 44);
+  const W = 512, H = 170, c = canvas(W, H), x = c.getContext('2d'), r = rng(ko.length*97);
+  x.scale(W/1024, H/340);
+  const g = x.createLinearGradient(0, 0, 1024, 340); g.addColorStop(0, '#8d6c37'); g.addColorStop(.48, '#e3c78d'); g.addColorStop(1, '#97763e');
+  x.fillStyle = g; x.fillRect(0, 0, 1024, 340);
+  for (let i = 0; i < 1600; i++) { x.fillStyle = r() < .5 ? `rgba(255,245,220,${r()*.07})` : `rgba(60,40,10,${r()*.07})`; x.fillRect(0, r()*340, 1024, 1); }
+  x.strokeStyle = 'rgba(70,48,18,.55)'; x.lineWidth = 3; x.strokeRect(22, 22, 1024 - 44, 340 - 44);
   x.textAlign = 'left'; x.textBaseline = 'alphabetic';
   x.font = '600 96px "Noto Serif KR", serif';
-  x.fillStyle = 'rgba(255,240,205,.45)'; drawSpaced(x, ko, W/2 + 2, 172, 6);
-  x.fillStyle = 'rgba(48,32,10,.88)';    drawSpaced(x, ko, W/2, 170, 6);
+  x.fillStyle = 'rgba(255,240,205,.45)'; drawSpaced(x, ko, 512 + 2, 172, 6);
+  x.fillStyle = 'rgba(48,32,10,.88)';    drawSpaced(x, ko, 512, 170, 6);
   x.font = '500 40px "Cormorant Garamond", serif';
-  x.fillStyle = 'rgba(48,32,10,.8)'; drawSpaced(x, en, W/2, 250, 14);
-  x.font = '400 26px "Cormorant Garamond", serif'; drawSpaced(x, 'GOLDDOOR', W/2, 296, 12);
+  x.fillStyle = 'rgba(48,32,10,.8)'; drawSpaced(x, en, 512, 250, 14);
+  x.font = '400 26px "Cormorant Garamond", serif'; drawSpaced(x, 'GOLDDOOR', 512, 296, 12);
+  return c;
+}
+function floorGlowCanvas(){
+  const N = 256, c = canvas(N, N), x = c.getContext('2d');
+  const g = x.createRadialGradient(N/2, N*.55, 4, N/2, N*.55, N*.62);
+  g.addColorStop(0, 'rgba(214,176,116,.40)'); g.addColorStop(.45, 'rgba(176,138,88,.13)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, N, N);
   return c;
 }
 
@@ -686,16 +1083,17 @@ let T = {}, M = {};
 function buildMaterials(){
   T.marble = tex(marbleCanvas(Q.tex), 3, 5);
   T.hallWall = tex(hallWallCanvas());
-  T.plaster = tex(speckleCanvas(512, [233,226,214], .05, 5), 2, 2);
-  T.trav = tex(travertineCanvas(512), 2, 1);
+  T.plaster = tex(speckleCanvas(Q.tex, [233,226,214], .05, 5), 2, 2);
+  T.trav = tex(travertineCanvas(Q.tex), 2, 1);
   T.wood = tex(woodCanvas(Q.tex), 2, 1.2);
-  T.tile = tex(tileCanvas(512), 3, 1.2);
+  T.tile = tex(tileCanvas(Q.tex), 3, 1.2);
   T.backdrop = tex(backdropCanvas()); T.backdrop.wrapS = T.backdrop.wrapT = THREE.ClampToEdgeWrapping;
   T.fluted = tex(flutedNormal(), 40, 1, false);
   T.wire = tex(wireCanvas(), 30, 70, false);
   T.logo = tex(logoCanvas()); T.logo.wrapS = T.logo.wrapT = THREE.ClampToEdgeWrapping;
+  T.floorGlow = tex(floorGlowCanvas()); T.floorGlow.wrapS = T.floorGlow.wrapT = THREE.ClampToEdgeWrapping;
 
-  M.floor = track(new THREE.MeshStandardMaterial({ map:T.marble, roughness:.18, metalness:0 }), .2);
+  M.floor = track(new THREE.MeshStandardMaterial({ map:T.marble, roughness:isMobile ? .32 : .18, metalness:0, color:isMobile ? 0x9a948a : 0xffffff }), isMobile ? .35 : .2);
   M.ceiling = track(new THREE.MeshStandardMaterial({ color:0x0c0b0a, roughness:.95 }), .06);
   M.frontWall = track(new THREE.MeshStandardMaterial({ color:0x161412, roughness:.8 }), .3);
   M.plaster = track(new THREE.MeshStandardMaterial({ map:T.plaster, color:0xcfc8bc, roughness:.88 }), .16);
@@ -718,19 +1116,33 @@ function buildMaterials(){
   M.frames = {};
   for (const [k, f] of Object.entries(FRAMES)) M.frames[k] = track(new THREE.MeshStandardMaterial({ color:f.hex, metalness:f.metal, roughness:f.rough }), 1, .3);
 
-  const glass = (p) => track(new THREE.MeshPhysicalMaterial(Object.assign({ color:0xffffff, metalness:0, roughness:.02, transmission:1, ior:1.5, thickness:.012, specularIntensity:1 }, p)), 1, .35);
-  M.glass = {
-    clear:  glass({ attenuationColor:new THREE.Color(0xdcefe8), attenuationDistance:.25 }),
-    bronze: glass({ color:0xc69a70, transmission:.92, roughness:.035 }),
-    satin:  glass({ color:0xdedbd5, transmission:.85, roughness:.5 }),
-    fluted: glass({ roughness:.1, normalMap:T.fluted, normalScale:new THREE.Vector2(1.6, 1.6) }),
-    mist:   glass({ color:0xdde2e1, transmission:.9, roughness:.28 }),
-    wire:   glass({ roughness:.04 }),
-  };
+  if (isMobile) {
+    // 모바일: transmission 패스(풀해상도 HalfFloat MSAA RT ≈30MB, 매 프레임 mipmap) 없이 가벼운 투명 유리
+    const glassM = (p) => track(new THREE.MeshStandardMaterial(Object.assign({ color:0xdfece8, metalness:.05, roughness:.06, transparent:true, opacity:.24, envMapIntensity:1.4, depthWrite:false }, p)), 1.4, .35);
+    M.glass = {
+      clear:  glassM({ color:0xdfece8, opacity:.24, roughness:.05 }),
+      bronze: glassM({ color:0xc79a70, opacity:.42, roughness:.08 }),
+      satin:  glassM({ color:0xdedbd5, opacity:.62, roughness:.4 }),
+      fluted: glassM({ color:0xe6ece9, opacity:.4, roughness:.12, normalMap:T.fluted, normalScale:new THREE.Vector2(1.6, 1.6) }),
+      mist:   glassM({ color:0xdde2e1, opacity:.55, roughness:.28 }),
+      wire:   glassM({ opacity:.3, roughness:.06 }),
+    };
+  } else {
+    const glass = (p) => track(new THREE.MeshPhysicalMaterial(Object.assign({ color:0xffffff, metalness:0, roughness:.02, transmission:1, ior:1.5, thickness:.012, specularIntensity:1 }, p)), 1, .35);
+    M.glass = {
+      clear:  glass({ attenuationColor:new THREE.Color(0xdcefe8), attenuationDistance:.25 }),
+      bronze: glass({ color:0xc69a70, transmission:.92, roughness:.035 }),
+      satin:  glass({ color:0xdedbd5, transmission:.85, roughness:.5 }),
+      fluted: glass({ roughness:.1, normalMap:T.fluted, normalScale:new THREE.Vector2(1.6, 1.6) }),
+      mist:   glass({ color:0xdde2e1, transmission:.9, roughness:.28 }),
+      wire:   glass({ roughness:.04 }),
+    };
+  }
   const gl = new THREE.TextureLoader();
   DATA.glasses.filter(g => !M.glass[g.key]).forEach(g => {
     const t = g.src ? gl.load(g.src, x => { x.colorSpace = THREE.SRGBColorSpace; x.needsUpdate = true; }) : null;
-    M.glass[g.key] = glass(t ? { map:t, transmission:.55, roughness:.18 } : { roughness:.05 });
+    if (isMobile) M.glass[g.key] = track(new THREE.MeshStandardMaterial({ map:t, color:t ? 0xffffff : 0xdfece8, metalness:.05, roughness:.18, transparent:true, opacity:t ? .5 : .3, depthWrite:false }), 1.4, .35);
+    else M.glass[g.key] = glass(t ? { map:t, transmission:.55, roughness:.18 } : { roughness:.05 });
   });
 }
 
@@ -751,28 +1163,33 @@ function box(w, h, d, mat, x, y, z, parent = scene){
 
 function buildHall(){
   const L = HALL.zf - HALL.zb, cz = (HALL.zf + HALL.zb)/2, W = HALL.x*2;
-  // 바닥: 대리석 + 반사
+  // 바닥: 대리석 + (데스크톱)반사 / (모바일)은근한 광그라데이션 한 장
   const floor = plane(W, L, M.floor, new THREE.Vector3(0, 0, cz), 0, -Math.PI/2);
   floor.receiveShadow = true;
-  const refl = {
-    uniforms:{ color:{ value:null }, tDiffuse:{ value:null }, textureMatrix:{ value:null }, strength:{ value:.34 } },
-    vertexShader:`uniform mat4 textureMatrix; varying vec4 vUv;
-      void main(){ vUv = textureMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader:`uniform vec3 color; uniform sampler2D tDiffuse; uniform float strength; varying vec4 vUv;
-      void main(){
-        vec2 uv = vUv.xy / vUv.w; float o = 0.0022;
-        vec3 c = texture2D(tDiffuse, uv).rgb * 0.4;
-        c += texture2D(tDiffuse, uv + vec2(o, 0.0)).rgb * 0.15; c += texture2D(tDiffuse, uv - vec2(o, 0.0)).rgb * 0.15;
-        c += texture2D(tDiffuse, uv + vec2(0.0, o)).rgb * 0.15; c += texture2D(tDiffuse, uv - vec2(0.0, o)).rgb * 0.15;
-        gl_FragColor = vec4(c * color * strength, 1.0);
-      }`
-  };
-  mirror = new Reflector(new THREE.PlaneGeometry(W, L), {
-    shader:refl, clipBias:.003, color:0xffffff, multisample:Q.bloom ? 4 : 0,
-    textureWidth:Math.round(innerWidth*Q.dpr*Q.refl), textureHeight:Math.round(innerHeight*Q.dpr*Q.refl),
-  });
-  mirror.material.transparent = true; mirror.material.blending = THREE.AdditiveBlending; mirror.material.depthWrite = false;
-  mirror.rotation.x = -Math.PI/2; mirror.position.set(0, .004, cz); scene.add(mirror);
+  if (!isMobile && Reflector) {
+    const refl = {
+      uniforms:{ color:{ value:null }, tDiffuse:{ value:null }, textureMatrix:{ value:null }, strength:{ value:.34 } },
+      vertexShader:`uniform mat4 textureMatrix; varying vec4 vUv;
+        void main(){ vUv = textureMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader:`uniform vec3 color; uniform sampler2D tDiffuse; uniform float strength; varying vec4 vUv;
+        void main(){
+          vec2 uv = vUv.xy / vUv.w; float o = 0.0022;
+          vec3 c = texture2D(tDiffuse, uv).rgb * 0.4;
+          c += texture2D(tDiffuse, uv + vec2(o, 0.0)).rgb * 0.15; c += texture2D(tDiffuse, uv - vec2(o, 0.0)).rgb * 0.15;
+          c += texture2D(tDiffuse, uv + vec2(0.0, o)).rgb * 0.15; c += texture2D(tDiffuse, uv - vec2(0.0, o)).rgb * 0.15;
+          gl_FragColor = vec4(c * color * strength, 1.0);
+        }`
+    };
+    mirror = new Reflector(new THREE.PlaneGeometry(W, L), {
+      shader:refl, clipBias:.003, color:0xffffff, multisample:Q.bloom ? 4 : 0,
+      textureWidth:Math.round(innerWidth*Q.dpr*Q.refl), textureHeight:Math.round(innerHeight*Q.dpr*Q.refl),
+    });
+    mirror.material.transparent = true; mirror.material.blending = THREE.AdditiveBlending; mirror.material.depthWrite = false;
+    mirror.rotation.x = -Math.PI/2; mirror.position.set(0, .004, cz); scene.add(mirror);
+  } else {
+    M.floorGlow = new THREE.MeshBasicMaterial({ map:T.floorGlow, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, opacity:.6 });
+    plane(W, L, M.floorGlow, new THREE.Vector3(0, .003, cz), 0, -Math.PI/2);
+  }
 
   // 벽 · 천장
   const wallT = T.hallWall;
@@ -1105,11 +1522,13 @@ function limitsBooth(b){
 function flyTo(pos, target, dur, done){
   controls.enabled = false;
   fly = { p0:camera.position.clone(), t0:controls.target.clone(), p1:pos.clone(), t1:target.clone(), k:0, dur:reduceMotion ? .01 : dur, done };
+  wake();
 }
 function setMini(on){
   $('panel').classList.toggle('mini', on);
   $('p-mini').textContent = on ? '펼치기 ▲' : '접기 ▼';
   $('p-mini').setAttribute('aria-expanded', String(!on));
+  if (typeof wake === 'function' && S.phase === 'tour') wake();
 }
 function focusBooth(i){
   const b = booths[i]; S.focus = i;
@@ -1133,45 +1552,63 @@ function updateViewOffset(dt){
   let tx = 0, ty = 0;
   if (S.focus >= 0) { if (innerWidth <= 820) ty = $('panel').offsetHeight*.9; else tx = $('panel').offsetWidth + 40; }
   vo.x += (tx - vo.x)*Math.min(1, dt*4); vo.y += (ty - vo.y)*Math.min(1, dt*4);
+  const settling = Math.abs(tx - vo.x) > .3 || Math.abs(ty - vo.y) > .3;
   const w = innerWidth, h = innerHeight;
   // 세로 화면에서도 가로 시야를 확보
   const fov = w/h < 1 ? Math.min(84, 2*THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(30))/(w/h)))) : 44;
   if (Math.abs(camera.fov - fov) > .01) { camera.fov = fov; camera.updateProjectionMatrix(); }
-  if (vo.x < .5 && vo.y < .5) { if (camera.view && camera.view.enabled) { camera.aspect = w/h; camera.clearViewOffset(); } return; }
+  if (vo.x < .5 && vo.y < .5) { if (camera.view && camera.view.enabled) { camera.aspect = w/h; camera.clearViewOffset(); } return settling; }
   camera.aspect = (w + vo.x)/(h + vo.y);
   camera.setViewOffset(w + vo.x, h + vo.y, vo.x, vo.y, w, h);
+  return settling;
 }
 
-/* ================= 입장 연출 ================= */
+/* ================= 입장 연출 (performance.now() 고정 시간 기준 · 2.6초) ================= */
 const P0 = new THREE.Vector3(0, 1.65, 20.5), T0 = new THREE.Vector3(0, 2.1, 12);
 const P1 = new THREE.Vector3(0, 1.75, 8.6),  T1 = new THREE.Vector3(0, 1.9, -2);
+const INTRO_SEC = 2.6;
 let logoFired = false;
 function runIntro(t, silent){
-  entrance.target = t > .4 && t < 6.6 ? 1 : 0;
-  if (entrance.target === 1 && !entrance.sounded && !silent) { entrance.sounded = true; Sound.door(2.2); }
-  const k1 = ease(clamp01((t - 1.0)/3.6)), k2 = ease(clamp01((t - 4.4)/2.6));
+  entrance.target = t > .15 && t < 2.15 ? 1 : 0;
+  if (entrance.target === 1 && !entrance.sounded && !silent) { entrance.sounded = true; Sound.door(1.7); }
+  const k1 = ease(clamp01((t - .05)/1.25)), k2 = ease(clamp01((t - 1.25)/1.15));
   const p = P0.clone().lerp(P1, k1).lerp(OVERVIEW.pos, k2), tg = T0.clone().lerp(T1, k1).lerp(OVERVIEW.target, k2);
   camera.position.copy(p); controls.target.copy(tg); camera.lookAt(tg);
-  rows.forEach((r, i) => { if (!r.fired && t > 2.3 + i*.2) { r.fired = true; if (!silent) Sound.click(.8); } });
-  S.L = .03 + .97*smooth(2.3, 5.4, t);
-  booths.forEach((b, i) => { const order = [5, 2, 0, 1, 3, 4][i]; if (!b.lit && t > 3.9 + order*.3) { b.lit = true; if (!silent) Sound.click(1.4); } });
-  if (!logoFired && t > 5.9) { logoFired = true; if (!silent) Sound.chime(); }
-  if (t > 7.3) endIntro();
+  rows.forEach((r, i) => { if (!r.fired && t > .45 + i*.07) { r.fired = true; if (!silent) Sound.click(.8); } });
+  S.L = .03 + .97*smooth(.55, 1.9, t);
+  booths.forEach((b, i) => { const order = [5, 2, 0, 1, 3, 4][i]; if (!b.lit && t > .85 + order*.11) { b.lit = true; if (!silent) Sound.click(1.4); } });
+  if (!logoFired && t > 2.0) { logoFired = true; if (!silent) Sound.chime(); }
+  if (t >= INTRO_SEC) endIntro();
 }
-function endIntro(){
-  S.phase = 'tour';
-  camera.position.copy(OVERVIEW.pos); controls.target.copy(OVERVIEW.target);
-  limitsOverview(); controls.enabled = true; controls.update();
-  document.body.classList.add('ui-on'); $('skip').hidden = true;
+function introExtras(){
   if (new URLSearchParams(location.search).get('rec') === '1') { $('rec-sheet').hidden = false; renderRec(); }
   const SHARED = applyShared(); if (SHARED != null) { focusBooth(SHARED); srToast('가족이 보낸 조합입니다. 폭·유리·색을 바꿔 볼 수 있어요.'); }
 }
+function endIntro(){
+  if (S.phase === 'tour') return;
+  S.phase = 'tour';
+  camera.position.copy(OVERVIEW.pos); controls.target.copy(OVERVIEW.target); camera.lookAt(OVERVIEW.target);
+  limitsOverview(); controls.enabled = true; controls.update();
+  document.body.classList.add('ui-on'); $('skip').hidden = true;
+  introExtras();
+  wake();
+}
 
-/* ================= 루프 ================= */
+/* ================= 루프 (On-demand: 변화·애니메이션 중에만 GPU 렌더) ================= */
 const clock = new THREE.Clock();
-let composer;
-function setupComposer(){
-  if (!Q.bloom) return;
+let composer = null;
+let rafId = 0, dirty = true, wantEnter = false, pending = null, introStart = 0, compiled = false;
+const DOOR_TO_PROD = { slim3:'triple', oneslide:'one', swing:'swing', asym:'double', auto3:'auto', auto1:'auto', folding:'folding' };
+
+async function setupComposer(){
+  if (!Q.bloom) return;   // 모바일: 후처리 모듈 10파일을 불러오지 않음
+  const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }, { ShaderPass }] = await Promise.all([
+    import('three/addons/postprocessing/EffectComposer.js'),
+    import('three/addons/postprocessing/RenderPass.js'),
+    import('three/addons/postprocessing/UnrealBloomPass.js'),
+    import('three/addons/postprocessing/OutputPass.js'),
+    import('three/addons/postprocessing/ShaderPass.js'),
+  ]);
   const rt = new THREE.WebGLRenderTarget(innerWidth*Q.dpr, innerHeight*Q.dpr, { type:THREE.HalfFloatType, samples:4 });
   composer = new EffectComposer(renderer, rt);
   composer.setPixelRatio(Q.dpr); composer.setSize(innerWidth, innerHeight);
@@ -1189,43 +1626,84 @@ function setupComposer(){
   composer.addPass(new OutputPass());
 }
 
+function renderNow(){ if (composer) composer.render(); else renderer.render(scene, camera); }
+
+// 화면을 덮는 오버레이(인트로·구조 카드·뷰어·시트)가 떠 있으면 캔버스를 그리지 않음
+function overlayCovered(){
+  return !$('intro').classList.contains('gone')
+    || !$('viewer').hidden || !$('cases-sheet').hidden || !$('rec-sheet').hidden || !$('talk-sheet').hidden;
+}
+function wake(){
+  dirty = true;
+  if (!rafId) { clock.getDelta(); rafId = requestAnimationFrame(frame); }
+}
+function sleepLoop(){ if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+
 let lastToggleLabel = '';
 function frame(){
-  const dt = Math.min(clock.getDelta(), .05), time = clock.elapsedTime;
+  rafId = 0;
+  // dt 는 애니메이션 보간에만 쓴다. 연출 시간은 프레임 수가 아니라 performance.now() 로 고정
+  const dt = Math.min(clock.getDelta(), .05);
+  let moving = false;
 
-  if (S.phase === 'intro') { S.tau += dt; runIntro(S.tau); }
+  if (S.phase === 'intro') {
+    S.tau = (performance.now() - introStart)/1000;
+    runIntro(S.tau);
+    moving = true;
+  }
 
   if (fly) {
     fly.k = Math.min(1, fly.k + dt/fly.dur); const e = ease(fly.k);
     camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); camera.lookAt(controls.target);
     if (fly.k >= 1) { const d = fly.done; fly = null; d && d(); controls.update(); }
-  } else if (controls.enabled) controls.update();
+    moving = true;
+  } else if (controls.enabled && !overlayCovered()) {
+    if (controls.update()) dirty = true;   // 드래그·감쇠 중에만 카메라 변화
+  }
 
-  // 조명 레벨
+  // 조명 레벨: 목표값과 다를 때만 갱신
   if (S.phase === 'tour') S.L = 1;
-  hallLights.hemi.intensity = .22*S.L;
-  envMats.forEach(([m, base, fl]) => { m.envMapIntensity = base*(fl + (1 - fl)*S.L); });
-  rows.forEach(r => { r.level += ((r.fired ? 1 : 0) - r.level)*Math.min(1, dt*7); r.mat.emissiveIntensity = 7*r.level; });
-  M.goldLine.emissiveIntensity = 2.4*S.L; M.cove.emissiveIntensity = 1.3*S.L; M.brass.emissiveIntensity = .12*S.L;
-  S.logo += ((logoFired ? 1 : 0) - S.logo)*Math.min(1, dt*1.4); M.logo.emissiveIntensity = 1.5*S.logo;
+  if (hallLights.hemi.intensity !== .22*S.L) { hallLights.hemi.intensity = .22*S.L; moving = true; }
+  for (const [m, base, fl] of envMats) {
+    const v = base*(fl + (1 - fl)*S.L);
+    if (m.envMapIntensity !== v) { m.envMapIntensity = v; moving = true; }
+  }
+  rows.forEach(r => {
+    const want = r.fired ? 1 : 0;
+    if (Math.abs(r.level - want) > .002) { r.level += (want - r.level)*Math.min(1, dt*7); r.mat.emissiveIntensity = 7*r.level; moving = true; }
+    else if (r.level !== want) { r.level = want; r.mat.emissiveIntensity = 7*r.level; moving = true; }
+  });
+  const glI = 2.4*S.L, cvI = 1.3*S.L, brI = .12*S.L;
+  if (M.goldLine.emissiveIntensity !== glI) { M.goldLine.emissiveIntensity = glI; moving = true; }
+  if (M.cove.emissiveIntensity !== cvI) { M.cove.emissiveIntensity = cvI; moving = true; }
+  if (M.brass.emissiveIntensity !== brI) { M.brass.emissiveIntensity = brI; moving = true; }
+  const wantLogo = logoFired ? 1 : 0;
+  if (Math.abs(S.logo - wantLogo) > .002) { S.logo += (wantLogo - S.logo)*Math.min(1, dt*1.4); M.logo.emissiveIntensity = 1.5*S.logo; moving = true; }
+  else if (S.logo !== wantLogo) { S.logo = wantLogo; M.logo.emissiveIntensity = 1.5*S.logo; moving = true; }
 
   booths.forEach(b => {
-    b.light += ((b.lit ? 1 : 0) - b.light)*Math.min(1, dt*5);
-    b.spot.intensity = b.spotBase*b.light;
-    b.cone.material.uniforms.uOpacity.value = .085*b.light;
-    if (b.point) b.point.intensity = 5*S.L;
-    const pv = .06 + .94*b.light; b.photoMats.forEach(m => m.color.setRGB(pv, pv, pv));
+    const wantL = b.lit ? 1 : 0;
+    if (Math.abs(b.light - wantL) > .002) {
+      b.light += (wantL - b.light)*Math.min(1, dt*5);
+      b.spot.intensity = b.spotBase*b.light; b.cone.material.uniforms.uOpacity.value = .085*b.light;
+      const pv = .06 + .94*b.light; b.photoMats.forEach(m => m.color.setRGB(pv, pv, pv));
+      moving = true;
+    } else if (b.light !== wantL) {
+      b.light = wantL; b.spot.intensity = b.spotBase*b.light; b.cone.material.uniforms.uOpacity.value = .085*b.light;
+      const pv = .06 + .94*b.light; b.photoMats.forEach(m => m.color.setRGB(pv, pv, pv)); moving = true;
+    }
+    if (b.point) { const pi = 5*S.L; if (b.point.intensity !== pi) { b.point.intensity = pi; moving = true; } }
     if (b.prod.id === 'auto' && S.phase === 'tour') {
       const near = camera.position.distanceTo(b.doorWorld) < 3.9;
       const want = b.manual || near ? 1 : 0;
       if (want !== b.target) { b.target = want; Sound.door(1.0); }
     }
     const sp = 1/(b.prod.id === 'auto' ? 1.0 : 1.5);
-    if (b.p !== b.target) { b.p = b.target > b.p ? Math.min(b.target, b.p + dt*sp) : Math.max(b.target, b.p - dt*sp); b.apply(ease(b.p)); }
+    if (b.p !== b.target) { b.p = b.target > b.p ? Math.min(b.target, b.p + dt*sp) : Math.max(b.target, b.p - dt*sp); b.apply(ease(b.p)); moving = true; }
   });
   if (entrance.p !== entrance.target) {
     entrance.p = entrance.target > entrance.p ? Math.min(1, entrance.p + dt/2.2) : Math.max(0, entrance.p - dt/2.2);
-    entrance.apply(ease(entrance.p));
+    entrance.apply(ease(entrance.p)); moving = true;
   }
 
   if (S.focus >= 0) {
@@ -1234,9 +1712,17 @@ function frame(){
     if (label !== lastToggleLabel) { $('p-toggle').textContent = label; lastToggleLabel = label; }
   }
 
-  updateViewOffset(dt);
-  if (composer) composer.render(); else renderer.render(scene, camera);
-  perf(dt);
+  const covered = overlayCovered();
+  let voMoving = false;
+  if (!covered) voMoving = updateViewOffset(dt);
+  if (!covered && (moving || voMoving || dirty)) {
+    renderNow();
+    dirty = false;
+    perf(dt);
+  }
+  // 정지 + 그릴 변화 없음 → rAF/GPU 렌더 중지 (다음 변화 시 wake() 로 재개)
+  const keep = moving || voMoving || (!covered && dirty);
+  if (keep && !rafId) rafId = requestAnimationFrame(frame);
 }
 
 // 단가는 견적기와 같은 공용 파일(../price.js)에서 읽는다
@@ -1272,7 +1758,7 @@ function fillTypes(b){
     c.innerHTML = `<span></span><small></small>`;
     c.querySelector('span').textContent = id === 'auto3' ? '3연동 자동문' : '원슬라이딩 자동문';
     c.querySelector('small').textContent = '기본 ' + won(d.base);
-    c.addEventListener('click', () => { b.autoType = id; fillTypes(b); fillWidths(b); });
+    c.addEventListener('click', () => { b.autoType = id; fillTypes(b); fillWidths(b); wake(); });
     box.appendChild(c);
   }
   const d = GP.doors.find(x => x.id === cur);
@@ -1285,7 +1771,7 @@ function fillWidths(b){
     for (const n of [2,4,6]) {
       const c = document.createElement('button'); c.className = 'chip'; c.setAttribute('aria-pressed', String(n === q.n));
       c.innerHTML = `<span>${n}짝</span><small>${won(q.door.base*n)}</small>`;
-      c.addEventListener('click', () => { b.panels = n; fillWidths(b); });
+      c.addEventListener('click', () => { b.panels = n; fillWidths(b); wake(); });
       box.appendChild(c);
     }
     $('p-width-name').textContent = `${q.n}짝`;
@@ -1299,7 +1785,7 @@ function fillWidths(b){
     c.innerHTML = `<span></span><small></small>`;
     c.querySelector('span').textContent = w.name.replace(' 이하','↓');
     c.querySelector('small').textContent = !ok ? '제작 불가' : (w.add ? '+' + won(w.add) : '기본');
-    if (ok) c.addEventListener('click', () => { b.widthId = w.id; fillWidths(b); });
+    if (ok) c.addEventListener('click', () => { b.widthId = w.id; fillWidths(b); wake(); });
     box.appendChild(c);
   }
   $('p-width-name').textContent = q.widthName;
@@ -1338,18 +1824,24 @@ function shareText(b){
 }
 function srToast(msg){ const t = $('toast-sr'); t.textContent = msg; t.style.display = 'block'; clearTimeout(srToast.h); srToast.h = setTimeout(() => t.style.display = 'none', 3200); }
 
-// 프레임이 무거우면 해상도를 낮춤
-let pf = { t:0, n:0, done:false };
+// 프레임이 무거우면 해상도를 단계적으로 낮춤 (1회성 아님)
+let pf = { t:0, n:0, last:0, step:0, cool:0 };
 function perf(dt){
   showPrice();
-  if (pf.done || S.phase !== 'tour') return;
-  pf.t += dt; pf.n++;
-  if (pf.t > 3) {
-    pf.done = true;
-    if (pf.t/pf.n > 1/34) {
-      const d = Math.max(1, Q.dpr*.7); renderer.setPixelRatio(d);
-      if (composer) composer.setPixelRatio(d);
-      renderer.setSize(innerWidth, innerHeight); if (composer) composer.setSize(innerWidth, innerHeight);
+  if (S.phase !== 'tour') return;
+  const now = performance.now();
+  if (pf.last && now - pf.last < 600) { pf.t += (now - pf.last)/1000; pf.n++; }
+  pf.last = now;
+  if (pf.n >= 24) {
+    const avg = pf.t / pf.n; pf.t = 0; pf.n = 0;
+    if (avg > 1/36 && pf.step < Q.dprSteps.length - 1 && now > pf.cool) {
+      pf.step++;
+      Q.dpr = Q.dprSteps[pf.step];
+      renderer.setPixelRatio(Q.dpr);
+      renderer.setSize(innerWidth, innerHeight);
+      if (composer) { composer.setPixelRatio(Q.dpr); composer.setSize(innerWidth, innerHeight); }
+      pf.cool = now + 1200;
+      dirty = true;
     }
   }
 }
@@ -1358,6 +1850,12 @@ addEventListener('resize', () => {
   renderer.setSize(innerWidth, innerHeight);
   if (composer) composer.setSize(innerWidth, innerHeight);
   camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  wake();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) sleepLoop();
+  else { clock.getDelta(); wake(); }
 });
 
 /* ================= 클릭 · 호버 ================= */
@@ -1409,7 +1907,7 @@ function fillPanel(b){
     const f = FRAMES[k], s = document.createElement('button'); s.className = 'sw'; s.title = f.name; s.setAttribute('aria-label', `프레임 ${f.name}`);
     s.style.background = f.metal > .8 ? `radial-gradient(circle at 35% 30%, #fff8 0, transparent 45%), ${f.hex}` : f.hex;
     s.setAttribute('aria-pressed', String(k === b.frameKey));
-    s.addEventListener('click', () => { setFrame(b, k); Sound.click(.6); fillPanel(b); });
+    s.addEventListener('click', () => { setFrame(b, k); Sound.click(.6); fillPanel(b); wake(); });
     fr.appendChild(s);
   }
   $('p-frame-name').textContent = FRAMES[b.frameKey].name;
@@ -1417,7 +1915,7 @@ function fillPanel(b){
   for (const g of DATA.glasses) {
     const k = g.key, c = document.createElement('button'); c.className = 'chip'; c.setAttribute('aria-pressed', String(k === b.glassKey));
     c.innerHTML = `<i></i><span></span>`; c.querySelector('i').style.background = glassBg(g); c.querySelector('span').textContent = g.name;
-    c.addEventListener('click', () => { setGlass(b, k); Sound.click(.6); fillPanel(b); });
+    c.addEventListener('click', () => { setGlass(b, k); Sound.click(.6); fillPanel(b); wake(); });
     gl.appendChild(c);
   }
   $('p-glass-name').textContent = glassOf(b.glassKey).name;
@@ -1425,13 +1923,13 @@ function fillPanel(b){
   const ph = p.photos || [];
   $('p-photos').hidden = !ph.length;
   $('p-count').textContent = `${ph.length}곳`;
-  $('p-thumbs').innerHTML = ph.slice(0, 8).map((x, i) => `<button type="button" data-v="${i}" aria-label="${esc(x.cap) || '시공 사진'} 크게 보기"><img src="${x.src}" alt="" loading="lazy"></button>`).join('');
+  $('p-thumbs').innerHTML = ph.slice(0, 8).map((x, i) => `<button type="button" data-v="${i}" aria-label="${esc(x.cap) || '시공 사진'} 크게 보기"><img src="${thumbOf(x.src)}" alt="" loading="lazy" decoding="async"></button>`).join('');
   lastToggleLabel = '';
 }
 $('p-toggle').addEventListener('click', () => {
   const b = booths[S.focus]; if (!b) return;
-  if (b.prod.id === 'auto') { b.manual = !b.manual; return; }
-  b.target = b.target ? 0 : 1; Sound.door(1.5);
+  if (b.prod.id === 'auto') { b.manual = !b.manual; wake(); return; }
+  b.target = b.target ? 0 : 1; Sound.door(1.5); wake();
 });
 $('p-close').addEventListener('click', toOverview);
 $('p-thumbs').addEventListener('click', e => { const t = e.target.closest('button[data-v]'); if (t && S.focus >= 0) openViewer(S.focus, +t.dataset.v); });
@@ -1442,14 +1940,14 @@ const V = { b:0, i:0, busy:false, seen:false };
 const vPre = {};
 function vImg(k){ if (!vPre[k]) { const im = new Image(); im.src = k; vPre[k] = im; } return vPre[k]; }
 function esc(t){ return String(t || '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c])); }
+function thumbOf(src){ return String(src).replace('img/', 'img/thumb/'); }
 function vList(){ return booths[V.b].prod.photos; }
 function vRender(){
   const p = booths[V.b].prod, list = vList(), { src:k, cap = '' } = list[V.i];
   $('v-img').src = k; $('v-img').alt = `${p.name} 실제 시공 사진: ${cap}`;
-  $('v-bg').style.backgroundImage = `url("${k}")`;
   $('v-en').textContent = p.en; $('v-name').textContent = p.name; $('v-desc').textContent = cap || '실제 시공 현장';
   $('v-count').textContent = `${String(V.i + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
-  $('v-rail').innerHTML = list.map((x, i) => `<button type="button" data-v="${i}" aria-label="${i + 1}번째 사진" aria-current="${i === V.i}"><img src="${x.src}" alt="" loading="lazy"></button>`).join('');
+  $('v-rail').innerHTML = list.map((x, i) => `<button type="button" data-v="${i}" aria-label="${i + 1}번째 사진" aria-current="${i === V.i}"><img src="${thumbOf(x.src)}" alt="" loading="lazy" decoding="async"></button>`).join('');
   const cur = $('v-rail').querySelector('[aria-current="true"]'); cur && cur.scrollIntoView({ block:'nearest', inline:'center' });
   [list[V.i + 1], list[V.i - 1]].forEach(n => n && vImg(n.src));
 }
@@ -1457,10 +1955,11 @@ function openViewer(bi, i){
   if (!(booths[bi].prod.photos || []).length) return;
   V.b = bi; V.i = i; V.seen = true; vRender();
   $('viewer').hidden = false; controls.enabled = false; Sound.click(.8);
+  sleepLoop();   // 뷰어가 화면을 덮는 동안 캔버스 렌더 중지
   if (!reduceMotion) $('v-shot').animate([{ transform:'scale(.88)', opacity:0 }, { transform:'scale(1)', opacity:1 }], { duration:600, easing:'cubic-bezier(.2,.7,.2,1)' });
   $('v-close').focus();
 }
-function closeViewer(){ $('viewer').hidden = true; if (S.phase === 'tour' && !fly) controls.enabled = true; }
+function closeViewer(){ $('viewer').hidden = true; if (S.phase === 'tour' && !fly) controls.enabled = true; wake(); }
 async function vGo(i, dir){
   const n = vList().length; i = (i + n) % n;
   if (V.busy || i === V.i) return; V.busy = true;
@@ -1522,41 +2021,6 @@ function applyShared(){
   if (['auto3', 'auto1'].includes(q.get('t'))) b.autoType = q.get('t');
   return i;
 }
-// 우리 아파트 시공사례: 블로그 시공글 목록(../cases.js)에서 단지명으로 찾기
-const CASE_BOOTH = d => /자동/.test(d) ? 'auto' : /원슬라이딩/.test(d) ? 'one' : /스윙/.test(d) ? 'swing' : /양개/.test(d) ? 'double' : /3연동/.test(d) ? 'triple' : null;
-function renderCases(){
-  const q = $('cs-q').value.trim(), list = $('cs-list'); list.innerHTML = '';
-  if (!window.GD_findCases) return;
-  const res = q.length >= 2 ? window.GD_findCases(q) : [];
-  $('cs-note').textContent = q.length < 2 ? '양주·의정부·남양주 등 금문이 실제 시공한 단지 137곳의 블로그 시공글입니다.'
-    : res.length ? `${res.length}개 단지를 찾았습니다. 글을 누르면 실제 시공 사진(블로그)이 열립니다.`
-    : '아직 이 단지 시공글은 없습니다. 같은 동네 단지 이름으로 찾거나 톡톡으로 물어봐 주세요.';
-  for (const c of res) {
-    const el = document.createElement('div'); el.className = 'cs-item';
-    const h = document.createElement('h4'); h.textContent = c.a; const sm = document.createElement('small'); sm.textContent = `${c.r} · 시공글 ${c.p.length}편`; h.appendChild(sm); el.appendChild(h);
-    const ps = document.createElement('div'); ps.className = 'cs-posts';
-    for (const [no, door, d] of c.p.slice(0, 5)) {
-      const a = document.createElement('a'); a.href = 'https://blog.naver.com/golddoor_8204/' + no; a.target = '_blank'; a.rel = 'noopener';
-      const b = document.createElement('b'); b.textContent = door; a.appendChild(b); a.appendChild(document.createTextNode(`${d} 시공 사진 보기`)); ps.appendChild(a);
-    }
-    el.appendChild(ps);
-    const ids = [...new Set(c.p.map(p => CASE_BOOTH(p[1])).filter(Boolean))];
-    if (ids.length && S.phase === 'tour') {
-      const box = document.createElement('div'); box.className = 'cs-3d';
-      for (const id of ids) {
-        const i = booths.findIndex(b => b.prod.id === id); if (i < 0) continue;
-        const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = `${booths[i].prod.name} 3D로 보기`;
-        bt.addEventListener('click', () => { $('cases-sheet').hidden = true; focusBooth(i); });
-        box.appendChild(bt);
-      }
-      el.appendChild(box);
-    }
-    list.appendChild(el);
-  }
-}
-$('to-cases').addEventListener('click', () => { $('cases-sheet').hidden = false; renderCases(); setTimeout(() => $('cs-q').focus(), 50); });
-$('cs-close').addEventListener('click', () => { $('cases-sheet').hidden = true; });
-$('cs-q').addEventListener('input', renderCases);
 // 3문항 중문 추천 (기준: 금문 블로그 '양주 아파트 중문 고르는 법' 선택표)
 const REC_ANS = {};
 const REC = {
@@ -1583,9 +2047,9 @@ function renderRec(){
   const n = document.createElement('p'); n.className = 'rec-note'; n.textContent = '같은 아파트여도 세대마다 현관 폭·신발장 위치가 달라요. 정확한 방식과 금액은 사진 상담과 무료 실측 후 확정됩니다.'; box.appendChild(n);
   const acts = document.createElement('div'); acts.className = 'rec-acts';
   const i = booths.findIndex(b => b.prod.id === r.booth);
-  if (i >= 0 && S.phase === 'tour') {
+  if (i >= 0) {
     const go = document.createElement('button'); go.type = 'button'; go.className = 'primary'; go.textContent = '이 중문 3D로 보고 예상가 확인';
-    go.addEventListener('click', () => { if (r.t) booths[i].autoType = r.t; $('rec-sheet').hidden = true; focusBooth(i); });
+    go.addEventListener('click', () => { $('rec-sheet').hidden = true; if (window.__srGoBooth) window.__srGoBooth(r.door, r.t || null); });
     acts.appendChild(go);
   }
   const est = document.createElement('a'); est.href = '../?' + new URLSearchParams({ door:r.door, source:'showroom' }); est.textContent = '견적기에서 보기'; acts.appendChild(est);
@@ -1613,33 +2077,11 @@ $('ts-go').addEventListener('click', () => {
   if (!window.open(TALK_URL, '_blank')) location.href = TALK_URL;
 });
 
-/* ================= 시작 ================= */
-function setProgress(p, label){ $('progress-bar').style.width = `${Math.round(p*100)}%`; if (label) $('progress-label').textContent = label; }
-
-async function boot(){
-  try {
-    await Promise.race([
-      Promise.all(['300 100px "Cormorant Garamond"', '500 40px "Cormorant Garamond"', '600 90px "Noto Serif KR"', '400 60px "Noto Serif KR"'].map(f => document.fonts.load(f, '현관GOLD'))),
-      new Promise(r => setTimeout(r, 3500)),
-    ]);
-  } catch {}
-  setProgress(.1); await tick();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;
-  setProgress(.2, '대리석과 목재를 다듬고 있습니다'); await tick();
-  buildMaterials();
-  setProgress(.55, '전시장을 짓고 있습니다'); await tick();
-  buildHall();
-  setProgress(.62, '실제 시공 사진을 걸고 있습니다'); await tick();
-  const keys = PRODUCTS.flatMap(p => p.photos.slice(0, 2).map(x => x.src)), loader = new THREE.TextureLoader();
-  await Promise.all(keys.map(k => new Promise(res => loader.load(k, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; PHOTO_TEX[k] = t; res(); }, undefined, () => res()))));
-  setProgress(.7, '중문을 설치하고 있습니다'); await tick();
-  PRODUCTS.forEach((p, i) => buildBooth(p, i));
-  buildDock();
-  setupComposer();
-  setProgress(.85, '조명을 맞추고 있습니다'); await tick();
-
-  // 재질 전환 시 끊김이 없도록 미리 컴파일
+/* ================= 3D 진입 · 구조/사례 연동 ================= */
+function hideIntro(){ const el = $('intro'); if (!el.classList.contains('gone')) el.classList.add('gone'); }
+function compileWarm(){
+  if (compiled || !booths.length) return; compiled = true;
+  // 재질 전환 시 끊김이 없도록 미리 컴파일 — 입장 버튼 표시 뒤 유휴/클릭 직후로 이동
   const warm = new THREE.Group();
   [...Object.values(M.frames), ...Object.values(M.glass), M.wire].forEach((m, i) => { const w = new THREE.Mesh(new THREE.BoxGeometry(.01, .01, .01), m); w.position.set(i*.02, -3, 0); warm.add(w); });
   scene.add(warm);
@@ -1647,29 +2089,112 @@ async function boot(){
   renderer.compile(scene, camera);
   booths.forEach(b => { b.light = 0; b.spot.intensity = 0; });
   scene.remove(warm);
+}
+function startTour(skipIntro, focusIdx){
+  hideIntro();
+  if (S.phase === 'tour') { if (focusIdx != null) focusBooth(focusIdx); wake(); return; }
+  if (!Sound.ctx) Sound.init();
+  if (skipIntro) {
+    rows.forEach(r => { r.fired = true; }); booths.forEach(b => { b.lit = true; }); logoFired = true; S.L = 1; S.logo = 1; entrance.target = 0;
+    S.phase = 'tour';
+    camera.position.copy(OVERVIEW.pos); controls.target.copy(OVERVIEW.target); camera.lookAt(OVERVIEW.target);
+    limitsOverview(); controls.enabled = true; controls.update();
+    document.body.classList.add('ui-on'); $('skip').hidden = true;
+    introExtras();
+    if (focusIdx != null) focusBooth(focusIdx);
+    wake();
+  } else {
+    S.phase = 'intro'; introStart = performance.now(); S.tau = 0; $('skip').hidden = false;
+    wake();
+  }
+}
+function applyPending(){
+  if (!pending || !booths.length) return;
+  const p = pending; pending = null;
+  const i = booths.findIndex(b => b.prod.id === p.prod); if (i < 0) return;
+  if (booths[i].prod.id === 'auto' && p.autoType) booths[i].autoType = p.autoType;
+  startTour(true, i);
+}
+// 구조 카드·시공사례의 '3D로 보기'에서 호출 (Three.js 로딩 전이어도 예약)
+window.__srGoBooth = function(idOrProd, autoType){
+  const prod = DOOR_TO_PROD[idOrProd] || idOrProd;
+  if (S.phase === 'tour') {
+    const i = booths.findIndex(b => b.prod.id === prod); if (i < 0) return false;
+    if (booths[i].prod.id === 'auto' && autoType) booths[i].autoType = autoType;
+    hideIntro(); focusBooth(i); return 'tour';
+  }
+  if (S.phase === 'ready') {
+    pending = { prod, autoType:autoType || null };
+    applyPending(); return 'ready';
+  }
+  pending = { prod, autoType:autoType || null };
+  return 'loading';
+};
+if (!window.__srToast) window.__srToast = srToast;
+window.__srPhase = () => S.phase;
+window.__srStats = () => ({ phase:S.phase, dpr:Q.dpr, focus:S.focus, composer:!!composer, rafId, dirty, pending:!!pending });
 
-  setProgress(1, ''); await tick();
+$('to-struct').addEventListener('click', () => {
+  if (window.SRUI && window.SRUI.showList) window.SRUI.showList();
+  $('intro').classList.remove('gone');
+  $('enter').textContent = S.phase === 'tour' ? '← 3D 전시장으로 돌아가기' : '3D 전시장 바로 들어가기';
+  sleepLoop();
+});
+
+/* ================= 시작 ================= */
+function setProgress(p, label){ $('progress-bar').style.width = `${Math.round(p*100)}%`; if (label) $('progress-label').textContent = label; }
+
+async function boot(){
+  try {
+    await Promise.race([
+      document.fonts.load('300 125px "Cormorant Garamond"', 'GOLDDOOR'),
+      new Promise(r => setTimeout(r, 400)),
+    ]);
+  } catch {}
+  setProgress(.08); await tick();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;
+  pmrem.dispose();
+  setProgress(.18, '재질을 다듬고 있습니다'); await tick();
+  buildMaterials();
+  setProgress(.5, '전시장을 짓고 있습니다'); await tick();
+  if (!isMobile) { try { const mod = await import('three/addons/objects/Reflector.js'); Reflector = mod.Reflector; } catch (e) { Reflector = null; } }
+  buildHall();
+  setProgress(.6, '실제 시공 사진을 걸고 있습니다'); await tick();
+  const keys = PRODUCTS.flatMap(p => p.photos.slice(0, 2).map(x => x.src)), loader = new THREE.TextureLoader();
+  await Promise.all(keys.map(k => new Promise(res => loader.load(k, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(4, ANISO); PHOTO_TEX[k] = t; res(); }, undefined, () => res()))));
+  setProgress(.72, '중문을 설치하고 있습니다'); await tick();
+  PRODUCTS.forEach((p, i) => buildBooth(p, i));
+  buildDock();
+  await setupComposer();   // 데스크톱(bloom)에서만 후처리 모듈 로드
+  setProgress(.9, '조명을 맞추고 있습니다'); await tick();
+
   S.phase = 'ready';
   camera.lookAt(T0); controls.target.copy(T0);
-  renderer.setAnimationLoop(frame);
-  $('progress').hidden = true; $('enter').hidden = false;
+  window.__srReadyAt = performance.now();
+  setProgress(1, '');
+  $('progress').hidden = true;
+  $('enter').hidden = false;
+  $('enter').textContent = '3D 전시장 바로 들어가기';
   $('intro').classList.remove('loading');
-  $('enter').focus();
+  // 입장 버튼 표시 뒤 유휴에 셰이더 웜업 + 첫 장면 1회 렌더 (버튼 표시를 막지 않도록 지연)
+  setTimeout(() => { if (S.phase === 'ready') { compileWarm(); if (!rafId) { updateViewOffset(0); renderNow(); dirty = false; } } }, 250);
+  if (pending) applyPending();
+  else if (wantEnter) { wantEnter = false; startTour(false); }
 }
 
 $('enter').addEventListener('click', () => {
-  Sound.init();
-  $('intro').classList.add('gone');
-  S.phase = 'intro'; S.tau = 0;
-  $('skip').hidden = false;
+  if (S.phase === 'tour') { hideIntro(); wake(); return; }
+  if (S.phase === 'loading') { wantEnter = true; $('enter').textContent = '3D 전시장 준비 중…'; return; }
+  if (S.phase === 'ready') { compileWarm(); startTour(false); }
 });
 $('skip').addEventListener('click', () => {
   if (S.phase !== 'intro') return;
-  rows.forEach(r => { r.fired = true; }); booths.forEach(b => { b.lit = true; }); logoFired = true;
-  S.tau = 7.31; runIntro(S.tau, true);
+  $('skip').hidden = true;
+  startTour(true);
 });
 
-boot().catch(err => { console.error(err); showFatal('전시장을 준비하지 못했습니다. 새로고침해 주세요.'); });
+boot().catch(err => { console.error(err); window.__sr3dFailed = true; showFatal('전시장을 준비하지 못했습니다. 현관 구조 카드와 시공사례는 계속 볼 수 있어요. 새로고침해 주세요.'); });
 </script>
 <script src="../analytics.js"></script>
 
