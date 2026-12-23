@@ -189,7 +189,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .p-tools{display:flex;gap:14px;align-items:center}
 .p-fold{color:var(--brass-hi)!important;border:1px solid var(--line)!important;padding:5px 10px!important}
 #panel.mini{gap:10px}
-#panel.mini .desc,#panel.mini .spec,#panel.mini .opt,#panel.mini .note,#panel.mini #p-share,#panel.mini #p-quote,#panel.mini .price small{display:none!important}
+#panel.mini .desc,#panel.mini .spec,#panel.mini .opt:not(#p-photos),#panel.mini .note,#panel.mini #p-share,#panel.mini #p-quote,#panel.mini .price small{display:none!important}
+#panel.mini #p-photos{display:grid!important;gap:6px}
+#panel.mini #p-thumbs button:nth-child(n+5){display:none}
+#panel.mini #p-photo-btn{display:none}
 #panel.mini .price{padding:8px 12px;display:flex;justify-content:space-between;align-items:baseline}
 .p-tools .close{white-space:nowrap}
 #panel.mini .eyebrow{display:none}
@@ -254,6 +257,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .thumbs button:hover{border-color:var(--brass)}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .photo-link{justify-self:start;background:none;border:0;padding:0;font-size:12px;letter-spacing:.12em;color:var(--brass-hi);border-bottom:1px solid var(--brass)}
+.p-empty{margin:0;padding:14px 12px;border:1px dashed var(--line);display:grid;gap:4px;font-size:13px;line-height:1.5}
+.p-empty b{font-weight:500;color:var(--brass-hi)}
+.p-empty span{font-size:12px;color:var(--muted)}
+#panel.mini .p-empty{padding:10px 12px}
 #viewer{position:fixed;inset:0;z-index:45;background:var(--ink);overflow:hidden;touch-action:pan-y}
 .v-bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 20%,#1c1712 0%,#0d0b09 55%,#070606 100%)}
 .v-room{position:absolute;inset:0;display:flex;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 70px) 0 calc(env(safe-area-inset-bottom,0px) + 118px)}
@@ -432,6 +439,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   </div>
   <div class="opt" id="p-photos">
     <div class="opt-h"><span>실제 시공 사진</span><em id="p-count"></em></div>
+    <p class="p-empty" id="p-empty" hidden><b>실제 시공 사진 준비 중입니다.</b><span>현장 실측·상담 시 사례 안내</span></p>
     <div class="thumbs" id="p-thumbs"></div>
     <button class="photo-link" id="p-photo-btn" type="button">실사 사진 크게 보기 →</button>
   </div>
@@ -487,7 +495,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   </div>
 </div>
 
-<script type="application/json" id="gd-data">{"photos": {"triple": [{"src": "img/t04.webp", "cap": "블랙 · 하부 바 · 투명유리"}, {"src": "img/t11.webp", "cap": "실버 · 플루티드 유리"}, {"src": "img/t09.webp", "cap": "블랙 · 격자 바"}, {"src": "img/t02.webp", "cap": "화이트 · 아치 패턴"}, {"src": "img/t03.webp", "cap": "블랙 격자 · 패턴유리"}, {"src": "img/t10.webp", "cap": "화이트 · 트리플 아치"}, {"src": "img/t06.webp", "cap": "골드 · 그레이 유리"}, {"src": "img/t05.webp", "cap": "블랙 · 투명유리"}, {"src": "img/t12.webp", "cap": "화이트 · 격자 바"}, {"src": "img/t08.webp", "cap": "네이비 · 상하 분할"}, {"src": "img/t07.webp", "cap": "그레이 · 격자 바"}, {"src": "img/t01.webp", "cap": "화이트 · 투명유리"}], "one": [{"src": "img/o05.webp", "cap": "화이트 · 아치 유리"}, {"src": "img/o12.webp", "cap": "블랙 · 격자 투명"}, {"src": "img/o06.webp", "cap": "화이트 · 반원 유리"}, {"src": "img/o02.webp", "cap": "블랙 · 격자 바"}, {"src": "img/o08.webp", "cap": "네이비 · 아치"}, {"src": "img/o11.webp", "cap": "블랙 · 샤틴 격자"}, {"src": "img/o07.webp", "cap": "화이트 · 아치"}, {"src": "img/o03.webp", "cap": "블랙 · 격자 바"}, {"src": "img/o04.webp", "cap": "화이트 · 루버 포인트"}, {"src": "img/o10.webp", "cap": "화이트 · 샤틴"}, {"src": "img/o01.webp", "cap": "블랙 · 투명유리"}], "swing": [{"src": "img/s05.webp", "cap": "블랙 · 하부 바"}, {"src": "img/s11.webp", "cap": "화이트 · 반아치"}, {"src": "img/s04.webp", "cap": "화이트 · 골드 몰딩 패널"}, {"src": "img/s12.webp", "cap": "블랙 · 아치"}, {"src": "img/s02.webp", "cap": "우드 · 플루티드"}, {"src": "img/s01.webp", "cap": "화이트 · 골드 몰딩"}, {"src": "img/s10.webp", "cap": "블랙 · 하부 바"}, {"src": "img/s07.webp", "cap": "화이트 · 아치"}, {"src": "img/s03.webp", "cap": "화이트 · 골드 몰딩"}, {"src": "img/s08.webp", "cap": "그린그레이 · 패턴유리"}, {"src": "img/s09.webp", "cap": "골드 · 샤틴"}, {"src": "img/s06.webp", "cap": "화이트 · 하부 패널"}], "folding": [], "auto": [], "double": [{"src": "img/a03.webp", "cap": "블랙 · 아치 · 골드 손잡이"}, {"src": "img/a11.webp", "cap": "화이트 클래식 패널 · 골드 몰딩"}, {"src": "img/a10.webp", "cap": "그레이 · 골드 몰딩"}, {"src": "img/a09.webp", "cap": "우드 · 플루티드"}, {"src": "img/a04.webp", "cap": "화이트 · 오벌 유리"}, {"src": "img/a05.webp", "cap": "우드 · 샤틴"}, {"src": "img/a02.webp", "cap": "블랙 · 격자"}, {"src": "img/a07.webp", "cap": "화이트 · 투명유리"}, {"src": "img/a12.webp", "cap": "화이트 · 하부 패널"}, {"src": "img/a06.webp", "cap": "블랙 · 격자"}, {"src": "img/a08.webp", "cap": "화이트 · 투명유리"}, {"src": "img/a01.webp", "cap": "화이트 · 격자"}]}, "glasses": [{"key": "clear", "name": "투명"}, {"key": "bronze", "name": "브론즈"}, {"key": "satin", "name": "투명사틴"}, {"key": "fluted", "name": "플루티드"}], "frames": [{"key": "white", "name": "백색", "hex": "#ebe8e2", "metal": 0.1, "rough": 0.42}, {"key": "black", "name": "검정", "hex": "#1d1d1f", "metal": 0.55, "rough": 0.36}, {"key": "gray", "name": "그레이", "hex": "#7b7d81", "metal": 0.9, "rough": 0.3}, {"key": "gold", "name": "샴페인골드", "hex": "#c9a66a", "metal": 1, "rough": 0.25}]}</script>
+<script type="application/json" id="gd-data">{"photos": {"triple": [{"src": "img/t04.webp", "cap": "블랙 · 하부 바 · 투명유리"}, {"src": "img/t11.webp", "cap": "실버 · 플루티드 유리"}, {"src": "img/t09.webp", "cap": "블랙 · 격자 바"}, {"src": "img/t02.webp", "cap": "화이트 · 아치 패턴"}, {"src": "img/t03.webp", "cap": "블랙 격자 · 패턴유리"}, {"src": "img/t10.webp", "cap": "화이트 · 트리플 아치"}, {"src": "img/t06.webp", "cap": "골드 · 그레이 유리"}, {"src": "img/t05.webp", "cap": "블랙 · 투명유리"}, {"src": "img/t12.webp", "cap": "화이트 · 격자 바"}, {"src": "img/t08.webp", "cap": "네이비 · 상하 분할"}, {"src": "img/t07.webp", "cap": "그레이 · 격자 바"}, {"src": "img/t01.webp", "cap": "화이트 · 투명유리"}], "one": [{"src": "img/o05.webp", "cap": "화이트 · 아치 유리"}, {"src": "img/o12.webp", "cap": "블랙 · 격자 투명"}, {"src": "img/o06.webp", "cap": "화이트 · 반원 유리"}, {"src": "img/o02.webp", "cap": "블랙 · 격자 바"}, {"src": "img/o08.webp", "cap": "네이비 · 아치"}, {"src": "img/o11.webp", "cap": "블랙 · 샤틴 격자"}, {"src": "img/o07.webp", "cap": "화이트 · 아치"}, {"src": "img/o03.webp", "cap": "블랙 · 격자 바"}, {"src": "img/o04.webp", "cap": "화이트 · 루버 포인트"}, {"src": "img/o10.webp", "cap": "화이트 · 샤틴"}, {"src": "img/o01.webp", "cap": "블랙 · 투명유리"}], "swing": [{"src": "img/s05.webp", "cap": "블랙 · 하부 바"}, {"src": "img/s11.webp", "cap": "화이트 · 반아치"}, {"src": "img/s04.webp", "cap": "화이트 · 골드 몰딩 패널"}, {"src": "img/s12.webp", "cap": "블랙 · 아치"}, {"src": "img/s02.webp", "cap": "우드 · 플루티드"}, {"src": "img/s01.webp", "cap": "화이트 · 골드 몰딩"}, {"src": "img/s10.webp", "cap": "블랙 · 하부 바"}, {"src": "img/s07.webp", "cap": "화이트 · 아치"}, {"src": "img/s03.webp", "cap": "화이트 · 골드 몰딩"}, {"src": "img/s08.webp", "cap": "그린그레이 · 패턴유리"}, {"src": "img/s09.webp", "cap": "골드 · 샤틴"}, {"src": "img/s06.webp", "cap": "화이트 · 하부 패널"}], "folding": [], "auto": [{"src": "img/u01.webp", "cap": "화이트 · 모루유리 · 3연동 자동문"}, {"src": "img/u02.webp", "cap": "샴페인골드 · 브론즈 · 원슬라이딩 자동문"}, {"src": "img/u03.webp", "cap": "화이트 · 다이아 모루 3구분할 · 원슬라이딩 자동문"}, {"src": "img/u04.webp", "cap": "블랙 · 브론즈 사틴 · 상하 아치 · 원슬라이딩 자동문"}, {"src": "img/u05.webp", "cap": "블랙 · 패턴유리 · 3연동 자동문"}, {"src": "img/u06.webp", "cap": "블랙 · 브론즈·아쿠아 4구분할 · 원슬라이딩 자동문"}, {"src": "img/u07.webp", "cap": "화이트 · 다크그레이 · 3연동 자동문"}, {"src": "img/u08.webp", "cap": "블랙 · 틴트모루 그레이 6구분할 · 원슬라이딩 자동문"}, {"src": "img/u09.webp", "cap": "화이트 · 투명 3구분할 · 원슬라이딩 자동문"}, {"src": "img/u10.webp", "cap": "샴페인골드 · 브론즈 사틴 · 3연동 자동문"}, {"src": "img/u11.webp", "cap": "블랙 · 브론즈 5구분할 · 원슬라이딩 자동문"}], "double": [{"src": "img/a03.webp", "cap": "블랙 · 아치 · 골드 손잡이"}, {"src": "img/a11.webp", "cap": "화이트 클래식 패널 · 골드 몰딩"}, {"src": "img/a10.webp", "cap": "그레이 · 골드 몰딩"}, {"src": "img/a09.webp", "cap": "우드 · 플루티드"}, {"src": "img/a04.webp", "cap": "화이트 · 오벌 유리"}, {"src": "img/a05.webp", "cap": "우드 · 샤틴"}, {"src": "img/a02.webp", "cap": "블랙 · 격자"}, {"src": "img/a07.webp", "cap": "화이트 · 투명유리"}, {"src": "img/a12.webp", "cap": "화이트 · 하부 패널"}, {"src": "img/a06.webp", "cap": "블랙 · 격자"}, {"src": "img/a08.webp", "cap": "화이트 · 투명유리"}, {"src": "img/a01.webp", "cap": "화이트 · 격자"}]}, "glasses": [{"key": "clear", "name": "투명"}, {"key": "bronze", "name": "브론즈"}, {"key": "satin", "name": "투명사틴"}, {"key": "fluted", "name": "플루티드"}], "frames": [{"key": "white", "name": "백색", "hex": "#ebe8e2", "metal": 0.1, "rough": 0.42}, {"key": "black", "name": "검정", "hex": "#1d1d1f", "metal": 0.55, "rough": 0.36}, {"key": "gray", "name": "그레이", "hex": "#7b7d81", "metal": 0.9, "rough": 0.3}, {"key": "gold", "name": "샴페인골드", "hex": "#c9a66a", "metal": 1, "rough": 0.25}]}</script>
 <script src="../price.js"></script>
 <script src="../cases.js"></script>
 <script>
@@ -1921,8 +1929,10 @@ function fillPanel(b){
   $('p-glass-name').textContent = glassOf(b.glassKey).name;
   fillTypes(b); fillWidths(b);
   const ph = p.photos || [];
-  $('p-photos').hidden = !ph.length;
-  $('p-count').textContent = `${ph.length}곳`;
+  $('p-photos').hidden = false;
+  $('p-empty').hidden = !!ph.length;
+  $('p-photo-btn').hidden = !ph.length;
+  $('p-count').textContent = ph.length ? `${ph.length}곳` : '';
   $('p-thumbs').innerHTML = ph.slice(0, 8).map((x, i) => `<button type="button" data-v="${i}" aria-label="${esc(x.cap) || '시공 사진'} 크게 보기"><img src="${thumbOf(x.src)}" alt="" loading="lazy" decoding="async"></button>`).join('');
   lastToggleLabel = '';
 }
