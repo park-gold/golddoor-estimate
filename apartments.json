@@ -24,6 +24,7 @@
     "doorId": "auto3"
    }
   ],
+  "others": 15,
   "avg": {
    "w": 1330,
    "h": 2334
@@ -43,6 +44,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1190,
    "h": 2294
@@ -69,10 +71,11 @@
    },
    {
     "name": "원슬라이딩",
-    "pct": 17,
+    "pct": 16,
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1160,
    "h": 2351
@@ -98,6 +101,7 @@
     "doorId": "auto1"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1220,
    "h": 2277
@@ -123,6 +127,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1170,
    "h": 2290
@@ -142,6 +147,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1140,
    "h": 2302
@@ -159,6 +165,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1530,
    "h": 2277
@@ -176,6 +183,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1380,
    "h": 2223
@@ -201,6 +209,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1330,
    "h": 2298
@@ -227,6 +236,7 @@
     "doorId": null
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1240,
    "h": 2295
@@ -252,6 +262,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1180,
    "h": 2298
@@ -266,7 +277,7 @@
   "top": [
    {
     "name": "슬림3연동",
-    "pct": 33,
+    "pct": 34,
     "doorId": "slim3"
    },
    {
@@ -280,6 +291,7 @@
     "doorId": "asym"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1350,
    "h": 2283
@@ -300,6 +312,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1760,
    "h": 2302
@@ -322,6 +335,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1390,
    "h": 2302
@@ -341,6 +355,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1170,
    "h": 2282
@@ -360,6 +375,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1580,
    "h": 2298
@@ -379,6 +395,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1230,
    "h": 2298
@@ -399,6 +416,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 920,
    "h": 2245
@@ -418,6 +436,7 @@
     "doorId": "auto1"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1210,
    "h": 2300
@@ -438,6 +457,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1100,
    "h": 2450
@@ -457,6 +477,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1550,
    "h": 2260
@@ -477,6 +498,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1160,
    "h": 2285
@@ -496,6 +518,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1240,
    "h": 2298
@@ -515,6 +538,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1420,
    "h": 2300
@@ -534,6 +558,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1420,
    "h": 2310
@@ -554,6 +579,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1210,
    "h": 2292
@@ -575,6 +601,7 @@
     "doorId": null
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1300,
    "h": 2302
@@ -595,6 +622,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1440,
    "h": 2248
@@ -615,6 +643,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1240,
    "h": 2292
@@ -634,6 +663,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1230,
    "h": 2290
@@ -653,6 +683,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1160,
    "h": 2295
@@ -672,6 +703,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1490,
    "h": 2220
@@ -691,6 +723,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1320,
    "h": 2150
@@ -711,6 +744,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1500,
    "h": 2290
@@ -731,6 +765,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1580,
    "h": 2305
@@ -748,6 +783,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1220,
    "h": 2290
@@ -767,6 +803,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1120,
    "h": 2348
@@ -786,6 +823,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1320,
    "h": 2310
@@ -806,6 +844,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1320,
    "h": 2335
@@ -823,6 +862,7 @@
     "doorId": "auto1"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1350,
    "h": 2305
@@ -842,6 +882,7 @@
     "doorId": null
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1440,
    "h": 2300
@@ -861,6 +902,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1300,
    "h": 2260
@@ -880,6 +922,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1310,
    "h": 2300
@@ -899,6 +942,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1450,
    "h": 2300
@@ -918,6 +962,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1440,
    "h": 2300
@@ -938,6 +983,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1280,
    "h": 2340
@@ -957,6 +1003,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1140,
    "h": 2360
@@ -976,6 +1023,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1160,
    "h": 2300
@@ -995,6 +1043,7 @@
     "doorId": "auto3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1180,
    "h": 2300
@@ -1014,6 +1063,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1400,
    "h": 2225
@@ -1034,6 +1084,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1330,
    "h": 2255
@@ -1053,6 +1104,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1330,
    "h": 2040
@@ -1072,6 +1124,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1340,
    "h": 2290
@@ -1091,6 +1144,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1400,
    "h": 2275
@@ -1110,6 +1164,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1220,
    "h": 2295
@@ -1129,6 +1184,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1160,
    "h": 2300
@@ -1148,6 +1204,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1490,
    "h": 2230
@@ -1167,6 +1224,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1410,
    "h": 2280
@@ -1187,6 +1245,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1460,
    "h": 2275
@@ -1207,6 +1266,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 990,
    "h": 2300
@@ -1226,6 +1286,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1200,
    "h": 2296
@@ -1245,6 +1306,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1440,
    "h": 2275
@@ -1264,6 +1326,7 @@
     "doorId": null
    }
   ],
+  "others": 0,
   "avg": {
    "w": 980,
    "h": 2055
@@ -1283,6 +1346,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1180,
    "h": 2305
@@ -1302,6 +1366,7 @@
     "doorId": null
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1130,
    "h": 2300
@@ -1321,6 +1386,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1140,
    "h": 2300
@@ -1342,6 +1408,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1840,
    "h": 2360
@@ -1361,6 +1428,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1160,
    "h": 2305
@@ -1380,6 +1448,7 @@
     "doorId": null
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1230,
    "h": 2300
@@ -1402,6 +1471,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1370,
    "h": 2290
@@ -1421,6 +1491,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1410,
    "h": 2275
@@ -1440,6 +1511,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1400,
    "h": 2295
@@ -1459,6 +1531,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1560,
    "h": 2270
@@ -1478,6 +1551,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1550,
    "h": 2270
@@ -1497,6 +1571,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1080,
    "h": 2290
@@ -1516,6 +1591,7 @@
     "doorId": null
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1140,
    "h": 2300
@@ -1535,6 +1611,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1270,
    "h": 2302
@@ -1554,6 +1631,7 @@
     "doorId": "oneslide"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1360,
    "h": 2295
@@ -1573,6 +1651,7 @@
     "doorId": "slim3"
    }
   ],
+  "others": 0,
   "avg": {
    "w": 1280,
    "h": 2305

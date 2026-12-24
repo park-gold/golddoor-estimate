@@ -1994,9 +1994,8 @@ renderAll();
     var top = a.top || [];
     if (!top.length) return '';
     if (a.mode === 'rank' && top[0].pct != null) {
-      var sum = 0;
       var rows = top.map(function(t, i){
-        var pct = Number(t.pct) || 0; sum += pct;
+        var pct = Number(t.pct) || 0;
         return '<div class="apt-type' + (i === 0 ? ' rank1' : '') + '">' +
           '<div class="apt-type-head">' +
             '<span class="apt-no">' + (i + 1) + '위</span>' +
@@ -2006,7 +2005,7 @@ renderAll();
           '<div class="apt-bar" aria-hidden="true"><i style="width:' + Math.max(4, Math.min(100, pct)) + '%"></i></div>' +
         '</div>';
       }).join('');
-      var rest = 100 - sum;
+      var rest = Number(a.others) || 0;
       return '<div class="apt-block-label">자주 선택된 중문 순위</div><div class="apt-types">' + rows + '</div>' +
         (rest > 0 ? '<div class="apt-others">그 외 ' + rest + '%</div>' : '');
     }
