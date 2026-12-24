@@ -1,0 +1,1581 @@
+[
+ {
+  "id": "jeil-punggyeongchae",
+  "name": "옥정 제일풍경채",
+  "region": "양주 옥정",
+  "aliases": [
+   "제일풍경채"
+  ],
+  "mode": "rank",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "pct": 57,
+    "doorId": "slim3"
+   },
+   {
+    "name": "플로어도어",
+    "pct": 14,
+    "doorId": null
+   },
+   {
+    "name": "3연동 자동문",
+    "pct": 14,
+    "doorId": "auto3"
+   }
+  ],
+  "avg": {
+   "w": 1330,
+   "h": 2334
+  }
+ },
+ {
+  "id": "yangju-xi",
+  "name": "양주자이",
+  "region": "양주",
+  "aliases": [
+   "양주 자이"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1190,
+   "h": 2294
+  }
+ },
+ {
+  "id": "yuljeong-13",
+  "name": "율정마을 13단지",
+  "region": "양주 옥정",
+  "aliases": [
+   "율정마을"
+  ],
+  "mode": "rank",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "pct": 67,
+    "doorId": "slim3"
+   },
+   {
+    "name": "플로어도어",
+    "pct": 17,
+    "doorId": null
+   },
+   {
+    "name": "원슬라이딩",
+    "pct": 17,
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1160,
+   "h": 2351
+  }
+ },
+ {
+  "id": "yulim-norway",
+  "name": "유림 노르웨이숲",
+  "region": "양주",
+  "aliases": [
+   "유림노르웨이숲"
+  ],
+  "mode": "rank",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "pct": 80,
+    "doorId": "oneslide"
+   },
+   {
+    "name": "원슬라이딩 자동문",
+    "pct": 20,
+    "doorId": "auto1"
+   }
+  ],
+  "avg": {
+   "w": 1220,
+   "h": 2277
+  }
+ },
+ {
+  "id": "elleaf",
+  "name": "엘리프",
+  "region": "양주 옥정",
+  "aliases": [
+   "양주옥정 엘리프"
+  ],
+  "mode": "rank",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "pct": 75,
+    "doorId": "slim3"
+   },
+   {
+    "name": "원슬라이딩",
+    "pct": 25,
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1170,
+   "h": 2290
+  }
+ },
+ {
+  "id": "daebang-2cha",
+  "name": "대방2차",
+  "region": "양주 옥정",
+  "aliases": [
+   "옥정 대방2차"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1140,
+   "h": 2302
+  }
+ },
+ {
+  "id": "deokjeong-jugong",
+  "name": "덕정주공",
+  "region": "양주 덕정",
+  "aliases": [],
+  "mode": "main",
+  "top": [
+   {
+    "name": "3연동 ㄱ자",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1530,
+   "h": 2277
+  }
+ },
+ {
+  "id": "songcheon-maeul",
+  "name": "송천마을",
+  "region": "포천 소흘",
+  "aliases": [],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1380,
+   "h": 2223
+  }
+ },
+ {
+  "id": "okjeong-rin-familie",
+  "name": "옥정 린파밀리에",
+  "region": "양주 옥정",
+  "aliases": [
+   "린파밀리에"
+  ],
+  "mode": "rank",
+  "top": [
+   {
+    "name": "플로어도어",
+    "pct": 67,
+    "doorId": null
+   },
+   {
+    "name": "슬림3연동",
+    "pct": 33,
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1330,
+   "h": 2298
+  }
+ },
+ {
+  "id": "okjeong-hanshin",
+  "name": "옥정 한신더휴",
+  "region": "양주 옥정",
+  "aliases": [
+   "양주옥정신도시 한신더휴",
+   "한신더휴"
+  ],
+  "mode": "rank",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "pct": 67,
+    "doorId": "oneslide"
+   },
+   {
+    "name": "플로어도어",
+    "pct": 33,
+    "doorId": null
+   }
+  ],
+  "avg": {
+   "w": 1240,
+   "h": 2295
+  }
+ },
+ {
+  "id": "okjeong-prugio",
+  "name": "옥정푸르지오",
+  "region": "양주 옥정",
+  "aliases": [
+   "옥정 푸르지오"
+  ],
+  "mode": "rank",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "pct": 67,
+    "doorId": "slim3"
+   },
+   {
+    "name": "원슬라이딩",
+    "pct": 33,
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1180,
+   "h": 2298
+  }
+ },
+ {
+  "id": "jadewell",
+  "name": "제이드웰",
+  "region": "양주 옥정",
+  "aliases": [],
+  "mode": "rank",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "pct": 33,
+    "doorId": "slim3"
+   },
+   {
+    "name": "원슬라이딩 자동문",
+    "pct": 33,
+    "doorId": "auto1"
+   },
+   {
+    "name": "양개도어",
+    "pct": 33,
+    "doorId": "asym"
+   }
+  ],
+  "avg": {
+   "w": 1350,
+   "h": 2283
+  }
+ },
+ {
+  "id": "daegwang-3cha",
+  "name": "대광로제비앙 3차",
+  "region": "양주 회천",
+  "aliases": [
+   "회천 대광로제비앙 3차",
+   "회천대광로제비앙 3차"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1760,
+   "h": 2302
+  }
+ },
+ {
+  "id": "daegwang-4cha",
+  "name": "대광로제비앙 4차",
+  "region": "양주 회천",
+  "aliases": [
+   "대광로제비앙",
+   "회천 대광로제비앙 4차",
+   "회천대광로제비앙",
+   "회천대광로제비앙 4차"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1390,
+   "h": 2302
+  }
+ },
+ {
+  "id": "daerim-1cha",
+  "name": "대림1차",
+  "region": "양주",
+  "aliases": [
+   "대림 1차"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1170,
+   "h": 2282
+  }
+ },
+ {
+  "id": "daerim-3cha",
+  "name": "대림3차",
+  "region": "양주 옥정",
+  "aliases": [
+   "옥정 대림3차"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1580,
+   "h": 2298
+  }
+ },
+ {
+  "id": "daerim-4cha",
+  "name": "대림4차",
+  "region": "양주 옥정",
+  "aliases": [
+   "옥정 대림4차"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1230,
+   "h": 2298
+  }
+ },
+ {
+  "id": "daebang-1cha",
+  "name": "대방1차",
+  "region": "양주 옥정",
+  "aliases": [
+   "옥정 대방1차",
+   "옥정대방1차"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 920,
+   "h": 2245
+  }
+ },
+ {
+  "id": "daebang-3cha",
+  "name": "대방3차",
+  "region": "양주 옥정",
+  "aliases": [
+   "옥정 대방3차"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩 자동문",
+    "doorId": "auto1"
+   }
+  ],
+  "avg": {
+   "w": 1210,
+   "h": 2300
+  }
+ },
+ {
+  "id": "deokgye-geumgang",
+  "name": "덕계 금강",
+  "region": "양주 덕계",
+  "aliases": [
+   "덕계 금광",
+   "덕계금강"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1100,
+   "h": 2450
+  }
+ },
+ {
+  "id": "deokgye-hanseung",
+  "name": "덕계 한승",
+  "region": "양주 덕계",
+  "aliases": [
+   "덕계한승"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "3연동 ㄱ자",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1550,
+   "h": 2260
+  }
+ },
+ {
+  "id": "deokgye-prugio",
+  "name": "덕계푸르지오",
+  "region": "양주 덕계",
+  "aliases": [
+   "고덕로89 푸르지오",
+   "양주푸르지오"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1160,
+   "h": 2285
+  }
+ },
+ {
+  "id": "regency-lant",
+  "name": "리젠시빌란트",
+  "region": "양주",
+  "aliases": [
+   "란트"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1240,
+   "h": 2298
+  }
+ },
+ {
+  "id": "seoulforest-ipark",
+  "name": "서울숲 아이파크",
+  "region": "서울 성동",
+  "aliases": [
+   "서울숲아이파크"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "3연동 래핑",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1420,
+   "h": 2300
+  }
+ },
+ {
+  "id": "songnae-jugong",
+  "name": "송내주공",
+  "region": "동두천 지행",
+  "aliases": [
+   "동두천 송내주공"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1420,
+   "h": 2310
+  }
+ },
+ {
+  "id": "okjeong-leaders-garden",
+  "name": "옥정 리더스가든",
+  "region": "양주 옥정",
+  "aliases": [
+   "리더스가든",
+   "옥정리더스가든"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1210,
+   "h": 2292
+  }
+ },
+ {
+  "id": "junghung-s",
+  "name": "옥정 중흥S클래스",
+  "region": "양주 옥정",
+  "aliases": [
+   "중흥S",
+   "중흥s",
+   "중흥에스클래스"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "플로어도어",
+    "doorId": null
+   }
+  ],
+  "avg": {
+   "w": 1300,
+   "h": 2302
+  }
+ },
+ {
+  "id": "ilseong-truel",
+  "name": "일성트루엘",
+  "region": "양주 덕정",
+  "aliases": [
+   "덕성 일성트루엘",
+   "덕성일성트루엘"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1440,
+   "h": 2248
+  }
+ },
+ {
+  "id": "gosan-daegwang",
+  "name": "고산 대광로제비앙",
+  "region": "의정부 고산",
+  "aliases": [
+   "고산대광",
+   "고산대광로제비앙"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1240,
+   "h": 2292
+  }
+ },
+ {
+  "id": "gosan-daebang",
+  "name": "고산 대방",
+  "region": "의정부 고산",
+  "aliases": [
+   "고산대방"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1230,
+   "h": 2290
+  }
+ },
+ {
+  "id": "gosan-hanshin",
+  "name": "고산 한신더휴",
+  "region": "의정부 고산",
+  "aliases": [
+   "고산한신더휴"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1160,
+   "h": 2295
+  }
+ },
+ {
+  "id": "nangwon",
+  "name": "낙원상가아파트",
+  "region": "서울",
+  "aliases": [
+   "서울 낙원상가아파트"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1490,
+   "h": 2220
+  }
+ },
+ {
+  "id": "nokyang-humansia",
+  "name": "녹양 휴먼시아",
+  "region": "의정부 녹양",
+  "aliases": [
+   "녹양휴먼시아"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1320,
+   "h": 2150
+  }
+ },
+ {
+  "id": "nokchon-doosan",
+  "name": "녹촌 두산위브",
+  "region": "남양주 화도",
+  "aliases": [
+   "남양주 녹촌두산위브",
+   "녹촌두산위브"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1500,
+   "h": 2290
+  }
+ },
+ {
+  "id": "daegwang-1cha",
+  "name": "대광로제비앙 1차",
+  "region": "양주 회천",
+  "aliases": [
+   "회천 대광로제비앙 1차",
+   "회천대광로제비앙 1차"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1580,
+   "h": 2305
+  }
+ },
+ {
+  "id": "daeseong-berhill",
+  "name": "대성베르힐",
+  "region": "양주 옥정",
+  "aliases": [],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1220,
+   "h": 2290
+  }
+ },
+ {
+  "id": "theone-parkvillage",
+  "name": "더원파크빌리지",
+  "region": "양주 옥정",
+  "aliases": [
+   "양주옥정 더원파크빌리지"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1120,
+   "h": 2348
+  }
+ },
+ {
+  "id": "deokjeong-seohui",
+  "name": "덕정 서희",
+  "region": "양주 덕정",
+  "aliases": [
+   "덕정서희"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1320,
+   "h": 2310
+  }
+ },
+ {
+  "id": "deokjeong-juwon",
+  "name": "덕정 주원마을",
+  "region": "양주 덕정",
+  "aliases": [
+   "덕정주원마을",
+   "양주 덕정주원마을"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1320,
+   "h": 2335
+  }
+ },
+ {
+  "id": "dreamvalley",
+  "name": "드림밸리",
+  "region": "의정부",
+  "aliases": [],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩 자동문",
+    "doorId": "auto1"
+   }
+  ],
+  "avg": {
+   "w": 1350,
+   "h": 2305
+  }
+ },
+ {
+  "id": "minrak-cheonggu",
+  "name": "민락 청구",
+  "region": "의정부 민락",
+  "aliases": [
+   "민락청구"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "플로어도어",
+    "doorId": null
+   }
+  ],
+  "avg": {
+   "w": 1440,
+   "h": 2300
+  }
+ },
+ {
+  "id": "baekseok-seogwang",
+  "name": "백석 서광",
+  "region": "양주 백석",
+  "aliases": [
+   "백석서광"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1300,
+   "h": 2260
+  }
+ },
+ {
+  "id": "baekseok-sea",
+  "name": "백석 세아청솔 3차",
+  "region": "양주 백석",
+  "aliases": [
+   "백석세아청솔3차"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1310,
+   "h": 2300
+  }
+ },
+ {
+  "id": "baekseok-hanseung",
+  "name": "백석 한승",
+  "region": "양주 백석",
+  "aliases": [
+   "백석한승"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1450,
+   "h": 2300
+  }
+ },
+ {
+  "id": "byeolnae-risu",
+  "name": "별내 리슈빌",
+  "region": "남양주 별내",
+  "aliases": [
+   "별내리슈빌"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1440,
+   "h": 2300
+  }
+ },
+ {
+  "id": "byeolnae-switzen",
+  "name": "별내 스위첸",
+  "region": "남양주 별내",
+  "aliases": [
+   "별내 KCC스위첸",
+   "별내스위첸"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1280,
+   "h": 2340
+  }
+ },
+ {
+  "id": "byeolnae-sinhan",
+  "name": "별내 신한인스빌",
+  "region": "남양주 별내",
+  "aliases": [
+   "별내신한인스빌"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1140,
+   "h": 2360
+  }
+ },
+ {
+  "id": "byeolnae-prugio",
+  "name": "별내 푸르지오",
+  "region": "남양주 별내",
+  "aliases": [
+   "별내푸르지오"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1160,
+   "h": 2300
+  }
+ },
+ {
+  "id": "sagajeong-ipark",
+  "name": "사가정 아이파크",
+  "region": "서울 사가정",
+  "aliases": [
+   "사가정아이파크"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "3연동 자동문",
+    "doorId": "auto3"
+   }
+  ],
+  "avg": {
+   "w": 1180,
+   "h": 2300
+  }
+ },
+ {
+  "id": "sangpyeong-green",
+  "name": "상평그린빌",
+  "region": "서울 광진",
+  "aliases": [
+   "광진구 상평그린빌"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "3연동 ㄱ자",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1400,
+   "h": 2225
+  }
+ },
+ {
+  "id": "saengyeon-nobleland",
+  "name": "생연 대방노블랜드",
+  "region": "동두천 생연",
+  "aliases": [
+   "동두천 대방노블랜드",
+   "생연대방노블랜드"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1330,
+   "h": 2255
+  }
+ },
+ {
+  "id": "seondan-samik",
+  "name": "선단 삼익캐슬",
+  "region": "포천 선단",
+  "aliases": [
+   "포천 선단 삼익캐슬"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1330,
+   "h": 2040
+  }
+ },
+ {
+  "id": "seongu",
+  "name": "성우아파트",
+  "region": "양주",
+  "aliases": [
+   "성우"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1340,
+   "h": 2290
+  }
+ },
+ {
+  "id": "sechang",
+  "name": "세창아파트",
+  "region": "양주",
+  "aliases": [
+   "세창"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1400,
+   "h": 2275
+  }
+ },
+ {
+  "id": "singok-parkprime",
+  "name": "신곡 파크프라임",
+  "region": "의정부 신곡",
+  "aliases": [
+   "신곡파크프라임"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1220,
+   "h": 2295
+  }
+ },
+ {
+  "id": "singok-forestaview",
+  "name": "신곡 포레스타뷰",
+  "region": "의정부 신곡",
+  "aliases": [
+   "신곡포레스타뷰"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1160,
+   "h": 2300
+  }
+ },
+ {
+  "id": "sinnae-highs",
+  "name": "신내 중앙하이츠",
+  "region": "서울 신내",
+  "aliases": [
+   "신내중앙하이츠"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "3연동 ㄱ자",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1490,
+   "h": 2230
+  }
+ },
+ {
+  "id": "sinseong",
+  "name": "신성아파트",
+  "region": "남양주",
+  "aliases": [
+   "남양주시 신성아파트"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "3연동 ㄱ자",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1410,
+   "h": 2280
+  }
+ },
+ {
+  "id": "sinil-utovill",
+  "name": "신일유토빌",
+  "region": "의정부 호원",
+  "aliases": [
+   "신일 유토빌",
+   "신일유토빌+"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "3연동 ㄱ자",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1460,
+   "h": 2275
+  }
+ },
+ {
+  "id": "elleaf-signature",
+  "name": "엘리프 옥정시그니처",
+  "region": "양주 옥정",
+  "aliases": [
+   "엘리프 시그니처",
+   "엘리프시그니처"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 990,
+   "h": 2300
+  }
+ },
+ {
+  "id": "yeongdeungpo-xi",
+  "name": "영등포 자이디그니티",
+  "region": "서울 영등포",
+  "aliases": [
+   "영등포자이디그니티"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1200,
+   "h": 2296
+  }
+ },
+ {
+  "id": "yeongpung-madrevil",
+  "name": "영풍마드레빌",
+  "region": "구리",
+  "aliases": [
+   "구리 영풍마드레빌"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "3연동 ㄱ자",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1440,
+   "h": 2275
+  }
+ },
+ {
+  "id": "okjeong-rapinet",
+  "name": "옥정 라피네트",
+  "region": "양주 옥정",
+  "aliases": [
+   "라피네트"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "플로어도어",
+    "doorId": null
+   }
+  ],
+  "avg": {
+   "w": 980,
+   "h": 2055
+  }
+ },
+ {
+  "id": "cheonnyeon-namu",
+  "name": "옥정 천년나무 8단지",
+  "region": "양주 옥정",
+  "aliases": [
+   "천년나무"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1180,
+   "h": 2305
+  }
+ },
+ {
+  "id": "yojin-whyhaus",
+  "name": "요진와이하우스",
+  "region": "고양 일산",
+  "aliases": [
+   "일산 요진와이하우스"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "플로어도어",
+    "doorId": null
+   }
+  ],
+  "avg": {
+   "w": 1130,
+   "h": 2300
+  }
+ },
+ {
+  "id": "yuseung",
+  "name": "유승한내들",
+  "region": "양주",
+  "aliases": [
+   "유승"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1140,
+   "h": 2300
+  }
+ },
+ {
+  "id": "eunpyeong-umulgor",
+  "name": "은평 우물골 8단지",
+  "region": "서울 은평",
+  "aliases": [
+   "우물골8단지",
+   "은평구우물골8단지",
+   "은평우물골8단지"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1840,
+   "h": 2360
+  }
+ },
+ {
+  "id": "hoeban-3cha",
+  "name": "의정부 호반3차",
+  "region": "의정부 민락",
+  "aliases": [
+   "민락 호반3차"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1160,
+   "h": 2305
+  }
+ },
+ {
+  "id": "jeongok-jeil",
+  "name": "전곡 제일풍경채",
+  "region": "연천 전곡",
+  "aliases": [
+   "전곡제일풍경채"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "플로어도어",
+    "doorId": null
+   }
+  ],
+  "avg": {
+   "w": 1230,
+   "h": 2300
+  }
+ },
+ {
+  "id": "jeongok-hanareum",
+  "name": "전곡 한아름",
+  "region": "연천 전곡",
+  "aliases": [
+   "전곡 석미한아름",
+   "전곡석미한아름",
+   "전곡한아름",
+   "한아름"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1370,
+   "h": 2290
+  }
+ },
+ {
+  "id": "jeonnong-chungsol",
+  "name": "전농 청솔우성",
+  "region": "서울 전농",
+  "aliases": [
+   "전농청솔우성"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "3연동 ㄱ자",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1410,
+   "h": 2275
+  }
+ },
+ {
+  "id": "cheongdam-4",
+  "name": "청담마을 4단지",
+  "region": "양주 옥정",
+  "aliases": [
+   "청담마을"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1400,
+   "h": 2295
+  }
+ },
+ {
+  "id": "hanseung",
+  "name": "한승아파트",
+  "region": "양주",
+  "aliases": [
+   "한승"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "3연동 ㄱ자",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1560,
+   "h": 2270
+  }
+ },
+ {
+  "id": "hwaseong-patio",
+  "name": "화성파크드림파티오",
+  "region": "고양 삼송",
+  "aliases": [
+   "동산마을 화성파크드림파티오"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1550,
+   "h": 2270
+  }
+ },
+ {
+  "id": "hoecheon-15",
+  "name": "회천 15단지",
+  "region": "양주 회천",
+  "aliases": [
+   "회천15단지"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1080,
+   "h": 2290
+  }
+ },
+ {
+  "id": "hoecheon-daebang",
+  "name": "회천 대방",
+  "region": "양주 회천",
+  "aliases": [
+   "회천대방"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "플로어도어",
+    "doorId": null
+   }
+  ],
+  "avg": {
+   "w": 1140,
+   "h": 2300
+  }
+ },
+ {
+  "id": "hoecheon-benest",
+  "name": "회천 베네스트",
+  "region": "양주 회천",
+  "aliases": [
+   "회천베네스트"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1270,
+   "h": 2302
+  }
+ },
+ {
+  "id": "hoecheon-truel-signature",
+  "name": "회천 트루엘시그니처",
+  "region": "양주 회천",
+  "aliases": [
+   "회천트루엘시그니처"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "원슬라이딩",
+    "doorId": "oneslide"
+   }
+  ],
+  "avg": {
+   "w": 1360,
+   "h": 2295
+  }
+ },
+ {
+  "id": "hoecheon-familie",
+  "name": "회천 파밀리에",
+  "region": "양주 회천",
+  "aliases": [
+   "회천파밀리에"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "avg": {
+   "w": 1280,
+   "h": 2305
+  }
+ }
+]

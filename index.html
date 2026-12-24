@@ -192,6 +192,80 @@ img{display:block;max-width:100%}
 .sec-sub{margin-top:8px;font-size:13.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
 .sec-sub b{color:var(--ink);font-weight:700}
 
+/* ── APT FINDER (우리 아파트 인기 중문 검색 · Black & Gold) ── */
+.btn-hero-ghost{display:inline-flex;align-items:center;gap:5px;margin-top:12px;padding:6px 10px;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.01em;color:#E5C992;text-decoration:none;border-bottom:1px solid rgba(201,164,92,.38);transition:color .15s ease,border-color .15s ease}
+.btn-hero-ghost:hover{color:#F8EED8;border-color:#E5C992}
+.apt-find{position:relative;background:#0B0B0D;color:#F6F2EA;padding:34px 18px 38px;scroll-margin-top:52px;border-top:1px solid rgba(201,164,92,.14);border-bottom:1px solid rgba(201,164,92,.22);overflow:hidden}
+.apt-find::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 60% at 50% 0%,rgba(201,164,92,.14) 0%,rgba(201,164,92,0) 65%)}
+.apt-find-inner{position:relative;max-width:760px;margin:0 auto}
+.apt-find .eyebrow{color:#C9A45C}
+.apt-find .sec-title{color:#F6F2EA;font-size:24px;margin-top:5px;word-break:keep-all;text-wrap:balance}
+.apt-find .sec-sub{color:#A9A08F;font-size:13px;margin-top:6px}
+.apt-search-wrap{position:relative;margin-top:18px}
+.apt-search{display:flex;align-items:center;gap:9px;height:52px;padding:0 14px;border-radius:13px;background:rgba(255,255,255,.055);border:1px solid rgba(201,164,92,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 26px rgba(0,0,0,.32);transition:border-color .15s ease,box-shadow .15s ease}
+.apt-search:focus-within{border-color:#E5C992;box-shadow:0 0 0 3px rgba(201,164,92,.18),0 10px 26px rgba(0,0,0,.35)}
+.apt-search svg{width:18px;height:18px;color:#C9A45C;flex:none}
+.apt-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:#F6F2EA;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.apt-search input::placeholder{color:#8E8676;font-weight:500}
+.apt-search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.apt-q-clear{flex:none;width:28px;height:28px;border-radius:50%;color:#A9A08F;font-size:18px;line-height:1;align-items:center;justify-content:center;background:rgba(255,255,255,.07)}
+.apt-q-clear:not([hidden]){display:flex}
+.apt-q-clear:hover{color:#F6F2EA}
+.apt-suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:40;background:#131210;border:1px solid rgba(201,164,92,.42);border-radius:13px;padding:6px;max-height:320px;overflow-y:auto;box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.apt-suggest[hidden]{display:none}
+.apt-sug{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 11px;border-radius:9px;color:#F6F2EA}
+.apt-sug:hover,.apt-sug.active{background:rgba(201,164,92,.14)}
+.apt-sug-name{font-size:14px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.apt-sug-meta{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.apt-sug-region{font-size:10.5px;font-weight:600;color:#C9A45C;letter-spacing:.02em}
+.apt-sug-top{font-size:10.5px;color:#8E8676;white-space:nowrap}
+.apt-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.apt-chip{display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:99px;border:1px solid rgba(201,164,92,.34);background:rgba(201,164,92,.07);color:#E8DFCB;font-size:12.5px;font-weight:600;letter-spacing:-.01em;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.apt-chip:hover{border-color:#C9A45C;color:#F6F2EA}
+.apt-chip.active{background:linear-gradient(180deg,#F5E7C8 0%,#D7B679 55%,#C29E5F 100%);color:#1A140C;border-color:rgba(255,238,198,.7);font-weight:800}
+.apt-result{margin-top:16px}
+.apt-card{background:linear-gradient(155deg,rgba(201,164,92,.14) 0%,rgba(201,164,92,.045) 38%,rgba(255,255,255,.025) 100%);border:1px solid rgba(201,164,92,.38);border-radius:18px;padding:18px 16px 16px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.apt-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.apt-card-name{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.02em;color:#F8F3E8;line-height:1.3;min-width:0}
+.apt-card-region{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:99px;background:rgba(201,164,92,.16);border:1px solid rgba(201,164,92,.4);color:#E5C992;font-size:11px;font-weight:700;letter-spacing:.01em}
+.apt-block-label{margin-top:16px;font-size:11px;font-weight:700;letter-spacing:.12em;color:#C9A45C}
+.apt-types{margin-top:8px;display:grid;gap:10px}
+.apt-type-head{display:flex;align-items:center;gap:8px}
+.apt-no{flex:none;width:34px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#1A140C;background:linear-gradient(180deg,#F5E7C8 0%,#D7B679 55%,#C29E5F 100%)}
+.apt-type-name{flex:1;min-width:0;font-size:14.5px;font-weight:700;color:#F6F2EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apt-type-pct{flex:none;font-size:13.5px;font-weight:800;color:#E5C992;font-variant-numeric:tabular-nums}
+.apt-bar{margin-top:5px;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.apt-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9A7D50 0%,#E5C992 100%);min-width:6px}
+.apt-type.rank1 .apt-type-name{font-size:15.5px}
+.apt-others{margin-top:9px;font-size:11.5px;color:#8E8676}
+.apt-main-type{display:flex;align-items:center;gap:9px;margin-top:8px;flex-wrap:wrap}
+.apt-main-type b{font-size:17px;font-weight:800;color:#F6F2EA;letter-spacing:-.01em}
+.apt-main-type span{font-size:11px;font-weight:700;color:#C9A45C;border:1px solid rgba(201,164,92,.4);border-radius:99px;padding:3px 8px}
+.apt-size{margin-top:16px;padding-top:14px;border-top:1px solid rgba(201,164,92,.18)}
+.apt-size strong{display:block;margin-top:5px;font-size:18px;font-weight:800;color:#F6F2EA;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.apt-size strong small{font-size:12px;font-weight:600;color:#A9A08F;margin-left:4px}
+.apt-size-note{display:block;margin-top:5px;font-size:11px;color:#8E8676;line-height:1.5}
+.apt-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:16px;min-height:52px;padding:10px 14px 10px 18px;border-radius:12px;background:linear-gradient(180deg,#F5E7C8 0%,#E2C48C 42%,#C7A263 100%);color:#1A140C;font-family:var(--sans);font-size:15px;font-weight:800;letter-spacing:-.02em;text-align:left;box-shadow:0 12px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.65);transition:filter .15s ease,transform .15s ease}
+.apt-cta:hover{filter:brightness(1.05)}
+.apt-cta:active{transform:scale(.995)}
+.apt-cta-arrow{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#17130D;color:#E5C992;font-size:15px;line-height:1}
+.apt-none{background:rgba(255,255,255,.04);border:1px dashed rgba(201,164,92,.42);border-radius:16px;padding:20px 16px;text-align:center}
+.apt-none p{font-size:14px;color:#D9D1C0;line-height:1.65;word-break:keep-all}
+.apt-none .apt-cta{margin-top:14px;justify-content:center}
+.apt-foot{margin-top:10px;font-size:11px;color:#7E7768;line-height:1.5;text-align:center}
+#calculator.apt-flash .step:first-child{box-shadow:0 0 0 2px rgba(201,164,92,.85),var(--shadow);transition:box-shadow .3s ease}
+@media (min-width:900px){
+  .apt-find{padding:54px 32px 56px}
+  .apt-find .sec-title{font-size:30px}
+  .apt-find .sec-sub{font-size:14px}
+  .apt-card{padding:24px 24px 22px}
+  .apt-card-name{font-size:24px}
+  .apt-type-name{font-size:15.5px}
+  .apt-type.rank1 .apt-type-name{font-size:16.5px}
+  .apt-cta{width:auto;display:inline-flex;gap:16px;justify-content:flex-start}
+  .apt-none .apt-cta{display:inline-flex}
+}
+
 /* ── Calculator ──────────────────────────── */
 .calc{max-width:1180px;margin:0 auto;padding:40px 18px 10px;scroll-margin-top:60px}
 .calc-head{padding:0 2px 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
@@ -723,7 +797,28 @@ img{display:block;max-width:100%}
           </span>
           <span class="btn-hero-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
         </a>
+        <a class="btn-hero-ghost" href="#aptFind">우리 아파트 인기 중문 찾기 →</a>
       </div>
+    </div>
+  </section>
+
+  <!-- APT FINDER -->
+  <section class="apt-find" id="aptFind" aria-labelledby="aptFindTitle">
+    <div class="apt-find-inner">
+      <p class="eyebrow">APT FINDER</p>
+      <h2 class="sec-title" id="aptFindTitle">우리 아파트 중문, 뭐가 인기일까요?</h2>
+      <p class="sec-sub">금문이 시공한 단지별 인기 중문 타입과 대표 현관 사이즈를 확인하고, 그대로 30초 견적으로 이어서 계산해 보세요.</p>
+      <div class="apt-search-wrap">
+        <form class="apt-search" role="search" onsubmit="return false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <input id="aptQ" type="search" placeholder="예: 대광로제비앙, 유승, 민락, 옥정..." autocomplete="off" enterkeyhint="search" aria-label="아파트 이름 검색" aria-autocomplete="list" aria-controls="aptSuggest">
+          <button type="button" class="apt-q-clear" id="aptQClear" hidden aria-label="검색어 지우기">×</button>
+        </form>
+        <div class="apt-suggest" id="aptSuggest" role="listbox" aria-label="추천 단지" hidden></div>
+      </div>
+      <div class="apt-chips" id="aptChips" aria-label="자주 찾는 단지"></div>
+      <div class="apt-result" id="aptResult" aria-live="polite"></div>
+      <p class="apt-foot">금문 실제 시공 데이터 기반 · 단지별 순위와 비율만 안내합니다.</p>
     </div>
   </section>
 
@@ -1819,6 +1914,297 @@ $('heroCaseCount').textContent = nCases;
 $('caseCount').textContent = nCases;
 
 renderAll();
+})();
+</script>
+<script>
+/* ── APT FINDER: 단지별 인기 타입 검색 (apartments.json · 순위/비율만 노출) ── */
+(function(){
+  'use strict';
+  var APTS = [];
+  var APT_BY_ID = {};
+  var CHIP_IDS = ['jeil-punggyeongchae', 'yangju-xi', 'yuljeong-13', 'yulim-norway', 'elleaf', 'jadewell'];
+  var input, clearBtn, sugEl, chipsEl, resultEl, wrapEl;
+  var activeIndex = -1, currentList = [], selectedId = null;
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function norm(s){ return String(s || '').toLowerCase().replace(/\s+/g, '').replace(/e편한/g, '이편한').replace(/아파트$/g, ''); }
+
+  function topLabel(a){
+    var t = a.top && a.top[0];
+    if (!t) return '';
+    if (a.mode === 'rank' && t.pct != null) return '1위 ' + t.name + ' ' + t.pct + '%';
+    return '주요 타입 ' + t.name;
+  }
+
+  function score(a, nq){
+    var name = norm(a.name), region = norm(a.region);
+    var best = 0;
+    if (name === nq) best = 100;
+    else if (name.indexOf(nq) === 0) best = 90;
+    else if (name.indexOf(nq) >= 0) best = 72;
+    (a.aliases || []).forEach(function(al){
+      var k = norm(al);
+      if (!k) return;
+      if (k === nq) best = Math.max(best, 96);
+      else if (k.indexOf(nq) === 0) best = Math.max(best, 86);
+      else if (k.indexOf(nq) >= 0) best = Math.max(best, 68);
+    });
+    if (region.indexOf(nq) >= 0) best = Math.max(best, 46);
+    if ((region + name).indexOf(nq) >= 0) best = Math.max(best, 52);
+    return best;
+  }
+
+  function findApts(q){
+    var nq = norm(q);
+    if (!nq) return [];
+    var hits = [];
+    APTS.forEach(function(a, i){
+      var s = score(a, nq);
+      if (s > 0) hits.push({ a: a, s: s, i: i });
+    });
+    hits.sort(function(x, y){ return (y.s - x.s) || (x.i - y.i); });
+    return hits.map(function(h){ return h.a; });
+  }
+
+  function hideSuggest(){ sugEl.hidden = true; sugEl.innerHTML = ''; activeIndex = -1; currentList = []; }
+
+  function showSuggest(list, q){
+    currentList = list.slice(0, 8);
+    activeIndex = -1;
+    sugEl.innerHTML = currentList.map(function(a, i){
+      return '<button type="button" class="apt-sug" role="option" data-idx="' + i + '" data-id="' + esc(a.id) + '">' +
+        '<span class="apt-sug-name">' + esc(a.name) + '</span>' +
+        '<span class="apt-sug-meta"><span class="apt-sug-region">' + esc(a.region) + '</span><span class="apt-sug-top">' + esc(topLabel(a)) + '</span></span>' +
+      '</button>';
+    }).join('');
+    sugEl.hidden = false;
+    if (window.gdTrack) window.gdTrack('apt_search', { query: q });
+  }
+
+  function setActive(i){
+    var items = sugEl.querySelectorAll('.apt-sug');
+    if (!items.length) return;
+    if (activeIndex >= 0 && items[activeIndex]) items[activeIndex].classList.remove('active');
+    activeIndex = (i + items.length) % items.length;
+    items[activeIndex].classList.add('active');
+    if (items[activeIndex].scrollIntoView) items[activeIndex].scrollIntoView({ block: 'nearest' });
+  }
+
+  function typeMarkup(a){
+    var top = a.top || [];
+    if (!top.length) return '';
+    if (a.mode === 'rank' && top[0].pct != null) {
+      var sum = 0;
+      var rows = top.map(function(t, i){
+        var pct = Number(t.pct) || 0; sum += pct;
+        return '<div class="apt-type' + (i === 0 ? ' rank1' : '') + '">' +
+          '<div class="apt-type-head">' +
+            '<span class="apt-no">' + (i + 1) + '위</span>' +
+            '<span class="apt-type-name">' + esc(t.name) + '</span>' +
+            '<span class="apt-type-pct">' + pct + '%</span>' +
+          '</div>' +
+          '<div class="apt-bar" aria-hidden="true"><i style="width:' + Math.max(4, Math.min(100, pct)) + '%"></i></div>' +
+        '</div>';
+      }).join('');
+      var rest = 100 - sum;
+      return '<div class="apt-block-label">자주 선택된 중문 순위</div><div class="apt-types">' + rows + '</div>' +
+        (rest > 0 ? '<div class="apt-others">그 외 ' + rest + '%</div>' : '');
+    }
+    return '<div class="apt-block-label">주요 시공 타입</div>' +
+      '<div class="apt-main-type"><b>' + esc(top[0].name) + '</b><span>대표 타입</span></div>';
+  }
+
+  function sizeMarkup(a){
+    if (!a.avg) return '';
+    return '<div class="apt-size">' +
+      '<span class="apt-block-label" style="margin-top:0">대표 현관 사이즈</span>' +
+      '<strong>약 ' + Number(a.avg.w).toLocaleString('ko-KR') + ' × ' + Number(a.avg.h).toLocaleString('ko-KR') + ' mm</strong>' +
+      '<span class="apt-size-note">* 현장별 세대 편차가 있어 실측 기준으로 확정됩니다.</span>' +
+    '</div>';
+  }
+
+  function renderCard(a, opts){
+    opts = opts || {};
+    selectedId = a.id;
+    resultEl.innerHTML =
+      '<div class="apt-card" data-apt="' + esc(a.id) + '">' +
+        '<div class="apt-card-head">' +
+          '<h3 class="apt-card-name">' + esc(a.name) + '</h3>' +
+          '<span class="apt-card-region">' + esc(a.region) + '</span>' +
+        '</div>' +
+        typeMarkup(a) +
+        sizeMarkup(a) +
+        '<button type="button" class="apt-cta" data-apt-go="' + esc(a.id) + '">' +
+          '<span>이 조건으로 30초 견적 계산하기</span>' +
+          '<span class="apt-cta-arrow" aria-hidden="true">→</span>' +
+        '</button>' +
+      '</div>';
+    syncChips();
+    if (window.gdTrack && !opts.quiet) window.gdTrack('apt_view', { apt_id: a.id });
+  }
+
+  function renderNone(){
+    selectedId = null;
+    resultEl.innerHTML =
+      '<div class="apt-none">' +
+        '<p>아직 등록된 단지 데이터가 없습니다. 현관 폭만 아시면 30초 견적으로 바로 확인해 드려요!</p>' +
+        '<button type="button" class="apt-cta" data-apt-none="1">' +
+          '<span>30초 견적 계산하기</span><span class="apt-cta-arrow" aria-hidden="true">→</span>' +
+        '</button>' +
+      '</div>';
+    syncChips();
+  }
+
+  function syncChips(){
+    Array.prototype.forEach.call(chipsEl.querySelectorAll('.apt-chip'), function(ch){
+      ch.classList.toggle('active', ch.getAttribute('data-id') === selectedId);
+    });
+  }
+
+  function renderChips(){
+    var chips = [];
+    CHIP_IDS.forEach(function(id){ if (APT_BY_ID[id]) chips.push(APT_BY_ID[id]); });
+    chipsEl.innerHTML = chips.map(function(a){
+      return '<button type="button" class="apt-chip" data-id="' + esc(a.id) + '">' + esc(a.name) + '</button>';
+    }).join('');
+  }
+
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._tm);
+    showToast._tm = setTimeout(function(){ t.classList.remove('show'); }, 3600);
+  }
+
+  function scrollCalc(){
+    var target = document.getElementById('calculator');
+    if (!target) return;
+    if (target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    target.classList.add('apt-flash');
+    setTimeout(function(){ target.classList.remove('apt-flash'); }, 1800);
+  }
+
+  function goEstimate(a){
+    var top = (a && a.top && a.top[0]) || null;
+    var doorId = top && top.doorId;
+    var P = window.GD_PRICE || {};
+    var door = null;
+    if (doorId && P.doors) {
+      door = P.doors.filter(function(d){ return d.id === doorId && d.enabled !== false; })[0] || null;
+    }
+    if (door && window.selectDoor) window.selectDoor(door.id);
+    var wMsg = '';
+    if (door && a.avg && P.widths && window.selectWidth) {
+      var widths = P.widths.filter(function(w){ return w.enabled !== false && w.maxMm <= door.maxWidth; });
+      if (widths.length) {
+        var pick = null;
+        for (var i = 0; i < widths.length; i++) { if (a.avg.w <= widths[i].maxMm) { pick = widths[i]; break; } }
+        var over = false;
+        if (!pick) { pick = widths[widths.length - 1]; over = a.avg.w > pick.maxMm; }
+        window.selectWidth(pick.id);
+        if (over) wMsg = ' 평균 폭 ' + Number(a.avg.w).toLocaleString('ko-KR') + 'mm는 기본 규격을 넘어 실측 상담이 필요합니다.';
+      }
+    }
+    scrollCalc();
+    var msg;
+    if (door && top) {
+      msg = a.name + ' 인기 타입(' + top.name + ') 기준으로 도어와 현관 폭을 세팅했습니다.' + wMsg;
+      if (top.name.indexOf('ㄱ자') >= 0) msg = a.name + ' 인기 타입(' + top.name + ')은 기본 3연동 도어로 세팅됩니다. ㄱ자 시공은 실측 상담으로 안내드립니다.' + wMsg;
+    } else if (top) {
+      var sz = a.avg ? ' 대표 현관 사이즈는 약 ' + Number(a.avg.w).toLocaleString('ko-KR') + ' × ' + Number(a.avg.h).toLocaleString('ko-KR') + 'mm입니다.' : '';
+      msg = a.name + ' 대표 타입은 ' + top.name + '입니다. 견적기에서 도어 종류를 선택해 주세요.' + sz;
+    } else {
+      msg = '견적기에서 조건을 선택해 주세요.';
+    }
+    showToast(msg);
+    if (window.gdTrack) window.gdTrack('apt_estimate_click', { apt_id: a ? a.id : '', door_id: doorId || '' });
+  }
+
+  function selectApt(a, opts){
+    opts = opts || {};
+    hideSuggest();
+    renderCard(a, opts);
+    if (opts.fillInput) {
+      input.value = a.name;
+      clearBtn.hidden = false;
+    }
+    if (opts.blur) input.blur();
+  }
+
+  function onInput(){
+    var q = input.value.trim();
+    clearBtn.hidden = q.length === 0;
+    if (!q) { hideSuggest(); if (APTS.length) renderCard(APTS[0], { quiet: true }); return; }
+    var res = findApts(q);
+    if (!res.length) { hideSuggest(); renderNone(); return; }
+    showSuggest(res, q);
+    renderCard(res[0], { quiet: true });
+  }
+
+  function bind(){
+    input.addEventListener('input', onInput);
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (!sugEl.hidden) setActive(activeIndex + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (!sugEl.hidden) setActive(activeIndex - 1); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        var res = findApts(input.value.trim());
+        if (!res.length) return;
+        var pick = (!sugEl.hidden && activeIndex >= 0 && currentList[activeIndex]) ? currentList[activeIndex] : res[0];
+        selectApt(pick, { fillInput: true, blur: true });
+      } else if (e.key === 'Escape') { hideSuggest(); }
+    });
+    clearBtn.addEventListener('click', function(){
+      input.value = ''; clearBtn.hidden = true; hideSuggest();
+      if (APTS.length) renderCard(APTS[0], { quiet: true });
+      input.focus();
+    });
+    sugEl.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.apt-sug') : null;
+      if (!b) return;
+      var a = APT_BY_ID[b.getAttribute('data-id')];
+      if (a) selectApt(a, { fillInput: true, blur: true });
+    });
+    chipsEl.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.apt-chip') : null;
+      if (!b) return;
+      var a = APT_BY_ID[b.getAttribute('data-id')];
+      if (a) selectApt(a, { fillInput: true });
+    });
+    resultEl.addEventListener('click', function(e){
+      var g = e.target.closest ? e.target.closest('[data-apt-go]') : null;
+      if (g) { var a = APT_BY_ID[g.getAttribute('data-apt-go')]; if (a) goEstimate(a); return; }
+      var n = e.target.closest ? e.target.closest('[data-apt-none]') : null;
+      if (n) { scrollCalc(); showToast('현관 폭을 모르셔도 괜찮습니다. 30초 견적에서 도어와 폭을 골라 보세요.'); }
+    });
+    document.addEventListener('click', function(e){
+      if (sugEl.hidden) return;
+      if (wrapEl && !wrapEl.contains(e.target)) hideSuggest();
+    });
+  }
+
+  function init(list){
+    APTS = Array.isArray(list) ? list.slice() : [];
+    APTS.forEach(function(a){ APT_BY_ID[a.id] = a; });
+    input = document.getElementById('aptQ');
+    clearBtn = document.getElementById('aptQClear');
+    sugEl = document.getElementById('aptSuggest');
+    chipsEl = document.getElementById('aptChips');
+    resultEl = document.getElementById('aptResult');
+    wrapEl = input ? input.closest('.apt-search-wrap') : null;
+    if (!input || !sugEl || !resultEl) return;
+    if (!APTS.length) { resultEl.innerHTML = ''; return; }
+    renderChips();
+    bind();
+    renderCard(APTS[0], { quiet: true });
+  }
+
+  fetch('apartments.json?v=20261224', { cache: 'no-cache' })
+    .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(init)
+    .catch(function(err){ if (window.console && console.warn) console.warn('apartments.json load failed', err); });
 })();
 </script>
 </body>
