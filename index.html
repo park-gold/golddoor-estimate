@@ -1903,6 +1903,11 @@ var caseRes = [], caseExpanded = false;
 var CASE_DOOR = function(d){
   return /원슬라이딩 자동/.test(d) ? 'auto1' : /자동/.test(d) ? 'auto3' : /원슬라이딩/.test(d) ? 'oneslide' : /스윙/.test(d) ? 'swing' : /양개/.test(d) ? 'asym' : /3연동/.test(d) ? 'slim3' : null;
 };
+/* ㄱ자·래핑·플로어 등 견적기 단가표에 없는 특수 규격·사양(대표 타입 기준)은 일자형 견적 대신 사진 상담·실측으로 연결한다 */
+var CASE_SPECIAL = function(d){
+  if (!d) return false;
+  return /ㄱ자|래핑|플로어/.test(d) || !CASE_DOOR(d);
+};
 function renderCases(){
   var input = $('caseQ');
   var q = input.value.trim();
@@ -1927,19 +1932,30 @@ function renderCases(){
     var meta = document.createElement('p'); meta.textContent = c.r + ' · 시공 ' + c.p.length + '편';
     info.appendChild(h3); info.appendChild(meta); top.appendChild(info);
 
-    var ids = [];
-    c.p.forEach(function(pp){ var id = CASE_DOOR(pp[1]); if (id && ids.indexOf(id) < 0 && DOORS.some(function(d){ return d.id === id; })) ids.push(id); });
-    if (ids.length) {
-      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'case-use';
-      var did = ids[0];
-      bt.textContent = doorById(did).name.replace(/\(.*\)/, '') + '로 견적';
+    var repType = c.p.length ? c.p[0][1] : '';
+    var bt = null;
+    if (CASE_SPECIAL(repType)) {
+      /* 대표 타입이 ㄱ자 등 특수 규격이면 시공단지·타입을 실어 사진 상담·실측 시트를 바로 연다 */
+      bt = document.createElement('button'); bt.type = 'button'; bt.className = 'case-use';
+      bt.textContent = '사진 상담·실측';
       bt.addEventListener('click', function(){
-        window.selectDoor(did);
-        var target = $('calculator');
-        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.openSpecialConsult) window.openSpecialConsult({ name: c.a, region: c.r, type: repType });
       });
-      top.appendChild(bt);
+    } else {
+      var ids = [];
+      c.p.forEach(function(pp){ var id = CASE_DOOR(pp[1]); if (id && ids.indexOf(id) < 0 && DOORS.some(function(d){ return d.id === id; })) ids.push(id); });
+      if (ids.length) {
+        bt = document.createElement('button'); bt.type = 'button'; bt.className = 'case-use';
+        var did = ids[0];
+        bt.textContent = doorById(did).name.replace(/\(.*\)/, '') + '로 견적';
+        bt.addEventListener('click', function(){
+          window.selectDoor(did);
+          var target = $('calculator');
+          if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
     }
+    if (bt) top.appendChild(bt);
     item.appendChild(top);
 
     var ul = document.createElement('ul'); ul.className = 'case-links';
