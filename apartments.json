@@ -159,10 +159,11 @@
   "region": "양주 덕정",
   "aliases": [],
   "mode": "main",
+  "special": true,
   "top": [
    {
     "name": "3연동 ㄱ자",
-    "doorId": "slim3"
+    "doorId": null
    }
   ],
   "others": 0,
@@ -298,50 +299,6 @@
   }
  },
  {
-  "id": "daegwang-3cha",
-  "name": "대광로제비앙 3차",
-  "region": "양주 회천",
-  "aliases": [
-   "회천 대광로제비앙 3차",
-   "회천대광로제비앙 3차"
-  ],
-  "mode": "main",
-  "top": [
-   {
-    "name": "슬림3연동",
-    "doorId": "slim3"
-   }
-  ],
-  "others": 0,
-  "avg": {
-   "w": 1760,
-   "h": 2302
-  }
- },
- {
-  "id": "daegwang-4cha",
-  "name": "대광로제비앙 4차",
-  "region": "양주 회천",
-  "aliases": [
-   "대광로제비앙",
-   "회천 대광로제비앙 4차",
-   "회천대광로제비앙",
-   "회천대광로제비앙 4차"
-  ],
-  "mode": "main",
-  "top": [
-   {
-    "name": "슬림3연동",
-    "doorId": "slim3"
-   }
-  ],
-  "others": 0,
-  "avg": {
-   "w": 1390,
-   "h": 2302
-  }
- },
- {
   "id": "daerim-1cha",
   "name": "대림1차",
   "region": "양주",
@@ -471,10 +428,11 @@
    "덕계한승"
   ],
   "mode": "main",
+  "special": true,
   "top": [
    {
     "name": "3연동 ㄱ자",
-    "doorId": "slim3"
+    "doorId": null
    }
   ],
   "others": 0,
@@ -532,10 +490,11 @@
    "서울숲아이파크"
   ],
   "mode": "main",
+  "special": true,
   "top": [
    {
     "name": "3연동 래핑",
-    "doorId": "slim3"
+    "doorId": null
    }
   ],
   "others": 0,
@@ -626,6 +585,48 @@
   "avg": {
    "w": 1440,
    "h": 2248
+  }
+ },
+ {
+  "id": "daegwang-3cha",
+  "name": "회천 대광로제비앙 3차",
+  "region": "양주 회천",
+  "aliases": [
+   "대광로제비앙 3차",
+   "회천대광로제비앙 3차"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "others": 0,
+  "avg": {
+   "w": 1760,
+   "h": 2302
+  }
+ },
+ {
+  "id": "daegwang-4cha",
+  "name": "회천 대광로제비앙 4차",
+  "region": "양주 회천",
+  "aliases": [
+   "대광로제비앙 4차",
+   "회천대광로제비앙 4차"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "others": 0,
+  "avg": {
+   "w": 1390,
+   "h": 2302
   }
  },
  {
@@ -748,27 +749,6 @@
   "avg": {
    "w": 1500,
    "h": 2290
-  }
- },
- {
-  "id": "daegwang-1cha",
-  "name": "대광로제비앙 1차",
-  "region": "양주 회천",
-  "aliases": [
-   "회천 대광로제비앙 1차",
-   "회천대광로제비앙 1차"
-  ],
-  "mode": "main",
-  "top": [
-   {
-    "name": "슬림3연동",
-    "doorId": "slim3"
-   }
-  ],
-  "others": 0,
-  "avg": {
-   "w": 1580,
-   "h": 2305
   }
  },
  {
@@ -1057,10 +1037,11 @@
    "광진구 상평그린빌"
   ],
   "mode": "main",
+  "special": true,
   "top": [
    {
     "name": "3연동 ㄱ자",
-    "doorId": "slim3"
+    "doorId": null
    }
   ],
   "others": 0,
@@ -1198,10 +1179,11 @@
    "신내중앙하이츠"
   ],
   "mode": "main",
+  "special": true,
   "top": [
    {
     "name": "3연동 ㄱ자",
-    "doorId": "slim3"
+    "doorId": null
    }
   ],
   "others": 0,
@@ -1218,10 +1200,11 @@
    "남양주시 신성아파트"
   ],
   "mode": "main",
+  "special": true,
   "top": [
    {
     "name": "3연동 ㄱ자",
-    "doorId": "slim3"
+    "doorId": null
    }
   ],
   "others": 0,
@@ -1239,10 +1222,11 @@
    "신일유토빌+"
   ],
   "mode": "main",
+  "special": true,
   "top": [
    {
     "name": "3연동 ㄱ자",
-    "doorId": "slim3"
+    "doorId": null
    }
   ],
   "others": 0,
@@ -1300,10 +1284,11 @@
    "구리 영풍마드레빌"
   ],
   "mode": "main",
+  "special": true,
   "top": [
    {
     "name": "3연동 ㄱ자",
-    "doorId": "slim3"
+    "doorId": null
    }
   ],
   "others": 0,
@@ -1485,10 +1470,11 @@
    "전농청솔우성"
   ],
   "mode": "main",
+  "special": true,
   "top": [
    {
     "name": "3연동 ㄱ자",
-    "doorId": "slim3"
+    "doorId": null
    }
   ],
   "others": 0,
@@ -1525,10 +1511,11 @@
    "한승"
   ],
   "mode": "main",
+  "special": true,
   "top": [
    {
     "name": "3연동 ㄱ자",
-    "doorId": "slim3"
+    "doorId": null
    }
   ],
   "others": 0,
@@ -1575,6 +1562,27 @@
   "avg": {
    "w": 1080,
    "h": 2290
+  }
+ },
+ {
+  "id": "daegwang-1cha",
+  "name": "회천 대광로제비앙 1차",
+  "region": "양주 회천",
+  "aliases": [
+   "대광로제비앙 1차",
+   "회천대광로제비앙 1차"
+  ],
+  "mode": "main",
+  "top": [
+   {
+    "name": "슬림3연동",
+    "doorId": "slim3"
+   }
+  ],
+  "others": 0,
+  "avg": {
+   "w": 1580,
+   "h": 2305
   }
  },
  {
